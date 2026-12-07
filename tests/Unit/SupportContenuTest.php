@@ -21,10 +21,10 @@ class SupportContenuTest extends TestCase
         $this->assertTrue($sommaire->estUtile());
     }
 
-    public function test_un_sommaire_de_moins_de_trois_parties_n_est_pas_affiche(): void
+    public function test_un_sommaire_d_une_seule_partie_n_est_pas_affiche(): void
     {
         $sommaire = new Sommaire;
-        $sommaire->ancrer('<h2>Une</h2><h2>Deux</h2>');
+        $sommaire->ancrer('<h2>Une seule partie</h2><h3>Détail</h3>');
 
         $this->assertFalse($sommaire->estUtile());
     }

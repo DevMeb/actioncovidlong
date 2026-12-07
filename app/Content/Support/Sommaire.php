@@ -38,6 +38,6 @@ class Sommaire
     /** Un sommaire n'aide que sur une page longue. */
     public function estUtile(): bool
     {
-        return count($this->entrees) >= 3;
+        return count($this->entrees) >= 2;
     }
 }
