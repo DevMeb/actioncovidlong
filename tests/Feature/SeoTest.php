@@ -176,7 +176,8 @@ class SeoTest extends TestCase
 
         $this->assertContains('https://actioncovidlong.fr/articles/seo-test-publie', $liens);
         $this->assertNotContains('https://actioncovidlong.fr/articles/seo-test-programme', $liens);
-        $this->assertSame('COVID long pédiatrique', (string) $rss->channel->item[0]->category);
+        $item = $rss->xpath('//item[link="https://actioncovidlong.fr/articles/seo-test-publie"]')[0];
+        $this->assertSame('COVID long pédiatrique', (string) $item->category);
         $this->assertStringContainsString('application/rss+xml', $this->get('/')->getContent());
     }
 }

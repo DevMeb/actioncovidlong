@@ -47,8 +47,11 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [ ] 5. Contenu initial
   - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
   - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter
+  - [x] Accueil (annexe A) et page « L'association » (annexes B et C) mot pour mot
+  - [x] 3 articles « [Démonstration] » (`content/collections/articles/*demonstration-*`) — **à supprimer avant la mise en ligne**
+  - [ ] Textes des autres rubriques, premiers articles, photos HD (en attente de la cliente)
 - [ ] 6. SEO / accessibilité / performance
   - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
 - [ ] 7. Déploiement VPS + sauvegardes + docs
   - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
-- [ ] 8. Recette cliente
+- [ ] 8. Recette cliente (avant la mise en ligne : supprimer les articles « [Démonstration] »)

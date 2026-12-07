@@ -49,11 +49,10 @@ class TemplatesTest extends TestCase
         $this->assertStringContainsString('Agir pour et avec les personnes vivant avec un COVID long.', $html);
     }
 
-    public function test_les_dernieres_publications_apparaissent_sur_l_accueil_des_qu_un_article_est_publie(): void
+    public function test_les_dernieres_publications_apparaissent_sur_l_accueil(): void
     {
-        $this->assertStringNotContainsString('id="titre-publications"', $this->get('/')->getContent());
-
         $this->article('tpl-accueil', 'plaidoyer', 'droits-et-enjeux-sociaux');
+        Entry::find($this->aSupprimer[0]->id())->date(now()->format('Y-m-d'))->save();
 
         $this->get('/')->assertSee('id="titre-publications"', false)
             ->assertSee('Article tpl-accueil')
@@ -118,7 +117,8 @@ class TemplatesTest extends TestCase
 
     public function test_une_rubrique_sans_article_affiche_un_etat_vide(): void
     {
-        $this->get('/prevention-et-sante-publique')->assertOk()->assertSee('Aucune publication pour le moment');
+        // Rubrique sans article (aucun article de démonstration n'y est rattaché).
+        $this->get('/comprendre-le-covid-long/covid-long-pediatrique')->assertOk()->assertSee('Aucune publication pour le moment');
     }
 
     public function test_la_page_parente_propose_ses_sous_pages(): void
