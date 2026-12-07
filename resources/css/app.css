@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/* Polices auto-hébergées (aucune ressource externe côté visiteur) */
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/400-italic.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource-variable/montserrat/wght.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Socle provisoire : le design system (couleurs contrastées, échelle typographique,
+ * composants) sera défini à l'étape 2, une fois la maquette choisie par la cliente.
+ */
+@theme {
+    --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+}

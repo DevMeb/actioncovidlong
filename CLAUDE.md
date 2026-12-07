@@ -1,0 +1,40 @@
+# CLAUDE.md — Site Action Covid Long
+
+Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le cahier des charges complet est dans `SPEC.md` : le lire avant toute tâche.
+
+## Stack (non négociable)
+
+- Laravel + **Statamic Solo** (gratuit, flat-file, 1 admin)
+- Templates **Blade**, Tailwind CSS, **Alpine.js** uniquement
+- **Pas** de Vue, Inertia, SSR Node, ni de fonctionnalité Statamic Pro
+- Aucune ressource externe côté visiteur (polices auto-hébergées, pas de CDN, pas de traqueurs)
+
+## Règles
+
+- **Textes de la cliente** (annexes de `SPEC.md`) : intégrés **mot pour mot**. Ne jamais reformuler ; proposer des intertitres seulement, en le signalant.
+- **Intitulés du menu complets**, jamais raccourcis.
+- **Pas de bouton Adhérer / Don.**
+- Tout texte visible doit être **modifiable dans l'admin** (blueprints, globals, navigation). Pas de texte en dur dans les templates, sauf micro-libellés d'interface.
+- Admin entièrement **en français**, avec `instructions` sur chaque champ utile.
+- **Accessibilité WCAG AA** : vérifier les contrastes des couleurs (utiliser les variantes foncées pour le texte), focus visible, navigation clavier, alt obligatoires.
+- Mobile first, base 18 px, lisibilité prioritaire (public souffrant de fatigue / brouillard cérébral).
+- Ne jamais écraser `content/` ni les assets de production lors d'un déploiement.
+
+## Assets fournis
+
+- `resources/brand/logo-acl.png` — logo principal (PNG, effets 3D ; version SVG à venir)
+- `resources/brand/logo-escargot.png` — illustration escargot « Le COVID loooong » (accueil, 404)
+- `resources/brand/mosaique-actions.png` — mosaïque photos N&B des mobilisations
+
+## Avancement
+
+Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
+
+- [ ] 1. Installation
+- [ ] 2. Design system
+- [ ] 3. Modèle de contenu
+- [ ] 4. Templates
+- [ ] 5. Contenu initial
+- [ ] 6. SEO / accessibilité / performance
+- [ ] 7. Déploiement VPS + sauvegardes + docs
+- [ ] 8. Recette cliente

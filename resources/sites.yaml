@@ -1,0 +1,5 @@
+default:
+  name: 'Action Covid Long'
+  url: /
+  locale: fr_FR
+  lang: fr
