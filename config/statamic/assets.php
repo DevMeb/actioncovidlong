@@ -119,7 +119,12 @@ return [
         */
 
         'presets' => [
-            // 'small' => ['w' => 200, 'h' => 200, 'q' => 75, 'fit' => 'crop'],
+            // Original plafonné à l'import (photos de téléphone très lourdes).
+            'source' => ['w' => 2400, 'h' => 2400, 'fit' => 'max', 'q' => 85],
+            // Tailles responsives en WebP pour les srcset.
+            'webp-480' => ['w' => 480, 'fm' => 'webp', 'q' => 80, 'fit' => 'max'],
+            'webp-960' => ['w' => 960, 'fm' => 'webp', 'q' => 80, 'fit' => 'max'],
+            'webp-1600' => ['w' => 1600, 'fm' => 'webp', 'q' => 80, 'fit' => 'max'],
         ],
 
         /*

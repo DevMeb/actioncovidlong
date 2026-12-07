@@ -1,0 +1,111 @@
+title: Article
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titre
+              required: true
+              validate:
+                - required
+          -
+            handle: excerpt
+            field:
+              type: textarea
+              display: Résumé
+              instructions: "L'essentiel de l'article en deux ou trois phrases. Affiché en tête de l'article et dans les listes : il aide les personnes fatiguées à savoir si l'article les concerne."
+              character_limit: 400
+              validate:
+                - required
+          -
+            handle: content
+            field: contenu_riche.contenu
+          -
+            handle: documents
+            field:
+              type: assets
+              display: 'Documents joints'
+              instructions: "PDF proposés en téléchargement à la fin de l'article (nom et poids affichés automatiquement)."
+              container: documents
+              mode: list
+  seo:
+    display: Référencement
+    sections:
+      -
+        display: 'Google et réseaux sociaux'
+        fields:
+          -
+            import: seo
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: date
+            field:
+              type: date
+              display: 'Date de publication'
+              instructions: "Une date future programme la publication : l'article n'apparaîtra sur le site qu'à cette date."
+              required: true
+              validate:
+                - required
+          -
+            handle: type
+            field:
+              type: select
+              display: 'Type de publication'
+              options:
+                article: Article
+                analyse: Analyse
+                reflexion: Réflexion
+                plaidoyer: Plaidoyer
+                prise-de-position: 'Prise de position'
+                communique: Communiqué
+                actualite: Actualité
+              default: article
+              validate:
+                - required
+          -
+            handle: rubriques
+            field:
+              type: terms
+              display: Rubriques
+              instructions: "Une ou plusieurs rubriques : l'article sera listé sur chacune des pages correspondantes."
+              taxonomies:
+                - rubriques
+              create: false
+              mode: select
+              validate:
+                - required
+          -
+            handle: featured_image
+            field:
+              type: assets
+              display: 'Image principale'
+              instructions: "Affichée en haut de l'article et dans les listes. Son texte alternatif est obligatoire."
+              container: images
+              max_files: 1
+              mode: list
+              validate:
+                - 'new App\Content\Rules\TexteAlternatifRenseigne'
+          -
+            handle: author
+            field:
+              type: text
+              display: Signature
+              instructions: "Facultatif : nom de l'auteur ou de l'autrice."
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Adresse (URL)'
+              instructions: "Générée à partir du titre. À ne plus modifier une fois l'article publié."
+              localizable: true
+              validate:
+                - 'max:200'

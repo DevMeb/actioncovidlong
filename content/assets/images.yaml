@@ -1,0 +1,11 @@
+title: Images
+disk: images
+source_preset: source
+warm_presets:
+  - webp-480
+  - webp-960
+  - webp-1600
+validate:
+  - image
+  - 'mimes:jpg,jpeg,png,webp'
+  - 'max:20480'

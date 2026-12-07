@@ -1,0 +1,27 @@
+title: 'Référencement (SEO)'
+fields:
+  -
+    handle: seo_title
+    field:
+      type: text
+      display: 'Titre pour Google'
+      instructions: "Titre affiché dans les résultats de recherche et l'onglet du navigateur. Laisser vide pour reprendre le titre de la page. 60 caractères maximum, nom du site compris."
+      character_limit: 60
+  -
+    handle: seo_description
+    field:
+      type: textarea
+      display: 'Description pour Google'
+      instructions: 'Une ou deux phrases qui donnent envie de cliquer, affichées sous le titre dans Google et lors des partages. Laisser vide pour reprendre le chapô ou le résumé. 160 caractères maximum.'
+      character_limit: 160
+  -
+    handle: og_image
+    field:
+      type: assets
+      display: 'Image de partage'
+      instructions: "Image affichée quand la page est partagée sur les réseaux sociaux (idéalement 1200 × 630 pixels). Laisser vide pour reprendre l'image principale ou l'image par défaut du site."
+      container: images
+      max_files: 1
+      mode: list
+      validate:
+        - 'new App\Content\Rules\TexteAlternatifRenseigne'

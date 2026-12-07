@@ -1,0 +1,168 @@
+title: 'Contenu riche'
+fields:
+  -
+    handle: contenu
+    field:
+      type: bard
+      display: Contenu
+      instructions: "Texte de la page. Utilisez « Intertitre 2 » pour les grandes parties et « Intertitre 3 » pour les sous-parties. Le bouton « + » ajoute une image, un document PDF, un bouton, un encadré ou une vidéo."
+      buttons:
+        - h2
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - quote
+        - anchor
+        - removeformat
+      toolbar_mode: fixed
+      save_html: false
+      remove_empty_nodes: trim
+      smart_typography: false
+      enable_input_rules: true
+      enable_paste_rules: true
+      link_noopener: true
+      link_noreferrer: false
+      target_blank: false
+      link_collections:
+        - pages
+        - articles
+      always_show_set_button: true
+      collapse: false
+      previews: true
+      sets:
+        main:
+          display: 'Éléments à insérer'
+          sets:
+            image:
+              display: Image
+              instructions: 'Une photo ou une illustration, avec sa légende.'
+              icon: media-image-camera
+              fields:
+                -
+                  handle: image
+                  field:
+                    type: assets
+                    display: Image
+                    instructions: "Choisissez ou déposez une image (JPG, PNG ou WebP). Son texte alternatif est obligatoire : il décrit l'image aux personnes qui ne la voient pas."
+                    container: images
+                    max_files: 1
+                    mode: list
+                    validate:
+                      - required
+                      - 'new App\Content\Rules\TexteAlternatifRenseigne'
+                -
+                  handle: legende
+                  field:
+                    type: text
+                    display: Légende
+                    instructions: "Texte affiché sous l'image (facultatif)."
+                    width: 66
+                -
+                  handle: credit
+                  field:
+                    type: text
+                    display: Crédit photo
+                    instructions: 'Auteur ou source de la photo (facultatif).'
+                    width: 33
+            document:
+              display: 'Document PDF'
+              instructions: 'Un bouton de téléchargement, avec le nom et le poids du fichier.'
+              icon: pdf
+              fields:
+                -
+                  handle: fichier
+                  field:
+                    type: assets
+                    display: 'Fichier PDF'
+                    instructions: 'Choisissez ou déposez un PDF (20 Mo maximum).'
+                    container: documents
+                    max_files: 1
+                    mode: list
+                    validate:
+                      - required
+                -
+                  handle: libelle
+                  field:
+                    type: text
+                    display: 'Nom affiché'
+                    instructions: 'Par exemple « Guide des droits des malades ». Laisser vide pour afficher le nom du fichier.'
+            bouton:
+              display: 'Bouton lien'
+              instructions: "Un bouton qui mène vers une page du site ou un autre site."
+              icon: link
+              fields:
+                -
+                  handle: texte
+                  field:
+                    type: text
+                    display: 'Texte du bouton'
+                    instructions: "Dites où mène le lien (« Lire le rapport de la HAS »), jamais « cliquez ici »."
+                    validate:
+                      - required
+                -
+                  handle: lien
+                  field:
+                    type: link
+                    display: Destination
+                    instructions: 'Une page du site ou une adresse web complète (https://…).'
+                    collections:
+                      - pages
+                      - articles
+                    validate:
+                      - required
+            encadre:
+              display: Encadré
+              instructions: 'Pour mettre en avant un message clé.'
+              icon: info-square
+              fields:
+                -
+                  handle: couleur
+                  field:
+                    type: button_group
+                    display: Couleur
+                    instructions: 'Couleur de la bordure et du fond léger.'
+                    options:
+                      fuchsia: Fuchsia
+                      bleu: Bleu
+                      vert: Vert
+                    default: fuchsia
+                -
+                  handle: titre
+                  field:
+                    type: text
+                    display: Titre
+                    instructions: "Facultatif."
+                -
+                  handle: texte
+                  field:
+                    type: textarea
+                    display: Texte
+                    instructions: 'Le message à mettre en avant : court et direct.'
+                    validate:
+                      - required
+            video:
+              display: Vidéo
+              instructions: "Une vidéo YouTube ou Vimeo. Elle ne se charge que lorsque le visiteur clique (respect de la vie privée)."
+              icon: movie-video-clip
+              fields:
+                -
+                  handle: url
+                  field:
+                    type: text
+                    input_type: url
+                    display: 'Adresse de la vidéo'
+                    instructions: "Copiez l'adresse de la vidéo depuis YouTube ou Vimeo (https://www.youtube.com/watch?v=… ou https://vimeo.com/…)."
+                    validate:
+                      - required
+                      - url
+                      - 'regex:/^https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\//'
+                -
+                  handle: titre
+                  field:
+                    type: text
+                    display: 'Titre de la vidéo'
+                    instructions: "Décrit la vidéo aux personnes utilisant un lecteur d'écran."
+                    validate:
+                      - required

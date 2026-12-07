@@ -30,9 +30,9 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 
-- [ ] 1. Installation
+- [x] 1. Installation
 - [ ] 2. Design system
-- [ ] 3. Modèle de contenu
+- [x] 3. Modèle de contenu
 - [ ] 4. Templates
 - [ ] 5. Contenu initial
 - [ ] 6. SEO / accessibilité / performance

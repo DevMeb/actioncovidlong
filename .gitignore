@@ -30,3 +30,5 @@ Thumbs.db
 /users/*.yaml
 /public/img
 /public/vendor/statamic
+/storage/forms
+/public/assets

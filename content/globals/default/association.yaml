@@ -1,0 +1,12 @@
+nom: 'Action Covid Long – Les Oubliés du Covid'
+slogan: "S'unir pour agir, Ensemble pour la reconnaissance"
+axes:
+  -
+    libelle: Sensibiliser
+    couleur: fuchsia
+  -
+    libelle: Informer
+    couleur: bleu
+  -
+    libelle: Prévenir
+    couleur: vert

@@ -1,0 +1,89 @@
+title: 'Page de rubrique'
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titre
+              instructions: 'Titre principal de la page (affiché en haut et dans le menu, sauf si le menu le remplace).'
+              required: true
+              validate:
+                - required
+          -
+            handle: intro
+            field:
+              type: textarea
+              display: Chapô
+              instructions: "Deux ou trois phrases courtes affichées en haut de la page, en plus gros : l'essentiel à retenir."
+              character_limit: 400
+          -
+            handle: content
+            field: contenu_riche.contenu
+          -
+            handle: hero_image
+            field:
+              type: assets
+              display: 'Image principale'
+              instructions: "Facultative. Affichée en haut de la page. Son texte alternatif est obligatoire."
+              container: images
+              max_files: 1
+              mode: list
+              validate:
+                - 'new App\Content\Rules\TexteAlternatifRenseigne'
+      -
+        display: 'Articles de la rubrique'
+        instructions: 'Sous le texte, la page peut lister automatiquement les articles rattachés à une rubrique.'
+        fields:
+          -
+            handle: rubrique
+            field:
+              type: terms
+              display: Rubrique
+              instructions: 'Rubrique dont les articles sont listés sous le texte de la page.'
+              taxonomies:
+                - rubriques
+              max_items: 1
+              create: false
+              mode: select
+          -
+            handle: show_articles
+            field:
+              type: toggle
+              display: 'Afficher la liste des articles'
+              instructions: 'Désactiver pour masquer la liste (par exemple tant que la rubrique ne contient pas encore d’articles).'
+              default: true
+  seo:
+    display: Référencement
+    sections:
+      -
+        display: 'Google et réseaux sociaux'
+        fields:
+          -
+            import: seo
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Adresse (URL)'
+              instructions: "Partie de l'adresse de la page. À ne plus modifier une fois le site en ligne (les liens existants ne fonctionneraient plus)."
+              localizable: true
+              validate:
+                - 'max:200'
+          -
+            handle: template
+            field:
+              type: template
+              display: Gabarit
+              instructions: 'Mise en page utilisée. Ne pas modifier sans avis du développeur.'
+              hide_partials: true
+              visibility: read_only

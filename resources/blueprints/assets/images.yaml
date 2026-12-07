@@ -1,0 +1,22 @@
+title: Image
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: alt
+            field:
+              type: text
+              display: 'Texte alternatif'
+              instructions: "Obligatoire. Décrivez ce que montre l'image pour les personnes qui ne la voient pas (par exemple « Manifestation devant le ministère de la Santé, pancarte Les oubliés du Covid »). N'écrivez pas « image de… »."
+              validate:
+                - required
+                - 'max:250'
+          -
+            handle: credit
+            field:
+              type: text
+              display: 'Crédit photo'
+              instructions: 'Facultatif : auteur ou source.'

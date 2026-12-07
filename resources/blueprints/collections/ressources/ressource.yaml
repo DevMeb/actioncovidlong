@@ -1,0 +1,91 @@
+title: Ressource
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titre
+              required: true
+              validate:
+                - required
+          -
+            handle: kind
+            field:
+              type: select
+              display: 'Type de ressource'
+              instructions: 'Sert au filtre de la page « Actualités et ressources ».'
+              options:
+                document: 'Document PDF'
+                lien: 'Lien externe'
+                video: Vidéo
+                etude: 'Étude / publication scientifique'
+                guide: 'Guide pratique'
+              validate:
+                - required
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              instructions: 'Une ou deux phrases : de quoi parle la ressource, à qui elle sert.'
+              character_limit: 400
+          -
+            handle: file
+            field:
+              type: assets
+              display: Fichier
+              instructions: 'Un PDF à télécharger… (renseignez le fichier ou l’adresse web, au moins l’un des deux)'
+              container: documents
+              max_files: 1
+              mode: list
+              width: 50
+              validate:
+                - 'required_without:url'
+          -
+            handle: url
+            field:
+              type: text
+              input_type: url
+              display: 'Adresse web'
+              instructions: '… ou un lien vers un autre site (https://…).'
+              width: 50
+              validate:
+                - 'required_without:file'
+                - nullable
+                - url
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: Identifiant
+              instructions: 'Généré à partir du titre (les ressources n’ont pas de page propre).'
+              validate:
+                - 'max:200'
+          -
+            handle: date
+            field:
+              type: date
+              display: Date
+              instructions: 'Date de publication de la ressource (sert au tri, la plus récente en premier).'
+              required: true
+              validate:
+                - required
+          -
+            handle: rubriques
+            field:
+              type: terms
+              display: Rubriques
+              taxonomies:
+                - rubriques
+              create: false
+              mode: select

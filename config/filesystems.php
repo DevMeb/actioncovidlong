@@ -47,6 +47,26 @@ return [
             'report' => false,
         ],
 
+        // Conteneurs d'assets Statamic : fichiers déposés par l'administratrice.
+        // Contenu de production : ne jamais écraser lors d'un déploiement.
+        'images' => [
+            'driver' => 'local',
+            'root' => public_path('assets/images'),
+            'url' => '/assets/images',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'documents' => [
+            'driver' => 'local',
+            'root' => public_path('assets/documents'),
+            'url' => '/assets/documents',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

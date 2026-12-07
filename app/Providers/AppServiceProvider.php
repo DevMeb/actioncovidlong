@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->limiterLesEnvoisDeFormulaires();
+    }
+
+    /**
+     * Remplace la limite de Statamic (10 envois/minute) par une limite adaptée
+     * à un formulaire de contact associatif : anti-spam (SPEC §4.8).
+     */
+    private function limiterLesEnvoisDeFormulaires(): void
+    {
+        RateLimiter::for('statamic.forms', function (Request $request) {
+            if ($request->isPrecognitive()) {
+                return Limit::perMinute(30)->by('precognition:'.$request->ip());
+            }
+
+            return [
+                Limit::perMinute(3)->by('envoi-minute:'.$request->ip()),
+                Limit::perDay(20)->by('envoi-jour:'.$request->ip()),
+            ];
+        });
     }
 }

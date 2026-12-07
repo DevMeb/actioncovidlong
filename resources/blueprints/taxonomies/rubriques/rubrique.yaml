@@ -1,0 +1,29 @@
+title: Rubrique
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Nom de la rubrique'
+              instructions: 'Nom complet, affiché sur les articles.'
+              required: true
+              validate:
+                - required
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: Identifiant
+              instructions: 'Ne pas modifier : il relie la rubrique à sa page.'
+              validate:
+                - 'max:200'

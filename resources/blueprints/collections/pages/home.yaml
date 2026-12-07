@@ -1,0 +1,237 @@
+title: "Page d'accueil"
+hide: true
+tabs:
+  main:
+    display: 'En-tête'
+    sections:
+      -
+        display: 'Bandeau principal'
+        instructions: "Le slogan et les trois axes (Sensibiliser – Informer – Prévenir) se modifient dans Globals › L'association."
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: "Titre de l'accueil"
+              instructions: 'Grand titre de la page (titre de niveau 1).'
+              required: true
+              validate:
+                - required
+          -
+            handle: hero_boutons
+            field:
+              type: grid
+              display: Boutons
+              instructions: 'Les boutons sous le slogan (deux au maximum).'
+              mode: stacked
+              max_rows: 2
+              add_row: 'Ajouter un bouton'
+              fields:
+                -
+                  handle: texte
+                  field:
+                    type: text
+                    display: 'Texte du bouton'
+                    validate:
+                      - required
+                -
+                  handle: lien
+                  field:
+                    type: link
+                    display: Destination
+                    collections:
+                      - pages
+                    validate:
+                      - required
+  presentation:
+    display: Présentation
+    sections:
+      -
+        fields:
+          -
+            handle: presentation_titre
+            field:
+              type: text
+              display: 'Titre de la section'
+              instructions: 'Facultatif.'
+          -
+            handle: presentation
+            field:
+              type: bard
+              display: "Texte d'accueil"
+              instructions: "Présentation de l'association."
+              buttons:
+                - bold
+                - italic
+                - anchor
+              save_html: false
+              remove_empty_nodes: trim
+              link_collections:
+                - pages
+                - articles
+          -
+            handle: phrase_forte
+            field:
+              type: text
+              display: 'Phrase forte'
+              instructions: 'Phrase mise en valeur à la fin de la présentation.'
+  engagements:
+    display: Engagements
+    sections:
+      -
+        fields:
+          -
+            handle: engagements_titre
+            field:
+              type: text
+              display: 'Titre de la section'
+              default: 'Nos engagements'
+              validate:
+                - required
+          -
+            handle: engagements
+            field:
+              type: grid
+              display: Engagements
+              instructions: "Chaque engagement s'affiche dans une pastille. L'ordre ici est l'ordre d'affichage."
+              mode: table
+              add_row: 'Ajouter un engagement'
+              min_rows: 1
+              fields:
+                -
+                  handle: titre
+                  field:
+                    type: text
+                    display: Engagement
+                    validate:
+                      - required
+                -
+                  handle: texte
+                  field:
+                    type: textarea
+                    display: 'Précision (facultative)'
+  comprendre:
+    display: 'Comprendre le COVID long'
+    sections:
+      -
+        display: "Bloc avec l'escargot"
+        fields:
+          -
+            handle: comprendre_titre
+            field:
+              type: text
+              display: 'Titre du bloc'
+              validate:
+                - required
+          -
+            handle: comprendre_accroche
+            field:
+              type: textarea
+              display: Accroche
+              instructions: 'Une ou deux phrases courtes.'
+              character_limit: 300
+          -
+            handle: comprendre_image
+            field:
+              type: assets
+              display: Illustration
+              instructions: "L'escargot « Le COVID loooong »."
+              container: images
+              max_files: 1
+              mode: list
+              validate:
+                - 'new App\Content\Rules\TexteAlternatifRenseigne'
+          -
+            handle: comprendre_liens
+            field:
+              type: entries
+              display: 'Pages proposées'
+              instructions: 'Liens affichés dans le bloc (par exemple « Le COVID long » et « COVID long pédiatrique »).'
+              collections:
+                - pages
+              max_items: 4
+              create: false
+              mode: select
+  publications:
+    display: 'Publications et mobilisations'
+    sections:
+      -
+        display: 'Dernières publications'
+        fields:
+          -
+            handle: publications_titre
+            field:
+              type: text
+              display: 'Titre de la section'
+              default: 'Dernières publications'
+              validate:
+                - required
+          -
+            handle: publications_nombre
+            field:
+              type: integer
+              display: "Nombre d'articles affichés"
+              instructions: 'Entre 3 et 6.'
+              default: 3
+              validate:
+                - required
+                - integer
+                - 'min:3'
+                - 'max:6'
+      -
+        display: 'Nos mobilisations'
+        fields:
+          -
+            handle: mobilisations_titre
+            field:
+              type: text
+              display: 'Titre de la section'
+              default: 'Nos mobilisations'
+              validate:
+                - required
+          -
+            handle: mobilisations_texte
+            field:
+              type: textarea
+              display: Texte
+              instructions: 'Facultatif : une phrase de présentation.'
+          -
+            handle: mobilisations_photos
+            field:
+              type: assets
+              display: Photos
+              instructions: "Photos des mobilisations (affichées en noir et blanc). L'ordre ici est l'ordre d'affichage. Chaque photo doit avoir un texte alternatif."
+              container: images
+              mode: grid
+              validate:
+                - 'new App\Content\Rules\TexteAlternatifRenseigne'
+          -
+            handle: mobilisations_lien
+            field:
+              type: entries
+              display: 'Page liée'
+              instructions: 'Page vers laquelle mène le lien de la section (par exemple « Nos actions et plaidoyers »).'
+              collections:
+                - pages
+              max_items: 1
+              create: false
+              mode: select
+  seo:
+    display: Référencement
+    sections:
+      -
+        display: 'Google et réseaux sociaux'
+        fields:
+          -
+            import: seo
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Adresse (URL)'
+              visibility: hidden

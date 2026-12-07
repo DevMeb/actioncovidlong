@@ -1,0 +1,15 @@
+title: 'Avertissement médical'
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: texte
+            field:
+              type: textarea
+              display: "Texte de l'avertissement"
+              instructions: 'Affiché en pied de page et à la fin de chaque article.'
+              validate:
+                - required

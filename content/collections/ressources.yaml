@@ -1,0 +1,9 @@
+title: Ressources
+taxonomies:
+  - rubriques
+revisions: false
+date: true
+sort_dir: desc
+date_behavior:
+  past: public
+  future: private

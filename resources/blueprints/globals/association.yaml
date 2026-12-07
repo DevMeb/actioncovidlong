@@ -1,0 +1,164 @@
+title: "L'association"
+tabs:
+  main:
+    display: Identité
+    sections:
+      -
+        display: 'Identité'
+        instructions: "Repris dans l'en-tête, le bandeau de l'accueil, le pied de page et les données lues par Google."
+        fields:
+          -
+            handle: nom
+            field:
+              type: text
+              display: "Nom de l'association"
+              validate:
+                - required
+          -
+            handle: slogan
+            field:
+              type: text
+              display: Slogan
+              validate:
+                - required
+          -
+            handle: axes
+            field:
+              type: grid
+              display: 'Les trois axes'
+              instructions: "Affichés sous le slogan, chacun dans sa couleur (rappel du logo)."
+              mode: table
+              min_rows: 1
+              max_rows: 3
+              add_row: 'Ajouter un axe'
+              fields:
+                -
+                  handle: libelle
+                  field:
+                    type: text
+                    display: Axe
+                    validate:
+                      - required
+                -
+                  handle: couleur
+                  field:
+                    type: select
+                    display: Couleur
+                    options:
+                      fuchsia: Fuchsia
+                      bleu: Bleu
+                      vert: Vert
+                    validate:
+                      - required
+      -
+        display: Coordonnées
+        fields:
+          -
+            handle: email
+            field:
+              type: text
+              input_type: email
+              display: 'E-mail de contact'
+              instructions: 'Affiché sur le site. Les messages du formulaire de contact sont envoyés à cette adresse.'
+              validate:
+                - nullable
+                - email
+          -
+            handle: adresse
+            field:
+              type: textarea
+              display: 'Adresse du siège'
+              instructions: 'Affichée dans les mentions légales.'
+  legal:
+    display: 'Mentions légales'
+    sections:
+      -
+        display: 'Informations légales'
+        instructions: 'Reprises automatiquement dans la page « Mentions légales ».'
+        fields:
+          -
+            handle: rna
+            field:
+              type: text
+              display: 'Numéro RNA'
+              instructions: 'Commence par W (exemple : W751234567).'
+              width: 50
+          -
+            handle: siren
+            field:
+              type: text
+              display: 'Numéro SIREN'
+              instructions: 'Facultatif (9 chiffres).'
+              width: 50
+          -
+            handle: responsable_publication
+            field:
+              type: text
+              display: 'Responsable de la publication'
+              instructions: "Nom et qualité (par exemple « Nora X, présidente »)."
+          -
+            handle: hebergeur
+            field:
+              type: textarea
+              display: Hébergeur
+              instructions: "Nom, adresse et téléphone de l'hébergeur du site (obligation légale)."
+  reseaux:
+    display: 'Réseaux sociaux'
+    sections:
+      -
+        instructions: 'Adresses complètes des pages de l’association. Laisser vide pour ne pas afficher le réseau.'
+        fields:
+          -
+            handle: facebook
+            field:
+              type: text
+              input_type: url
+              display: Facebook
+              validate:
+                - nullable
+                - url
+          -
+            handle: instagram
+            field:
+              type: text
+              input_type: url
+              display: Instagram
+              validate:
+                - nullable
+                - url
+          -
+            handle: x
+            field:
+              type: text
+              input_type: url
+              display: 'X (Twitter)'
+              validate:
+                - nullable
+                - url
+          -
+            handle: linkedin
+            field:
+              type: text
+              input_type: url
+              display: LinkedIn
+              validate:
+                - nullable
+                - url
+          -
+            handle: youtube
+            field:
+              type: text
+              input_type: url
+              display: YouTube
+              validate:
+                - nullable
+                - url
+          -
+            handle: bluesky
+            field:
+              type: text
+              input_type: url
+              display: Bluesky
+              validate:
+                - nullable
+                - url

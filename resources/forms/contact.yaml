@@ -1,0 +1,62 @@
+title: Contact
+fields:
+  sections:
+    -
+      fields:
+        -
+          handle: nom
+          field:
+            type: short_answer
+            display: 'Votre nom'
+            autocomplete: name
+            validate:
+              - required
+              - 'max:150'
+        -
+          handle: email
+          field:
+            type: email
+            display: 'Votre adresse e-mail'
+            instructions: 'Pour que nous puissions vous répondre.'
+            autocomplete: email
+            validate:
+              - required
+              - 'max:254'
+        -
+          handle: objet
+          field:
+            type: dropdown
+            display: 'Objet de votre message'
+            options:
+              information: "Demande d'information"
+              temoignage: Témoignage
+              presse: 'Presse / médias'
+              partenariat: Partenariat
+              autre: Autre
+            validate:
+              - required
+        -
+          handle: message
+          field:
+            type: long_answer
+            display: 'Votre message'
+            validate:
+              - required
+              - 'max:5000'
+        -
+          handle: consentement
+          field:
+            type: checkboxes
+            display: 'Utilisation de vos données'
+            options:
+              accepte: "J'accepte que mes données soient utilisées uniquement pour traiter ma demande. Elles ne sont ni cédées ni utilisées à d'autres fins."
+            validate:
+              - required
+honeypot: site_web
+connections:
+  email:
+    -
+      id: LyXfV7n4
+      to: '{{ association:email }}'
+      reply_to: '{{ email }}'
+      subject: 'Message du site : {{ objet }} – {{ nom }}'

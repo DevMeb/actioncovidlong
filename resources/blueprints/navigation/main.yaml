@@ -1,0 +1,13 @@
+title: 'Menu principal'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: bouton
+            field:
+              type: toggle
+              display: 'Afficher comme bouton'
+              instructions: 'Met le lien en avant sous forme de bouton, à droite du menu (utilisé pour « Contact »).'
