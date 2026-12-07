@@ -57,6 +57,8 @@ connections:
   email:
     -
       id: LyXfV7n4
-      to: '{{ association:email }}'
+      to: '{{ if association:email | is_email }}{{ association:email }}{{ else }}{{ config:mail:from:address }}{{ /if }}'
       reply_to: '{{ email }}'
-      subject: 'Message du site : {{ objet }} – {{ nom }}'
+      subject: 'Message du site : [[objet]] – [[nom]]'
+      html: emails/contact
+      text: emails/contact-texte

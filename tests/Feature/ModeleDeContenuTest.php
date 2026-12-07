@@ -128,6 +128,6 @@ class ModeleDeContenuTest extends TestCase
 
         $this->assertSame(['nom', 'email', 'objet', 'message', 'consentement'], $form->blueprint()->fields()->all()->keys()->all());
         $this->assertSame('site_web', $form->honeypot());
-        $this->assertSame('{{ association:email }}', $form->email()[0]['to']);
+        $this->assertStringContainsString('association:email', $form->email()[0]['to']);
     }
 }

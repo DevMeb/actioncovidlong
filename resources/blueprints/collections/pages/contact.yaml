@@ -1,0 +1,80 @@
+title: 'Page Contact'
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titre
+              required: true
+              validate:
+                - required
+          -
+            handle: intro
+            field:
+              type: textarea
+              display: Chapô
+              instructions: 'Deux ou trois phrases courtes affichées en haut de la page.'
+              character_limit: 400
+          -
+            handle: content
+            field: contenu_riche.contenu
+      -
+        display: Formulaire
+        instructions: 'Les questions du formulaire (libellés, choix de l’objet, case de consentement) se modifient dans Formulaires › Contact.'
+        fields:
+          -
+            handle: mention_donnees
+            field:
+              type: bard
+              display: 'Mention sur les données personnelles'
+              instructions: 'Affichée juste au-dessus du bouton d’envoi.'
+              buttons:
+                - bold
+                - italic
+                - anchor
+              save_html: false
+              remove_empty_nodes: trim
+              link_collections:
+                - pages
+          -
+            handle: message_confirmation
+            field:
+              type: textarea
+              display: 'Message de confirmation'
+              instructions: 'Affiché après l’envoi réussi d’un message.'
+              validate:
+                - required
+          -
+            handle: bouton_envoi
+            field:
+              type: text
+              display: 'Texte du bouton d’envoi'
+              validate:
+                - required
+  seo:
+    display: Référencement
+    sections:
+      -
+        display: 'Google et réseaux sociaux'
+        fields:
+          -
+            import: seo
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Adresse (URL)'
+              instructions: 'À ne pas modifier une fois le site en ligne.'
+              localizable: true
+              validate:
+                - 'max:200'
