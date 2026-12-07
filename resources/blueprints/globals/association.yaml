@@ -15,6 +15,12 @@ tabs:
               validate:
                 - required
           -
+            handle: statut
+            field:
+              type: text
+              display: Statut
+              instructions: "Forme juridique affichée sur l'accueil et en pied de page (par exemple « Association loi 1901 »)."
+          -
             handle: slogan
             field:
               type: text

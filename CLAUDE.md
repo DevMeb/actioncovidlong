@@ -42,8 +42,8 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [x] 1. Installation
 - [x] 2. Design system (maquette A provisoire : couleurs aux contrastes mesurés, typographie, composants, en-tête et pied de page, menu responsive)
 - [x] 3. Modèle de contenu
-- [ ] 4. Templates
-  - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible — rendu minimal en attendant la maquette
+- [x] 4. Templates : accueil, pages de rubrique (liste filtrable par type, 12 par page), article, actualités et ressources, contact, pages légales, plan du site, 404 et 429
+  - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible
 - [ ] 5. Contenu initial
   - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
   - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter

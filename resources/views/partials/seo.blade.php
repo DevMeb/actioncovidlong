@@ -1,8 +1,14 @@
 @php
-    $entreeSeo = isset($id) ? \Statamic\Facades\Entry::find((string) $id) : null;
+    // Pages d'erreur : titre fixé par la vue, et pas d'indexation.
+    $titreForce = trim($__env->yieldContent('titre-page'));
+    $entreeSeo = ! $titreForce && isset($id) ? \Statamic\Facades\Entry::find((string) $id) : null;
     $meta = \App\Seo\MetaDonnees::pour($entreeSeo);
-    $jsonLd = (new \App\Seo\DonneesStructurees)->pour($entreeSeo, $meta);
+    $jsonLd = $titreForce ? null : (new \App\Seo\DonneesStructurees)->pour($entreeSeo, $meta);
 @endphp
+@if ($titreForce)
+    <title>{{ $titreForce }} – {{ config('app.name') }}</title>
+    <meta name="robots" content="noindex">
+@else
 <title>{{ $meta->titre }}</title>
 <meta name="description" content="{{ $meta->description }}">
 <link rel="canonical" href="{{ $meta->canonique }}">
@@ -25,6 +31,7 @@
     <meta property="article:modified_time" content="{{ $meta->modifieLe }}">
 @endif
 <meta name="twitter:card" content="summary_large_image">
+@endif
 
 @if ($jsonLd)
     <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>

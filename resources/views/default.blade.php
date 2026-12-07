@@ -1,5 +1,8 @@
 @extends('layout')
 
 @section('contenu')
-<h1 class="font-display text-3xl font-bold">{{ $title }}</h1>
+@include('partials.page.en-tete')
+<div class="conteneur py-12 md:py-16">
+    @include('partials.contenu', ['blocs' => $content ?? null])
+</div>
 @endsection

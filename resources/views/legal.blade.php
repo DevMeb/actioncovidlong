@@ -1,6 +1,8 @@
 @extends('layout')
 
 @section('contenu')
-<h1>{{ $title }}</h1>
-{!! app(\App\Content\Support\VariablesGlobales::class)->remplacer($content->value()) !!}
+@include('partials.page.en-tete')
+<div class="conteneur py-12 md:py-16">
+    @include('partials.contenu', ['blocs' => $content, 'variables' => true])
+</div>
 @endsection

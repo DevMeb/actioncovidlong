@@ -11,10 +11,10 @@ class LogosEtFaviconsTest extends TestCase
         $html = $this->get('/l-association')->assertOk()->getContent();
 
         $this->assertMatchesRegularExpression(
-            '#<header>\s*<a href="/">\s*<img src="[^"]+/logo-acl-icone-[^"]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid – Accueil"#u',
+            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-icone-[^"]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid – Accueil"#su',
             $html,
         );
-        $this->assertMatchesRegularExpression('#<footer>\s*<img src="[^"]+/logo-acl-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long#u', $html);
+        $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long#su', $html);
     }
 
     public function test_les_favicons_sont_declares_et_presents(): void
@@ -35,10 +35,13 @@ class LogosEtFaviconsTest extends TestCase
 
     public function test_le_menu_affiche_accueil_et_met_contact_en_bouton(): void
     {
-        $html = $this->get('/')->getContent();
+        $html = $this->get('/l-association')->getContent();
+        preg_match('#<nav id="menu-principal".*?</nav>#s', $html, $menu);
 
-        $this->assertMatchesRegularExpression('#<a href="/"[^>]*>Accueil</a>#', $html);
-        $this->assertMatchesRegularExpression('#<a href="/contact"[^>]*data-bouton\s*>Contact</a>#', $html);
-        $this->assertSame(1, substr_count($html, 'data-bouton'));
+        $this->assertMatchesRegularExpression('#<a href="/"[^>]*>Accueil</a>#', $menu[0]);
+        $this->assertMatchesRegularExpression('#<a href="/l-association"\s+aria-current="page"#', $menu[0]);
+        // Contact : bouton dans l'en-tête (et dans le menu mobile), pas un lien du menu horizontal.
+        $this->assertMatchesRegularExpression('#<a href="/contact" class="bouton bouton-primaire max-sm:hidden"\s*>Contact</a>#', $html);
+        $this->assertDoesNotMatchRegularExpression('#<a href="/contact"[^>]*class="flex min-h-11#', $menu[0]);
     }
 }

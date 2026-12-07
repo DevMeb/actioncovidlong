@@ -1,0 +1,21 @@
+{{-- En-tête des pages intérieures : fil d'Ariane, titre, chapô, image principale. --}}
+@php
+    $entreeCourante = isset($id) ? \Statamic\Facades\Entry::find((string) $id) : null;
+    $imagePrincipale = \App\Content\Support\ImageResponsive::depuis($hero_image ?? null);
+@endphp
+<div class="border-b border-gris-200 bg-gris-50">
+    <div class="conteneur py-10 md:py-14">
+        <x-fil-ariane :etapes="\App\Content\FilAriane::pour($entreeCourante)" class="mb-6" />
+        <h1 class="m-0 max-w-4xl text-[2rem] font-extrabold md:text-5xl">{{ $title }}</h1>
+        <div class="filet-tricolore mt-6" aria-hidden="true"></div>
+        @if (filled((string) ($intro ?? '')))
+            <p class="mt-6 mb-0 max-w-3xl text-xl leading-normal text-gris-700 md:text-[1.375rem]">{{ $intro }}</p>
+        @endif
+    </div>
+</div>
+@if ($imagePrincipale)
+    <div class="conteneur mt-10">
+        <x-image :image="$imagePrincipale" sizes="(min-width: 85rem) 80rem, 100vw" chargement="eager"
+                 class="max-h-[32rem] w-full rounded-image object-cover" />
+    </div>
+@endif

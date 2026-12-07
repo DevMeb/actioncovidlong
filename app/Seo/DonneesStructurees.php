@@ -2,8 +2,8 @@
 
 namespace App\Seo;
 
+use App\Content\FilAriane;
 use Statamic\Contracts\Entries\Entry;
-use Statamic\Facades\Entry as Entries;
 
 /**
  * Données structurées JSON-LD (SPEC §9) : NGO sur l'accueil, Article sur les
@@ -76,48 +76,20 @@ class DonneesStructurees
     /** @return array<string, mixed>|null */
     private function filAriane(Entry $entree): ?array
     {
-        $etapes = collect($this->ancetres($entree))->push($entree)
-            ->prepend(Entries::query()->where('collection', 'pages')->where('slug', 'accueil')->first())
-            ->filter()
-            ->unique(fn (Entry $e) => $e->id())
-            ->values();
+        $etapes = FilAriane::pour($entree);
 
-        if ($etapes->count() < 2) {
+        if (count($etapes) < 2) {
             return null;
         }
 
         return [
             '@type' => 'BreadcrumbList',
-            'itemListElement' => $etapes->map(fn (Entry $e, int $i) => [
+            'itemListElement' => collect($etapes)->map(fn (array $etape, int $i) => [
                 '@type' => 'ListItem',
                 'position' => $i + 1,
-                'name' => $e->url() === '/' ? 'Accueil' : (string) $e->get('title'),
-                'item' => Url::absolue($e->url()),
+                'name' => $etape['titre'],
+                'item' => Url::absolue($etape['url']),
             ])->all(),
         ];
-    }
-
-    /** @return list<Entry> Pages parentes, de la plus haute à la plus proche. */
-    private function ancetres(Entry $entree): array
-    {
-        if ($entree->collectionHandle() === 'articles') {
-            return array_filter([$this->pageDeRubrique($entree)]);
-        }
-
-        $ancetres = [];
-        for ($parent = $entree->parent(); $parent; $parent = $parent->parent()) {
-            array_unshift($ancetres, $parent);
-        }
-
-        return $ancetres;
-    }
-
-    /** Page qui liste la première rubrique de l'article (repli : Actualités et ressources). */
-    private function pageDeRubrique(Entry $article): ?Entry
-    {
-        $rubrique = collect($article->get('rubriques'))->first();
-
-        return ($rubrique ? Entries::query()->where('collection', 'pages')->where('rubrique', $rubrique)->first() : null)
-            ?? Entries::query()->where('collection', 'pages')->where('slug', 'actualites-et-ressources')->first();
     }
 }

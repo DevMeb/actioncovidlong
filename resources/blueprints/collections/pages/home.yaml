@@ -6,14 +6,14 @@ tabs:
     sections:
       -
         display: 'Bandeau principal'
-        instructions: "Le slogan et les trois axes (Sensibiliser – Informer – Prévenir) se modifient dans Globals › L'association."
+        instructions: "Le statut, le slogan et les trois axes (Sensibiliser – Informer – Prévenir) se modifient dans Globales › L'association."
         fields:
           -
             handle: title
             field:
               type: text
               display: "Titre de l'accueil"
-              instructions: 'Grand titre de la page (titre de niveau 1).'
+              instructions: "Grand titre de la page (titre de niveau 1). La partie après le tiret « – » s'affiche en dessous, plus petite."
               required: true
               validate:
                 - required
@@ -43,6 +43,17 @@ tabs:
                       - pages
                     validate:
                       - required
+          -
+            handle: mobilisations_photos
+            field:
+              type: assets
+              display: 'Photos des mobilisations'
+              instructions: "Affichées en noir et blanc à droite du titre. Une seule photo (ou une mosaïque) donne le meilleur résultat ; plusieurs photos s'affichent en grille. Chaque photo doit avoir un texte alternatif. Sans photo, la mosaïque fournie par l'association est affichée."
+              container: images
+              mode: grid
+              max_files: 4
+              validate:
+                - 'new App\Content\Rules\TexteAlternatifRenseigne'
   presentation:
     display: Présentation
     sections:
@@ -117,6 +128,12 @@ tabs:
         display: "Bloc avec l'escargot"
         fields:
           -
+            handle: comprendre_surtitre
+            field:
+              type: text
+              display: Surtitre
+              instructions: 'Petit texte en capitales au-dessus du titre.'
+          -
             handle: comprendre_titre
             field:
               type: text
@@ -135,7 +152,7 @@ tabs:
             field:
               type: assets
               display: Illustration
-              instructions: "L'escargot « Le COVID loooong »."
+              instructions: "L'escargot « Le COVID loooong ». Sans image choisie, l'illustration fournie par l'association est affichée."
               container: images
               max_files: 1
               mode: list
@@ -153,7 +170,7 @@ tabs:
               create: false
               mode: select
   publications:
-    display: 'Publications et mobilisations'
+    display: 'Publications et bandeau'
     sections:
       -
         display: 'Dernières publications'
@@ -178,39 +195,41 @@ tabs:
                 - integer
                 - 'min:3'
                 - 'max:6'
+          -
+            handle: publications_lien
+            field:
+              type: entries
+              display: 'Lien « toutes les publications »'
+              instructions: 'Page vers laquelle mène le lien à droite du titre.'
+              collections:
+                - pages
+              max_items: 1
+              create: false
+              mode: select
+              width: 50
+          -
+            handle: publications_lien_texte
+            field:
+              type: text
+              display: 'Texte du lien'
+              width: 50
       -
-        display: 'Nos mobilisations'
+        display: 'Bandeau final'
+        instructions: 'Bandeau sombre en bas de la page : une phrase forte, les trois axes et un bouton.'
         fields:
           -
             handle: mobilisations_titre
             field:
               type: text
-              display: 'Titre de la section'
-              default: 'Nos mobilisations'
+              display: 'Phrase du bandeau'
               validate:
                 - required
-          -
-            handle: mobilisations_texte
-            field:
-              type: textarea
-              display: Texte
-              instructions: 'Facultatif : une phrase de présentation.'
-          -
-            handle: mobilisations_photos
-            field:
-              type: assets
-              display: Photos
-              instructions: "Photos des mobilisations (affichées en noir et blanc). L'ordre ici est l'ordre d'affichage. Chaque photo doit avoir un texte alternatif."
-              container: images
-              mode: grid
-              validate:
-                - 'new App\Content\Rules\TexteAlternatifRenseigne'
           -
             handle: mobilisations_lien
             field:
               type: entries
-              display: 'Page liée'
-              instructions: 'Page vers laquelle mène le lien de la section (par exemple « Nos actions et plaidoyers »).'
+              display: 'Page du bouton'
+              instructions: 'Le bouton reprend le titre de la page (par exemple « Nos actions et plaidoyers »).'
               collections:
                 - pages
               max_items: 1

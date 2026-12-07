@@ -114,7 +114,7 @@ class FormulaireContactTest extends TestCase
             ->assertSee('href="#contact-form-consentement-field-accepte"', false)
             ->assertSee('aria-describedby="contact-form-email-field-aide contact-form-email-field-erreur"', false)
             ->assertSee('aria-invalid="true"', false)
-            ->assertSee('<p id="contact-form-email-field-erreur">', false)
+            ->assertSee('id="contact-form-email-field-erreur"', false)
             ->assertSee('value="Camille Martin"', false);
     }
 
@@ -137,7 +137,7 @@ class FormulaireContactTest extends TestCase
     public function test_la_page_contact_affiche_la_case_rgpd_le_pot_de_miel_et_la_mention_sur_les_donnees(): void
     {
         $this->get('/contact')->assertOk()
-            ->assertSee('type="checkbox" id="contact-form-consentement-field-accepte" name="consentement[]"', false)
+            ->assertSee('id="contact-form-consentement-field-accepte" name="consentement[]"', false)
             ->assertSee('name="site_web"', false)
             ->assertSee('href="/politique-de-confidentialite"', false)
             ->assertSee('Envoyer le message');
