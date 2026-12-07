@@ -44,4 +44,5 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [ ] 6. SEO / accessibilité / performance
   - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
 - [ ] 7. Déploiement VPS + sauvegardes + docs
+  - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
 - [ ] 8. Recette cliente

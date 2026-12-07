@@ -5,7 +5,7 @@ fields:
     field:
       type: bard
       display: Contenu
-      instructions: "Texte de la page. Utilisez « Intertitre 2 » pour les grandes parties et « Intertitre 3 » pour les sous-parties. Le bouton « + » ajoute une image, un document PDF, un bouton, un encadré ou une vidéo."
+      instructions: "Texte de la page. Utilisez « Titre 2 » (bouton H2) pour les grandes parties et « Titre 3 » (H3) pour les sous-parties. Le bouton « + » ajoute une image, un document PDF, un bouton, un encadré ou une vidéo."
       buttons:
         - h2
         - h3
