@@ -42,5 +42,6 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
   - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter
 - [ ] 6. SEO / accessibilité / performance
+  - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
 - [ ] 7. Déploiement VPS + sauvegardes + docs
 - [ ] 8. Recette cliente
