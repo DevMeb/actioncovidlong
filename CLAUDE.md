@@ -29,12 +29,18 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 - `resources/brand/logo-escargot.png` — illustration escargot « Le COVID loooong » (accueil, 404)
 - `resources/brand/mosaique-actions.png` — mosaïque photos N&B des mobilisations
 
+`npm run images` régénère depuis ces fichiers les favicons, l'image de partage par défaut et les WebP de repli (`public/images/`).
+
+## Design
+
+Maquette retenue **provisoirement : proposition A « Sobre et équilibré »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), en attendant la réponse de Nora. Les propositions B et C sont sur le même canevas : en cas de changement, adapter les jetons de `resources/css/app.css` (`@theme`, composants) et les partials de `resources/views/partials/site/`.
+
 ## Avancement
 
 Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 
 - [x] 1. Installation
-- [ ] 2. Design system
+- [x] 2. Design system (maquette A provisoire : couleurs aux contrastes mesurés, typographie, composants, en-tête et pied de page, menu responsive)
 - [x] 3. Modèle de contenu
 - [ ] 4. Templates
   - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible — rendu minimal en attendant la maquette

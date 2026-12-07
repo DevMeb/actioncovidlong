@@ -1,6 +1,7 @@
 /**
- * Génère les favicons et l'image de partage par défaut à partir des logos SVG.
- * Usage : npm run favicons (à relancer si les logos de resources/brand/ changent).
+ * Génère, à partir de resources/brand/ : favicons, image de partage par défaut et
+ * versions WebP des illustrations de marque (images de repli de l'accueil et de la 404).
+ * Usage : npm run images (à relancer si un fichier de resources/brand/ change).
  */
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -45,4 +46,14 @@ await sharp({ create: { width: 1200, height: 630, channels: 4, background: blanc
     .png({ compressionLevel: 9 })
     .toFile('public/images/partage-defaut.png');
 
-console.log('Favicons et image de partage générés.');
+// Illustrations de marque en WebP responsives (repli quand l'admin n'a pas choisi d'image).
+for (const [source, nom, largeurs] of [
+    ['resources/brand/logo-escargot.png', 'escargot', [480, 960]],
+    ['resources/brand/mosaique-actions.png', 'mosaique-actions', [480, 960, 1600]],
+]) {
+    for (const largeur of largeurs) {
+        await sharp(source).resize({ width: largeur }).webp({ quality: 80 }).toFile(`public/images/${nom}-${largeur}.webp`);
+    }
+}
+
+console.log('Favicons, image de partage et illustrations générés.');

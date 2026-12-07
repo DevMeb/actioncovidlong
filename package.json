@@ -5,7 +5,7 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "favicons": "node scripts/favicons.mjs"
+        "images": "node scripts/images.mjs"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
