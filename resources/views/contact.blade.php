@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <h1>{{ $title }}</h1>
 @include('partials.contenu', ['blocs' => $content])
 <s:form:create in="contact">
@@ -16,3 +19,4 @@
     <input type="text" name="{{ $honeypot }}" tabindex="-1" autocomplete="off" hidden>
     <button type="submit">Envoyer</button>
 </s:form:create>
+@endsection

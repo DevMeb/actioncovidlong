@@ -5,7 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                // Logos servis avec une URL versionnée (Vite::asset()).
+                'resources/brand/logo-acl-icone.svg',
+                'resources/brand/logo-acl.svg',
+            ],
             refresh: true,
         }),
         tailwindcss(),

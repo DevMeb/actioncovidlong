@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <h1>{{ $title }}</h1>
 @include('partials.contenu', ['blocs' => $content])
 <h2>Derniers articles</h2>
@@ -9,3 +12,4 @@
         <li>{{ $ressource->title }} ({{ $ressource->kind?->label() }})</li>
     @endforeach
 </ul>
+@endsection

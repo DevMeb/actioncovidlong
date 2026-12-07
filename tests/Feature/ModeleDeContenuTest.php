@@ -99,10 +99,10 @@ class ModeleDeContenuTest extends TestCase
     public function test_le_menu_principal_reprend_l_arborescence_validee_avec_les_intitules_complets(): void
     {
         $tree = Nav::find('main')->in('default')->tree();
-        $titres = collect($tree)->map(fn ($item) => Entry::find($item['entry'])->title)->all();
+        $titres = collect($tree)->map(fn ($item) => $item['title'] ?? Entry::find($item['entry'])->title)->all();
 
         $this->assertSame([
-            'Action Covid Long – Les Oubliés du Covid', "L'association", 'Comprendre le COVID long',
+            'Accueil', "L'association", 'Comprendre le COVID long',
             'Parcours de soins et accompagnement', 'Droits et enjeux sociaux', 'Prévention et santé publique',
             'Nos actions et plaidoyers', 'Actualités et ressources', 'Contact',
         ], $titres);

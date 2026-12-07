@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <article>
     <h1>{{ $title }}</h1>
     <p>{{ $type->label() }} – {{ $date->translatedFormat('j F Y') }}</p>
@@ -13,3 +16,4 @@
     @endforeach
     <p>{{ $avertissement_medical->texte }}</p>
 </article>
+@endsection

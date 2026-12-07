@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <h1>{{ $title }}</h1>
 <dl>
     <dt>Association</dt><dd>{{ $association->nom }}</dd>
@@ -7,3 +10,4 @@
     <dt>Hébergeur</dt><dd>{{ $association->hebergeur }}</dd>
 </dl>
 @include('partials.contenu', ['blocs' => $content])
+@endsection

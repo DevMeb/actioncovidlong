@@ -22,7 +22,10 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 ## Assets fournis
 
-- `resources/brand/logo-acl.png` — logo principal (PNG, effets 3D ; version SVG à venir)
+- `resources/brand/logo-acl-icone.svg` — icône « ACL + bombe » : en-tête du site et source des favicons
+- `resources/brand/logo-acl.svg` — logo complet avec slogan : pied de page et image de partage par défaut
+- `resources/brand/logo-acl-sans-slogan.svg` — logo complet sans slogan (réserve)
+- `resources/brand/logo-acl.png` — ancien logo PNG à effets 3D (remplacé par les SVG)
 - `resources/brand/logo-escargot.png` — illustration escargot « Le COVID loooong » (accueil, 404)
 - `resources/brand/mosaique-actions.png` — mosaïque photos N&B des mobilisations
 
@@ -35,6 +38,7 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [x] 3. Modèle de contenu
 - [ ] 4. Templates
 - [ ] 5. Contenu initial
+  - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
 - [ ] 6. SEO / accessibilité / performance
 - [ ] 7. Déploiement VPS + sauvegardes + docs
 - [ ] 8. Recette cliente

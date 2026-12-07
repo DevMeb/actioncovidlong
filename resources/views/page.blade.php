@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <h1>{{ $title }}</h1>
 @if ($intro->value())
     <p>{{ $intro }}</p>
@@ -11,3 +14,4 @@
         ->whereTaxonomy('rubriques::'.$rubrique->value()->slug())
         ->orderByDesc('date')->get()])
 @endif
+@endsection

@@ -1,3 +1,6 @@
+@extends('layout')
+
+@section('contenu')
 <h1>{{ $title }}</h1>
 <p>{{ $association->slogan }}</p>
 <ul>
@@ -34,3 +37,4 @@
 @if ($lien = $mobilisations_lien->value())
     <a href="{{ $lien->url }}">{{ $lien->title }}</a>
 @endif
+@endsection

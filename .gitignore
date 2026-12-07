@@ -32,3 +32,6 @@ Thumbs.db
 /public/vendor/statamic
 /storage/forms
 /public/assets
+
+# Métadonnées Windows de téléchargement
+*:Zone.Identifier
