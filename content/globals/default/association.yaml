@@ -10,3 +10,14 @@ axes:
   -
     libelle: Prévenir
     couleur: vert
+adresse: '[Adresse du siège]'
+rna: '[W000000000]'
+siren: '[SIREN]'
+email: '[E-mail de contact]'
+telephone: '[Téléphone]'
+responsable_publication: '[Prénom Nom]'
+responsable_qualite: '[président·e]'
+hebergeur_nom: "[Raison sociale de l'hébergeur]"
+hebergeur_adresse: "[Adresse de l'hébergeur]"
+hebergeur_telephone: "[Téléphone de l'hébergeur]"
+hebergeur_localisation: '[pays / localisation des serveurs]'

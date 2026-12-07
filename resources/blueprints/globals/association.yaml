@@ -59,16 +59,20 @@ tabs:
               type: text
               input_type: email
               display: 'E-mail de contact'
-              instructions: 'Affiché sur le site. Les messages du formulaire de contact sont envoyés à cette adresse.'
-              validate:
-                - nullable
-                - email
+              instructions: "Affiché sur le site (pages légales, contact). Les messages du formulaire de contact sont envoyés à cette adresse. Tant qu'elle n'est pas valide, ils partent vers l'adresse technique du site."
+          -
+            handle: telephone
+            field:
+              type: text
+              input_type: tel
+              display: Téléphone
+              instructions: 'Affiché dans les mentions légales.'
           -
             handle: adresse
             field:
               type: textarea
               display: 'Adresse du siège'
-              instructions: 'Affichée dans les mentions légales.'
+              instructions: 'Affichée dans les mentions légales et la politique de confidentialité.'
   legal:
     display: 'Mentions légales'
     sections:
@@ -95,13 +99,42 @@ tabs:
             field:
               type: text
               display: 'Responsable de la publication'
-              instructions: "Nom et qualité (par exemple « Nora X, présidente »)."
+              instructions: 'Prénom et nom. Repris aussi comme représentant·e de l’association dans la politique de confidentialité.'
+              width: 50
           -
-            handle: hebergeur
+            handle: responsable_qualite
+            field:
+              type: text
+              display: 'Qualité du ou de la responsable'
+              instructions: 'Par exemple « présidente ».'
+              width: 50
+      -
+        display: Hébergeur
+        instructions: "Obligation légale : l'entreprise qui héberge le site."
+        fields:
+          -
+            handle: hebergeur_nom
+            field:
+              type: text
+              display: "Raison sociale de l'hébergeur"
+          -
+            handle: hebergeur_adresse
             field:
               type: textarea
-              display: Hébergeur
-              instructions: "Nom, adresse et téléphone de l'hébergeur du site (obligation légale)."
+              display: "Adresse de l'hébergeur"
+          -
+            handle: hebergeur_telephone
+            field:
+              type: text
+              display: "Téléphone de l'hébergeur"
+              width: 50
+          -
+            handle: hebergeur_localisation
+            field:
+              type: text
+              display: 'Localisation des serveurs'
+              instructions: 'Pays ou ville (politique de confidentialité).'
+              width: 50
   reseaux:
     display: 'Réseaux sociaux'
     sections:

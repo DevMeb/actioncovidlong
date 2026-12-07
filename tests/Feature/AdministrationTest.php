@@ -34,7 +34,7 @@ class AdministrationTest extends TestCase
 
     public function test_les_pages_existantes_s_editent(): void
     {
-        foreach (['accueil', 'l-association', 'contact'] as $slug) {
+        foreach (['accueil', 'l-association', 'contact', 'mentions-legales'] as $slug) {
             $entry = Entry::query()->where('collection', 'pages')->where('slug', $slug)->first();
             $this->get($this->cp("collections/pages/entries/{$entry->id()}"))->assertOk();
         }

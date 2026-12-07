@@ -39,6 +39,7 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [ ] 4. Templates
 - [ ] 5. Contenu initial
   - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
+  - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter
 - [ ] 6. SEO / accessibilité / performance
 - [ ] 7. Déploiement VPS + sauvegardes + docs
 - [ ] 8. Recette cliente

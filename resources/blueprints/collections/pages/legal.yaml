@@ -1,0 +1,59 @@
+title: 'Page légale'
+tabs:
+  main:
+    display: Contenu
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Titre
+              required: true
+              validate:
+                - required
+          -
+            handle: content
+            field:
+              type: bard
+              display: Texte
+              instructions: "Les éléments entre doubles accolades, comme {{ association:adresse }}, sont remplacés automatiquement par les informations saisies dans Globals › L'association (ou {{ avertissement_medical:texte }} par l'avertissement médical). Ne les modifiez pas ici : complétez les Globals. Les éléments entre [crochets] restent à compléter directement dans ce texte."
+              buttons:
+                - h2
+                - h3
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - anchor
+                - removeformat
+              toolbar_mode: fixed
+              save_html: false
+              remove_empty_nodes: trim
+              smart_typography: false
+              link_noopener: true
+              link_collections:
+                - pages
+  seo:
+    display: Référencement
+    sections:
+      -
+        display: 'Google et réseaux sociaux'
+        fields:
+          -
+            import: seo
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Adresse (URL)'
+              instructions: "À ne pas modifier une fois le site en ligne."
+              localizable: true
+              validate:
+                - 'max:200'
