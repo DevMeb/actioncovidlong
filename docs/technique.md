@@ -78,6 +78,8 @@ Pas de base de données ni de worker : les e-mails du formulaire partent pendant
 
 ### Premier déploiement (adresse provisoire covidlong.devmeb.com)
 
+Procédure détaillée, commande par commande : [`deploy/README.md`](../deploy/README.md). Résumé :
+
 Les commandes sont lancées par Mehdi sur le VPS, une par une. L'ordre :
 
 1. **DNS** : enregistrement `A` `covidlong.devmeb.com` → `87.106.98.119`.
