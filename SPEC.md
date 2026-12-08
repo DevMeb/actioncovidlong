@@ -202,8 +202,8 @@ Astuce de cohérence : rappeler le logo en attribuant une couleur par axe (Sensi
 
 ### 5.4 Logos fournis
 
-- **Logo ACL** (lettres ACL, bombe « Les oubliés », texte « ACTIONCOVIDLONG » + slogan) — fourni en PNG avec effets 3D brillants. Pour l'en-tête : version plate / SVG à obtenir ou à redessiner (validation cliente). En attendant, utiliser le PNG.
-- **Logo escargot** (« Le COVID loooong ») — illustration à intégrer sur la page d'accueil (voir §6). Droits d'utilisation confirmés.
+- **Logo ACL : le sceau au ruban** (validé pour le site web). Fichiers, usages et règles (tailles minimales, marges, couleurs, texte alternatif) : voir **`LOGO.md`**. En résumé : version horizontale (sceau + nom) dans l'en-tête, sceau seul dans le pied de page, ruban seul sous 48 px, version fond sombre pour les bandeaux noirs, favicons et image de partage fournis. Il remplace l'ancien logo (lettres ACL et bombe « Les oubliés »), qui n'est plus utilisé.
+- **Logo escargot** (« Le COVID loooong ») — illustration à intégrer sur la page d'accueil (voir §6) et sur la page 404. Droits d'utilisation confirmés.
 
 ---
 
