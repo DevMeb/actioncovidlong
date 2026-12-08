@@ -7,9 +7,6 @@
         </a>
 
         <div class="flex items-center gap-5">
-            @if ($site['slogan'])
-                <p class="m-0 hidden text-[0.9375rem] text-gris-600 italic xl:block">{{ $site['slogan'] }}</p>
-            @endif
             @foreach ($site['boutons'] as $bouton)
                 <a href="{{ $bouton['url'] }}" class="bouton bouton-primaire max-sm:hidden" @if ($bouton['courant']) aria-current="page" @endif>{{ $bouton['titre'] }}</a>
             @endforeach

@@ -4,7 +4,8 @@
     [$titrePrincipal, $titreSecondaire] = array_pad(explode(' – ', (string) $title, 2), 2, null);
     [$sloganDebut, $sloganFin] = array_pad(explode(', ', $site['slogan'] ?? '', 2), 2, null);
     // Classes complètes (Tailwind ne détecte pas les classes construites dynamiquement).
-    $pastilles = ['bg-fuchsia-100 text-fuchsia-700', 'bg-bleu-100 text-bleu-700', 'bg-vert-100 text-vert-700'];
+    $couleursTexte = ['fuchsia' => 'text-fuchsia-700', 'bleu' => 'text-bleu-700', 'vert' => 'text-vert-700'];
+    $couleursDecor = ['fuchsia' => 'bg-fuchsia-500', 'bleu' => 'bg-bleu-500', 'vert' => 'bg-vert-500'];
     $couleursSurNuit = ['fuchsia' => 'text-fuchsia-300', 'bleu' => 'text-bleu-300', 'vert' => 'text-vert-300'];
     $icones = ['sante', 'personnes', 'medaille', 'porte-voix', 'balance'];
     $photos = \App\Content\Support\Valeurs::liste($mobilisations_photos)
@@ -45,9 +46,13 @@
             </p>
         @endif
         @if ($site['axes'])
-            <ul class="m-0 flex list-none flex-wrap gap-3 p-0">
+            {{-- Les trois axes : texte simple (pas de forme de bouton), une marque de couleur par axe comme le ruban du logo. --}}
+            <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 font-display text-lg font-bold">
                 @foreach ($site['axes'] as $axe)
-                    <li class="pastille pastille-{{ $axe['couleur'] ?? 'fuchsia' }} px-4.5 py-2 text-base">{{ $axe['libelle'] }}</li>
+                    <li class="flex items-center gap-2.5 {{ $couleursTexte[$axe['couleur'] ?? 'fuchsia'] ?? 'text-fuchsia-700' }}">
+                        <span class="h-1.5 w-5 rounded-full {{ $couleursDecor[$axe['couleur'] ?? 'fuchsia'] ?? 'bg-fuchsia-500' }}" aria-hidden="true"></span>
+                        {{ $axe['libelle'] }}
+                    </li>
                 @endforeach
             </ul>
         @endif
@@ -98,17 +103,18 @@
 {{-- ENGAGEMENTS --}}
 @if ($engagements->value())
     <section class="conteneur py-16 md:py-24" aria-labelledby="titre-engagements">
-        <h2 id="titre-engagements" class="titre-section mb-10 text-center">{{ $engagements_titre }}</h2>
-        <ul class="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-5">
+        <h2 id="titre-engagements" class="titre-section mb-8 md:mb-10">{{ $engagements_titre }}</h2>
+        {{-- Liste compacte : une ligne par engagement, sans cartes (cinq mots ne justifient pas cinq blocs). --}}
+        <ul class="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-5 p-0 min-[30rem]:grid-cols-2 lg:grid-cols-5">
             @foreach ($engagements->value() as $engagement)
-                <li class="carte flex flex-col items-center gap-4 px-5 py-8 text-center">
-                    <span class="flex size-16 items-center justify-center rounded-full {{ $pastilles[$loop->index % 3] }}">
-                        <x-icone :nom="$icones[$loop->index % 5]" taille="30" />
+                <li class="flex items-start gap-3 lg:border-l-2 lg:border-fuchsia-200 lg:pl-5">
+                    <x-icone :nom="$icones[$loop->index % 5]" taille="26" class="mt-0.5 text-fuchsia-700" />
+                    <span class="flex flex-col gap-1">
+                        <span class="font-display text-lg leading-snug font-bold">{{ $engagement['titre'] }}</span>
+                        @if (filled((string) ($engagement['texte'] ?? '')))
+                            <span class="text-base text-gris-700">{{ $engagement['texte'] }}</span>
+                        @endif
                     </span>
-                    <span class="font-display text-lg font-bold">{{ $engagement['titre'] }}</span>
-                    @if (filled((string) ($engagement['texte'] ?? '')))
-                        <span class="text-base text-gris-700">{{ $engagement['texte'] }}</span>
-                    @endif
                 </li>
             @endforeach
         </ul>
@@ -118,7 +124,8 @@
 {{-- COMPRENDRE LE COVID LONG --}}
 <section class="bg-fuchsia-50" aria-labelledby="titre-comprendre">
     <div class="conteneur grid items-center gap-12 py-16 md:grid-cols-[minmax(0,24rem)_1fr] md:py-22 lg:gap-14">
-        <x-image :image="$escargot" sizes="(min-width: 48rem) 24rem, 80vw" class="mx-auto h-auto w-full max-w-sm rounded-image" />
+        {{-- mix-blend-multiply : le fond blanc de l'illustration prend la couleur de la section (pas de recadrage : la queue de l'escargot dépasse du disque). --}}
+        <x-image :image="$escargot" sizes="(min-width: 48rem) 24rem, 80vw" class="mx-auto h-auto w-full max-w-sm mix-blend-multiply" />
         <div class="flex flex-col gap-5">
             @if ($comprendre_surtitre->value())
                 <p class="surtitre text-fuchsia-700">{{ $comprendre_surtitre }}</p>
