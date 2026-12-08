@@ -31,6 +31,10 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 `npm run images` régénère depuis ces fichiers les favicons, l'image de partage par défaut et les WebP de repli (`public/images/`).
 
+## Production
+
+Adresse provisoire **covidlong.devmeb.com** (non indexée : `SITE_INDEXABLE=false`) en attendant l'achat de actioncovidlong.fr. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Détails : `docs/technique.md`.
+
 ## Design
 
 Maquette retenue **provisoirement : proposition A « Sobre et équilibré »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), en attendant la réponse de Nora. Les propositions B et C sont sur le même canevas : en cas de changement, adapter les jetons de `resources/css/app.css` (`@theme`, composants) et les partials de `resources/views/partials/site/`.
@@ -54,4 +58,8 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
 - [ ] 7. Déploiement VPS + sauvegardes + docs
   - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
+  - [x] Fichiers de déploiement (Dockerfile, compose, `deploy.sh`, proxy, CI/CD) : contenu en volumes Docker, `site:verifier` avant mise en ligne, smoke test vert (déploiement, contenu conservé, SMTP, sauvegarde et restauration)
+  - [x] Sauvegarde nocturne `deploy/backup-actioncovidlong.sh` (30 jours) + copie sur le PC via `copie-sauvegardes-vps`
+  - [x] `docs/technique.md` : installation, déploiement, restauration, bascule de domaine
+  - [ ] Mise en ligne sur l'adresse provisoire covidlong.devmeb.com (DNS, certificat, proxy, compte admin, mail, CD) — commandes VPS lancées par Mehdi
 - [ ] 8. Recette cliente (avant la mise en ligne : supprimer les articles « [Démonstration] »)
