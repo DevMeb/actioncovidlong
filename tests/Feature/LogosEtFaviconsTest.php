@@ -52,4 +52,15 @@ class LogosEtFaviconsTest extends TestCase
         $this->assertMatchesRegularExpression('#<a href="/contact" class="bouton bouton-primaire max-sm:hidden"\s*>Contact</a>#', $html);
         $this->assertDoesNotMatchRegularExpression('#<a href="/contact"[^>]*class="flex min-h-11#', $menu[0]);
     }
+
+    public function test_le_sceau_s_affiche_sur_l_association_et_la_404_seulement_si_demande(): void
+    {
+        $sceau = '#<img src="[^"]+/logo-acl-sceau-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#u';
+        $horsPiedDePage = fn (string $html) => preg_replace('#<footer.*</footer>#s', '', $html);
+
+        $this->assertMatchesRegularExpression($sceau, $horsPiedDePage($this->get('/l-association')->getContent()));
+        $this->assertMatchesRegularExpression($sceau, $horsPiedDePage($this->get('/page-inexistante')->assertNotFound()->getContent()));
+        // Interrupteur désactivé par défaut sur les autres pages.
+        $this->assertDoesNotMatchRegularExpression($sceau, $horsPiedDePage($this->get('/droits-et-enjeux-sociaux')->getContent()));
+    }
 }

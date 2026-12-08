@@ -25,6 +25,13 @@ tabs:
             handle: content
             field: contenu_riche.contenu
           -
+            handle: afficher_sceau
+            field:
+              type: toggle
+              display: "Afficher le sceau de l'association"
+              instructions: "Affiche le logo (sceau au ruban) à côté du titre de la page. Prévu pour la page « L'association »."
+              default: false
+          -
             handle: hero_image
             field:
               type: assets
