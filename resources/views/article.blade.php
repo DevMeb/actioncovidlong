@@ -62,7 +62,7 @@
 
             @if ($image)
                 <figure class="mb-10">
-                    <x-image :image="$image" sizes="(min-width: 48rem) 42rem, 100vw" chargement="eager" class="h-auto w-full rounded-image" />
+                    <x-image :image="$image" sizes="(min-width: 48rem) 42rem, 100vw" :prioritaire="true" class="h-auto w-full rounded-image" />
                 </figure>
             @endif
 

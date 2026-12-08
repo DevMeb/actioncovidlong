@@ -15,7 +15,7 @@
 </div>
 @if ($imagePrincipale)
     <div class="conteneur mt-10">
-        <x-image :image="$imagePrincipale" sizes="(min-width: 85rem) 80rem, 100vw" chargement="eager"
+        <x-image :image="$imagePrincipale" sizes="(min-width: 85rem) 80rem, 100vw" :prioritaire="true"
                  class="max-h-[32rem] w-full rounded-image object-cover" />
     </div>
 @endif

@@ -167,3 +167,37 @@ Cette procédure est testée par le smoke test (section 9).
 - **Mises à jour** : `dphp composer update` (Laravel, Statamic), puis tests, smoke test et déploiement. Lire les notes de version de Statamic avant une version majeure.
 - **Image PHP** : tag exact obligatoire, avec une garde dans le Dockerfile qui fait échouer le build sous PHP 8.4.27 (failles PHP2Shell).
 - **Messages du formulaire** : ils sont conservés dans l'admin (Formulaires › Contact). Les supprimer après la durée annoncée dans la politique de confidentialité.
+
+## 8. Audit SEO, accessibilité et performance
+
+Outil : `scripts/audit/` (Chromium + Lighthouse 13 + axe-core 4). Il mesure, pour chaque page :
+
+- Lighthouse en mobile et en desktop ;
+- axe-core sur les règles WCAG 2.1 A et AA ;
+- le reflow à 320 px et à 640 px (zoom à 200 %) ;
+- le focus visible au clavier ;
+- le lien d'évitement et le menu burger au clavier.
+
+```bash
+docker build -t acl-audit scripts/audit
+# Pile de production locale démarrée (voir smoke test) :
+docker run --rm --network sites_network -v "$PWD/scripts/audit/audit.mjs:/audit/audit.mjs:ro" \
+  -v /tmp/rapports:/audit/rapports acl-audit node /audit/audit.mjs
+# En production : ajouter -e BASE=https://covidlong.devmeb.com (sans --network)
+```
+
+Résultat dans `rapports/resultats.json`. Audit du 08/12/2026, sur la pile de production locale avec `SITE_INDEXABLE=true` :
+
+| Mesure | Résultat |
+|---|---|
+| Performance | 99 à 100 (LCP mobile ≤ 2,1 s, CLS ≤ 0,04) |
+| Accessibilité | 100 sur toutes les pages ; axe-core : aucune violation |
+| SEO | 100 (69 sur l'adresse provisoire, à cause du `noindex` volontaire) |
+| Bonnes pratiques | 78 en local, sans HTTPS ni HTTP/2 : à mesurer en production derrière le proxy |
+| Zoom 200 % et 320 px | aucun débordement horizontal |
+| Clavier | focus visible sur tous les éléments, lien d'évitement et menu burger fonctionnels |
+
+Corrigé à l'issue de l'audit :
+
+- lien souligné dans la mention sur les données du formulaire (WCAG 1.4.1) ;
+- `fetchpriority="high"` sur les images principales (LCP).

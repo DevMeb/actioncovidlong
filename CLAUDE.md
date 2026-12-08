@@ -56,6 +56,8 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [ ] Textes des autres rubriques, premiers articles, photos HD (en attente de la cliente)
 - [ ] 6. SEO / accessibilité / performance
   - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
+  - [x] Audit local (`scripts/audit/`, résultats dans `docs/technique.md` §8) : performance 99-100, accessibilité 100, SEO 100, axe-core sans violation, zoom 200 % et clavier OK
+  - [ ] Audit en production derrière le proxy (bonnes pratiques : HTTPS, HTTP/2, en-têtes)
 - [ ] 7. Déploiement VPS + sauvegardes + docs
   - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
   - [x] Fichiers de déploiement (Dockerfile, compose, `deploy.sh`, proxy, CI/CD) : contenu en volumes Docker, `site:verifier` avant mise en ligne, smoke test vert (déploiement, contenu conservé, SMTP, sauvegarde et restauration)

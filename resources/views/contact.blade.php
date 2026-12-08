@@ -46,7 +46,7 @@
                 <input type="text" id="contact-{{ $honeypot }}" name="{{ $honeypot }}" value="" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="text-base text-gris-700 [&_p]:m-0">{!! $mention_donnees !!}</div>
+            <div class="text-base text-gris-700 [&_a]:underline [&_p]:m-0">{!! $mention_donnees !!}</div>
             <p class="m-0"><button type="submit" class="bouton bouton-primaire bouton-grand">{{ $bouton_envoi }}</button></p>
         </s:form:create>
     </div>

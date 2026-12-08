@@ -63,7 +63,7 @@
     <figure class="relative m-0 mr-6 mb-6">
         <div class="absolute inset-0 translate-x-6 translate-y-6 rounded-image bg-fuchsia-500" aria-hidden="true"></div>
         @if ($photos->count() === 1)
-            <x-image :image="$photos->first()" sizes="(min-width: 64rem) 40vw, 100vw" chargement="eager"
+            <x-image :image="$photos->first()" sizes="(min-width: 64rem) 40vw, 100vw" :prioritaire="true"
                      class="relative block aspect-square w-full rounded-image object-cover grayscale" />
         @else
             <div class="relative grid aspect-square grid-cols-2 gap-1 overflow-hidden rounded-image bg-white">
