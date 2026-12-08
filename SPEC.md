@@ -172,17 +172,19 @@ Anti-spam : honeypot + limitation de débit. Notification e-mail à l'adresse d�
 
 Direction : **fond blanc, sobre, authentique, associatif et militant.** Pas de surcharge de photos.
 
-### 5.1 Couleurs (issues du logo — codes à confirmer par la cliente)
+### 5.1 Couleurs (logo validé : sceau au ruban, voir `LOGO.md`)
 
-| Rôle | Couleur logo (approx.) | Usage |
+| Rôle | Couleur logo | Usage |
 |---|---|---|
 | Fuchsia | `#E0306F` | accents, titres, boutons principaux |
-| Bleu | `#3A8FE0` | liens, éléments d'information |
+| Bleu | `#3A9BEA` | liens, éléments d'information |
 | Vert / turquoise | `#2BA3A0` | prévention, encadrés, éléments secondaires |
-| Noir doux | `#1A1A1A` | texte courant |
+| Noir | `#1C1C1E` | texte courant, contours du sceau |
 | Gris clair | `#F5F5F5` | fonds de sections alternées |
 
 ⚠️ **Contraste WCAG AA obligatoire** : ces teintes sont trop claires pour du texte sur blanc. Créer des **variantes foncées** (ex. fuchsia `-700`, bleu `-700`, vert `-700`) pour le texte, les liens et les boutons, et vérifier chaque combinaison (≥ 4.5:1 texte courant, ≥ 3:1 grands titres et éléments d'interface). Les teintes claires du logo restent pour les décors (filets, pastilles, soulignements).
+
+Variantes foncées retenues pour le texte (contrastes mesurés, voir `resources/css/app.css`) : fuchsia `#B8185A`, bleu `#1F6FB8`, vert `#147572`. Pour le vert, `LOGO.md` indique `#17807D`, mais cette teinte n'atteint que 4,19:1 sur son fond clair `#E3F4F3` : `#147572` (4,85:1) la remplace.
 
 Astuce de cohérence : rappeler le logo en attribuant une couleur par axe (Sensibiliser = fuchsia, Informer = bleu, Prévenir = vert).
 

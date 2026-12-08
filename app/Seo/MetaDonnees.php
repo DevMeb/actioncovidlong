@@ -13,7 +13,7 @@ use Statamic\Facades\Image;
  */
 class MetaDonnees
 {
-    public const IMAGE_PAR_DEFAUT = '/images/partage-defaut.png';
+    public const IMAGE_PAR_DEFAUT = '/images/og-image.png';
 
     public function __construct(
         public readonly string $titre,

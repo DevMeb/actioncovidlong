@@ -65,7 +65,7 @@ class SeoTest extends TestCase
         $this->assertSame(1, substr_count($html, '<meta name="description"'));
         $this->assertSame(1, substr_count($html, 'rel="canonical"'));
         $this->assertStringContainsString('<link rel="canonical" href="https://actioncovidlong.fr/">', $html);
-        $this->assertSame('https://actioncovidlong.fr/images/partage-defaut.png', $this->meta($html, 'og:image'));
+        $this->assertSame('https://actioncovidlong.fr/images/og-image.png', $this->meta($html, 'og:image'));
         $this->assertSame('summary_large_image', $this->meta($html, 'twitter:card'));
 
         $graphe = $this->jsonLd($html);

@@ -1,8 +1,8 @@
 <footer class="mt-auto border-t-6 border-fuchsia-500 text-base">
     <div class="conteneur grid gap-12 pt-16 pb-8 md:grid-cols-3">
         <div class="flex flex-col gap-3.5">
-            <img src="{{ Vite::asset('resources/brand/logo-acl.svg') }}" width="220" height="158" loading="lazy"
-                 class="h-auto w-55" alt="{{ $site['nom'] }}">
+            <img src="{{ Vite::asset('resources/brand/logo-acl-sceau.svg') }}" width="160" height="160" loading="lazy"
+                 class="size-40" alt="{{ $site['nom'] }}">
             @if ($site['slogan'])
                 <p class="m-0 text-gris-700 italic">{{ $site['slogan'] }}</p>
             @endif

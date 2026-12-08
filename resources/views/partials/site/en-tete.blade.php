@@ -1,14 +1,9 @@
 <header class="border-b border-gris-300" x-data="{ menuOuvert: false }" @keydown.escape.window="menuOuvert = false">
     <div class="conteneur flex items-center justify-between gap-5 py-4 nav:py-5">
-        <a href="/" class="flex items-center gap-4 no-underline">
-            <img src="{{ Vite::asset('resources/brand/logo-acl-icone.svg') }}" width="136" height="75"
-                 class="h-auto w-24 nav:w-34" alt="{{ $site['nom'] }} – Accueil">
-            <span class="hidden flex-col leading-tight sm:flex" aria-hidden="true">
-                <span class="font-display text-lg font-extrabold tracking-wide text-encre uppercase nav:text-xl">{{ $site['nom_principal'] }}</span>
-                @if ($site['sous_titre'])
-                    <span class="text-[0.9375rem] text-gris-600">{{ $site['sous_titre'] }}</span>
-                @endif
-            </span>
+        {{-- Logo horizontal (sceau + nom, LOGO.md) : 52 px de haut sur mobile, 80 px sur grand écran. --}}
+        <a href="/" class="flex shrink-0 items-center no-underline">
+            <img src="{{ Vite::asset('resources/brand/logo-acl-horizontal.svg') }}" width="243" height="80"
+                 class="h-13 w-auto nav:h-20" alt="{{ $site['nom'] }}">
         </a>
 
         <div class="flex items-center gap-5">
@@ -36,7 +31,7 @@
                     <div class="flex w-full items-stretch">
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
                            @class([
-                               'flex min-h-11 flex-1 items-center px-2 py-3 no-underline transition-colors nav:justify-center nav:px-2 nav:py-3.5 nav:text-center',
+                               'flex min-h-11 flex-1 items-center px-2 py-3 no-underline transition-colors nav:justify-center nav:px-2 nav:py-3.5 nav:text-center xl:px-4',
                                'border-b-3 border-transparent hover:text-fuchsia-700',
                                'text-fuchsia-700 nav:border-fuchsia-500' => $lien['actif'],
                                'text-encre' => ! $lien['actif'],

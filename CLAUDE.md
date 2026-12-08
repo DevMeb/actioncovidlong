@@ -22,14 +22,16 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 ## Assets fournis
 
-- `resources/brand/logo-acl-icone.svg` — icône « ACL + bombe » : en-tête du site et source des favicons
-- `resources/brand/logo-acl.svg` — logo complet avec slogan : pied de page et image de partage par défaut
-- `resources/brand/logo-acl-sans-slogan.svg` — logo complet sans slogan (réserve)
-- `resources/brand/logo-acl.png` — ancien logo PNG à effets 3D (remplacé par les SVG)
+Logo validé : **le sceau au ruban**. Fichiers et règles d'usage (tailles minimales, couleurs, `alt`) : **`LOGO.md`**.
+
+- `resources/brand/logo-acl-horizontal.svg` — sceau + nom : en-tête du site
+- `resources/brand/logo-acl-sceau.svg` — sceau seul : pied de page (`logo-acl-sceau-fond-sombre.svg` sur fond sombre, `logo-acl-sceau.png` pour les données structurées)
+- `resources/brand/logo-acl-ruban.svg` — ruban seul, sous 48 px (le texte en couronne devient illisible)
+- `resources/brand/og-image.png` — image de partage par défaut ; `resources/brand/favicon/` — favicons fournis
 - `resources/brand/logo-escargot.png` — illustration escargot « Le COVID loooong » (accueil, 404)
 - `resources/brand/mosaique-actions.png` — mosaïque photos N&B des mobilisations
 
-`npm run images` régénère depuis ces fichiers les favicons, l'image de partage par défaut et les WebP de repli (`public/images/`).
+`npm run images` copie favicons, image de partage et sceau dans `public/`, et génère les WebP de repli (`public/images/`).
 
 ## Production
 
@@ -49,7 +51,7 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [x] 4. Templates : accueil, pages de rubrique (liste filtrable par type, 12 par page), article, actualités et ressources, contact, pages légales, plan du site, 404 et 429
   - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible
 - [ ] 5. Contenu initial
-  - [x] Logos SVG (en-tête, pied de page) et favicons (`npm run favicons`)
+  - [x] Logo validé (sceau au ruban) dans l'en-tête et le pied de page, favicons et image de partage fournis (`npm run images`)
   - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter
   - [x] Accueil (annexe A) et page « L'association » (annexes B et C) mot pour mot
   - [x] 3 articles « [Démonstration] » (`content/collections/articles/*demonstration-*`) — **à supprimer avant la mise en ligne**

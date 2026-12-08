@@ -12,12 +12,14 @@
 /*
  * Design system — maquette « Proposition A – Sobre et équilibré ».
  *
- * Couleurs issues du logo. Les teintes vives (-500) ne servent qu'au décor
+ * Couleurs du logo validé (sceau au ruban, LOGO.md) : fuchsia #E0306F, bleu #3A9BEA,
+ * vert #2BA3A0, noir #1C1C1E. Les teintes vives (-500) ne servent qu'au décor
  * (filets, pastilles, soulignements) : elles échouent en texte sur blanc.
  * Contrastes mesurés (WCAG 2.1) :
  *   fuchsia-700 #B8185A : 6,33 sur blanc, 5,41 sur fuchsia-100, blanc dessus 6,33
  *   bleu-700    #1F6FB8 : 5,22 sur blanc, 4,56 sur bleu-100, 5,00 sur gris-50
- *   vert-700    #147572 : 5,50 sur blanc, 4,85 sur vert-100 (#17807D de la maquette : 4,19, refusé)
+ *   vert-700    #147572 : 5,50 sur blanc, 4,85 sur vert-100 (#17807D de LOGO.md : 4,19, refusé)
+ *   encre       #1C1C1E (noir du logo) : 17,01 sur blanc
  *   gris-600    #555555 : 7,46 sur blanc, 6,84 sur gris-100
  *   fuchsia-300 / bleu-300 / vert-300 sur nuit #141414 : 7,11 / 8,76 / 9,89
  */
@@ -27,7 +29,7 @@
     --color-transparent: transparent;
     --color-current: currentColor;
 
-    --color-encre: #1a1a1a;
+    --color-encre: #1c1c1e;
     --color-nuit: #141414;
     --color-gris-700: #444444;
     --color-gris-600: #555555;
@@ -46,7 +48,7 @@
 
     --color-bleu-100: #e6f1fb;
     --color-bleu-300: #7db8f0;
-    --color-bleu-500: #3a8fe0;
+    --color-bleu-500: #3a9bea;
     --color-bleu-700: #1f6fb8;
     --color-bleu-800: #174f85;
 

@@ -6,15 +6,15 @@ use Tests\TestCase;
 
 class LogosEtFaviconsTest extends TestCase
 {
-    public function test_l_en_tete_affiche_l_icone_liee_a_l_accueil_et_le_pied_de_page_le_logo_complet(): void
+    public function test_l_en_tete_affiche_le_logo_horizontal_lie_a_l_accueil_et_le_pied_de_page_le_sceau(): void
     {
         $html = $this->get('/l-association')->assertOk()->getContent();
 
         $this->assertMatchesRegularExpression(
-            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-icone-[^"]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid – Accueil"#su',
+            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-horizontal-[^"]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su',
             $html,
         );
-        $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long#su', $html);
+        $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-sceau-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su', $html);
     }
 
     public function test_les_favicons_sont_declares_et_presents(): void
@@ -30,7 +30,15 @@ class LogosEtFaviconsTest extends TestCase
         foreach ($manifeste['icons'] as $icone) {
             $this->assertFileExists(public_path($icone['src']));
         }
-        $this->assertFileExists(public_path('images/partage-defaut.png'));
+        $this->assertSame('#E0306F', $manifeste['theme_color']);
+        $this->assertSame('Action Covid Long', $manifeste['name']);
+        $this->assertStringContainsString('<link rel="icon" href="/favicon.ico" sizes="any">', $html);
+        $this->assertFileExists(public_path('images/og-image.png'));
+
+        // Les favicons publiés sont exactement ceux fournis avec le logo (LOGO.md).
+        foreach (['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] as $fichier) {
+            $this->assertFileEquals(resource_path('brand/favicon/'.$fichier), public_path($fichier));
+        }
     }
 
     public function test_le_menu_affiche_accueil_et_met_contact_en_bouton(): void

@@ -23,7 +23,6 @@ class DonneesDuSite
         $association = GlobalSet::findByHandle('association')?->inDefaultSite();
         $avertissement = GlobalSet::findByHandle('avertissement_medical')?->inDefaultSite();
         $nom = (string) ($association?->get('nom') ?: config('app.name'));
-        [$nomPrincipal, $sousTitre] = array_pad(explode(' – ', $nom, 2), 2, null);
         $email = (string) $association?->get('email');
         $chemin = request()->path();
 
@@ -31,8 +30,6 @@ class DonneesDuSite
 
         return [
             'nom' => $nom,
-            'nom_principal' => $nomPrincipal,
-            'sous_titre' => $sousTitre,
             'statut' => (string) $association?->get('statut'),
             'slogan' => (string) $association?->get('slogan'),
             'axes' => $association?->get('axes') ?? [],
