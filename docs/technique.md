@@ -195,7 +195,7 @@ Résultat dans `rapports/resultats.json`. Audit du 08/12/2026, sur la pile de pr
 | Performance | 99 à 100 (LCP mobile ≤ 2,1 s, CLS ≤ 0,04) |
 | Accessibilité | 100 sur toutes les pages ; axe-core : aucune violation |
 | SEO | 100 (69 sur l'adresse provisoire, à cause du `noindex` volontaire) |
-| Bonnes pratiques | 78 en local, sans HTTPS ni HTTP/2 : à mesurer en production derrière le proxy |
+| Bonnes pratiques | 78 en local (sans HTTPS ni HTTP/2) ; **100 en production** derrière le proxy (audit du 08/12/2026 sur covidlong.devmeb.com) |
 | Zoom 200 % et 320 px | aucun débordement horizontal |
 | Clavier | focus visible sur tous les éléments, lien d'évitement et menu burger fonctionnels |
 
