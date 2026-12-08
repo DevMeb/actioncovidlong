@@ -58,11 +58,11 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [x] SEO technique (§9) : titres et descriptions avec valeurs par défaut, Open Graph / Twitter, JSON-LD (NGO, Article, BreadcrumbList), `sitemap.xml`, `robots.txt`, flux RSS `/feed` — module `app/Seo/`
   - [x] Audit local (`scripts/audit/`, résultats dans `docs/technique.md` §8) : performance 99-100, accessibilité 100, SEO 100, axe-core sans violation, zoom 200 % et clavier OK
   - [x] Audit en production (08/12/2026, covidlong.devmeb.com) : performance, accessibilité et bonnes pratiques à 100 ; SEO 69 dû au seul noindex de l'adresse provisoire
-- [ ] 7. Déploiement VPS + sauvegardes + docs
+- [x] 7. Déploiement VPS + sauvegardes + docs
   - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
   - [x] Fichiers de déploiement (Dockerfile, compose, `deploy.sh`, proxy, CI/CD) : contenu en volumes Docker, `site:verifier` avant mise en ligne, smoke test vert (déploiement, contenu conservé, SMTP, sauvegarde et restauration)
   - [x] Sauvegarde nocturne `deploy/backup-actioncovidlong.sh` (30 jours) + copie sur le PC via `copie-sauvegardes-vps`
   - [x] `docs/technique.md` : installation, déploiement, restauration, bascule de domaine
   - [x] Mise en ligne sur covidlong.devmeb.com (08/12/2026) : DNS, certificat, proxy, premier déploiement
-  - [ ] Compte administrateur, sauvegarde nocturne installée, CD activé (deploy/README.md §5-7)
+  - [x] Compte administrateur, sauvegarde nocturne (2 h 55, copie sur le PC vérifiée), CD activé : push sur main → CI → Deploy verts
 - [ ] 8. Recette cliente (avant la mise en ligne : supprimer les articles « [Démonstration] »)
