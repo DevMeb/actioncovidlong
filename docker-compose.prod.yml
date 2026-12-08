@@ -1,0 +1,52 @@
+# Production Action Covid Long (adapté du squelette DevMeb/laravel-socle).
+# Statamic stocke le contenu en fichiers : pas de base de données, pas de worker
+# (QUEUE_CONNECTION=sync). Le contenu édité en production vit dans des volumes
+# nommés qui survivent aux déploiements (SPEC §11) ; au premier démarrage, Docker
+# remplit chaque volume vide avec le contenu initial de l'image.
+# deploy.sh injecte le .env dans acl_app par `docker cp` (jamais env_file).
+# Seul `web` est sur sites_network (joint par le reverse proxy).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: acl_app
+    restart: unless-stopped
+    volumes:
+      - acl_content:/var/www/html/content
+      - acl_users:/var/www/html/users
+      - acl_assets:/var/www/html/public/assets
+      - acl_storage:/var/www/html/storage
+    networks:
+      - acl
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: nginx
+    container_name: acl_web
+    restart: unless-stopped
+    expose:
+      - "80"
+    volumes:
+      # Photos et PDF servis directement par nginx
+      - acl_assets:/var/www/html/public/assets:ro
+    depends_on:
+      - app
+    networks:
+      - acl
+      - sites_network
+
+volumes:
+  acl_content:
+  acl_users:
+  acl_assets:
+  acl_storage:
+
+networks:
+  acl:
+    driver: bridge
+  sites_network:
+    external: true

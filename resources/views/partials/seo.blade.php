@@ -10,6 +10,9 @@
     <meta name="robots" content="noindex">
 @else
 <title>{{ $meta->titre }}</title>
+@unless (config('site.indexable'))
+    <meta name="robots" content="noindex, nofollow">
+@endunless
 <meta name="description" content="{{ $meta->description }}">
 <link rel="canonical" href="{{ $meta->canonique }}">
 <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }} – Articles" href="{{ \App\Seo\Url::absolue('/feed') }}">

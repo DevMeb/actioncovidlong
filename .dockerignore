@@ -1,0 +1,51 @@
+# VCS / CI
+.git
+.github
+.gitignore
+
+# Dépendances régénérées dans l'image
+node_modules
+vendor
+
+# Assets construits par le stage vite_builder ; fichiers publiés par Statamic à l'installation
+public/build
+public/hot
+public/vendor
+public/img
+
+# Contenu de production : vit dans des volumes, jamais dans l'image
+# (le contenu initial de content/ reste dans l'image pour remplir le volume au premier démarrage)
+users/*.yaml
+public/assets
+storage/forms
+
+# Secrets et environnements (le .env est injecté au runtime via docker cp)
+.env
+.env.*
+!.env.example
+
+# Dev / tests / docs
+tests
+test-results
+docker-compose.yml
+*.md
+storage/pail
+
+# Caches locaux
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/statamic/*
+.phpunit.cache
+.phpunit.result.cache
+
+# Rien d'autre que l'application dans l'image
+docs
+deploy
+scripts
+.claude
+docker-compose.prod.yml
+deploy.sh
+database/*.sqlite
+*:Zone.Identifier
