@@ -65,7 +65,19 @@ Le site affiche automatiquement le nom, le format et le poids du fichier. Taille
 ## Autres modifications fréquentes
 
 - **Textes de l'accueil** : Collections › Pages › « Action Covid Long – Les Oubliés du Covid ». Chaque section de la page d'accueil a son onglet.
-- **Coordonnées, mentions légales, réseaux sociaux** : Globales › « L'association ». Les pages Mentions légales et Politique de confidentialité reprennent ces informations automatiquement : il suffit de les saisir à cet endroit.
-- **Pages légales** : les éléments entre doubles accolades, comme `{{ association:adresse }}`, sont remplacés par les informations des Globales : ne les modifiez pas. Les éléments entre [crochets] restent à compléter dans le texte de la page (dates de mise à jour, durées de conservation, crédits).
+- **Photos du grand bandeau de l'accueil** : même page, champ « Photos des mobilisations ». Elles s'affichent en noir et blanc, estompées derrière le titre, sur deux rangées : jusqu'à 8 photos, la première moitié en haut et la seconde en bas, dans l'ordre de la liste (faites glisser les vignettes pour le changer). Préférez des photos en format paysage pour la rangée du bas. Chaque photo a besoin d'un texte alternatif, comme partout.
+- **Coordonnées, mentions légales, réseaux sociaux** : Globales › « L'association ». Les pages Mentions légales et Politique de confidentialité reprennent ces informations automatiquement : il suffit de les saisir à cet endroit. L'adresse du siège se saisit sur une seule ligne (elle s'affiche au milieu d'une phrase).
+- **Réseaux sociaux** : même endroit, onglet « Réseaux sociaux » (Facebook, groupe de soutien Facebook, Instagram, X, LinkedIn, YouTube, Bluesky, TikTok). Collez l'adresse complète de la page ; un champ vide masque le réseau. Les liens apparaissent dans le pied de page et sur la page Contact.
+- **Pages légales** : les éléments entre doubles accolades, comme `{{ association:adresse }}`, sont remplacés par les informations des Globales : ne les modifiez pas. Les éléments entre [crochets] restent à compléter dans le texte de la page (aujourd'hui : les dates de mise en ligne).
 - **Menu** : Navigations › « Menu principal ». Glissez-déposez les liens pour changer l'ordre.
-- **Messages reçus** : Formulaires › Contact. Chaque message est aussi envoyé par e-mail à l'adresse de contact. Supprimez les messages une fois la durée de conservation annoncée dans la politique de confidentialité dépassée.
+- **Messages reçus** : Formulaires › Contact. Chaque message est aussi envoyé par e-mail à l'adresse de contact. Au début, ces e-mails peuvent arriver dans les **courriers indésirables** : marquez-les « Pas un spam » et ajoutez l'expéditeur à vos contacts pour que les suivants arrivent normalement. Les messages de plus de 12 mois sont supprimés automatiquement chaque nuit, comme l'annonce la politique de confidentialité.
+
+## À ne pas modifier
+
+Certains réglages de l'administration servent au fonctionnement du site lui-même. Une mauvaise manipulation peut rendre le site inaccessible :
+
+- **Configuration › Sites** (adresse et langue du site) ;
+- les **Blueprints** et **Formulaires › Contact › modifier** (structure des champs) ;
+- les éléments entre doubles accolades dans les pages légales (voir plus haut).
+
+En cas de doute, demandez avant d'enregistrer : tout le reste (textes, articles, photos, PDF, menu) peut être modifié sans risque, et le site est sauvegardé chaque nuit.
