@@ -1,16 +1,17 @@
-<header class="border-b border-gris-300" x-data="{ menuOuvert: false }" @keydown.escape.window="menuOuvert = false">
-    <div class="conteneur flex items-center justify-between gap-5 py-4 nav:py-5">
-        {{-- Logo horizontal (sceau + nom, LOGO.md) : 52 px de haut sur mobile, 80 px sur grand écran. --}}
-        <a href="/" class="flex shrink-0 items-center no-underline">
+{{-- En-tête sombre (maquette B) : logo dans un cartouche blanc (LOGO.md : ni recoloré ni retouché), menu en capitales. --}}
+<header class="sur-fond-sombre bg-nuit text-white" x-data="{ menuOuvert: false }" @keydown.escape.window="menuOuvert = false">
+    <div class="conteneur flex items-center justify-between gap-3 py-4 sm:gap-5">
+        {{-- Logo horizontal (sceau + nom) : 44 px de haut sous 384 px de large, 52 px sur mobile, 72 px sur grand écran. --}}
+        <a href="/" class="flex shrink-0 items-center rounded-xl bg-white p-1.5 no-underline">
             <img src="{{ Vite::asset('resources/brand/logo-acl-horizontal.svg') }}" width="243" height="80"
-                 class="h-13 w-auto nav:h-20" alt="{{ $site['nom'] }}">
+                 class="h-11 w-auto min-[24rem]:h-13 nav:h-18" alt="{{ $site['nom'] }}">
         </a>
 
         <div class="flex items-center gap-5">
             @foreach ($site['boutons'] as $bouton)
                 <a href="{{ $bouton['url'] }}" class="bouton bouton-primaire max-sm:hidden" @if ($bouton['courant']) aria-current="page" @endif>{{ $bouton['titre'] }}</a>
             @endforeach
-            <button type="button" class="bouton bouton-contour nav:hidden" aria-controls="menu-principal"
+            <button type="button" class="bouton bouton-contour-clair max-[24rem]:px-3.5 nav:hidden" aria-controls="menu-principal"
                     :aria-expanded="menuOuvert.toString()" aria-expanded="false" @click="menuOuvert = ! menuOuvert">
                 <x-icone nom="menu" x-show="! menuOuvert" />
                 <x-icone nom="fermer" x-show="menuOuvert" x-cloak />
@@ -20,21 +21,21 @@
     </div>
 
     <nav id="menu-principal" aria-label="Menu principal"
-         class="border-t border-gris-200 bg-gris-50 max-nav:hidden"
+         class="border-t border-gris-800 max-nav:hidden"
          :class="{ 'max-nav:hidden': ! menuOuvert }">
-        <ul class="conteneur m-0 flex list-none flex-col py-2 font-display text-[0.9375rem] leading-snug font-semibold nav:flex-row nav:py-0">
+        <ul class="conteneur m-0 flex list-none flex-col py-2 font-display text-[0.875rem] leading-snug font-bold tracking-[0.03em] uppercase nav:flex-row nav:py-0">
             @foreach ($site['menu'] as $lien)
                 <li class="relative nav:flex nav:flex-auto nav:items-stretch" @if ($lien['enfants']) x-data="{ sousMenu: false }" @click.outside="sousMenu = false" @focusout="if (! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
                     <div class="flex w-full items-stretch">
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
                            @class([
                                'flex min-h-11 flex-1 items-center px-2 py-3 no-underline transition-colors nav:justify-center nav:px-2 nav:py-3.5 nav:text-center xl:px-4',
-                               'border-b-3 border-transparent hover:text-fuchsia-700',
-                               'text-fuchsia-700 nav:border-fuchsia-500' => $lien['actif'],
-                               'text-encre' => ! $lien['actif'],
+                               'border-b-4 border-transparent hover:text-fuchsia-300',
+                               'text-fuchsia-300 nav:border-fuchsia-500' => $lien['actif'],
+                               'text-white' => ! $lien['actif'],
                            ])>{{ $lien['titre'] }}</a>
                         @if ($lien['enfants'])
-                            <button type="button" class="flex min-h-11 min-w-11 items-center justify-center text-encre hover:text-fuchsia-700"
+                            <button type="button" class="flex min-h-11 min-w-11 items-center justify-center text-white hover:text-fuchsia-300"
                                     :aria-expanded="sousMenu.toString()" aria-expanded="false" aria-controls="sous-menu-{{ $loop->index }}"
                                     @click="sousMenu = ! sousMenu">
                                 <x-icone nom="chevron" taille="20" class="transition-transform" x-bind:class="sousMenu && 'rotate-180'" />
@@ -44,11 +45,11 @@
                     </div>
                     @if ($lien['enfants'])
                         <ul id="sous-menu-{{ $loop->index }}" x-show="sousMenu" x-cloak
-                            class="m-0 list-none py-1 pl-4 nav:absolute nav:top-full nav:left-0 nav:z-20 nav:w-72 nav:rounded-b-carte nav:border nav:border-gris-300 nav:bg-white nav:p-2 nav:shadow-lg">
+                            class="m-0 list-none py-1 pl-4 nav:absolute nav:top-full nav:left-0 nav:z-20 nav:w-72 nav:border nav:border-gris-800 nav:bg-nuit nav:p-2 nav:shadow-lg">
                             @foreach ($lien['enfants'] as $enfant)
                                 <li>
                                     <a href="{{ $enfant['url'] }}" @if ($enfant['courant']) aria-current="page" @endif
-                                       @class(['flex min-h-11 items-center rounded-lg px-3 py-2 no-underline hover:bg-fuchsia-50 hover:text-fuchsia-700', 'text-fuchsia-700' => $enfant['actif'], 'text-encre' => ! $enfant['actif']])>{{ $enfant['titre'] }}</a>
+                                       @class(['flex min-h-11 items-center rounded px-3 py-2 no-underline hover:bg-gris-800 hover:text-fuchsia-300', 'text-fuchsia-300' => $enfant['actif'], 'text-white' => ! $enfant['actif']])>{{ $enfant['titre'] }}</a>
                                 </li>
                             @endforeach
                         </ul>

@@ -172,19 +172,19 @@ Anti-spam : honeypot + limitation de débit. Notification e-mail à l'adresse d�
 
 Direction : **fond blanc, sobre, authentique, associatif et militant.** Pas de surcharge de photos.
 
-### 5.1 Couleurs (logo validé : sceau au ruban, voir `LOGO.md`)
+### 5.1 Couleurs (charte de l'association, 09/12/2026)
 
-| Rôle | Couleur logo | Usage |
+Codes couleurs fournis par Nora. Le logo (sceau au ruban, `LOGO.md`) garde ses propres teintes, proches.
+
+| Rôle | Couleur de la charte | Usage |
 |---|---|---|
-| Fuchsia | `#E0306F` | accents, titres, boutons principaux |
-| Bleu | `#3A9BEA` | liens, éléments d'information |
-| Vert / turquoise | `#2BA3A0` | prévention, encadrés, éléments secondaires |
-| Noir | `#1C1C1E` | texte courant, contours du sceau |
+| Fuchsia – ACTION | `#D82F67` | aplats, boutons principaux (texte blanc : 4,64:1), décor |
+| Bleu – COVID | `#408FF3` | décor, gros texte sur fond sombre |
+| Vert turquoise – LONG | `#449793` | décor, gros texte sur fond sombre |
+| Noir | `#1C1C1E` / nuit `#141414` | texte courant ; en-tête, pied de page et bandeaux sombres |
 | Gris clair | `#F5F5F5` | fonds de sections alternées |
 
-⚠️ **Contraste WCAG AA obligatoire** : ces teintes sont trop claires pour du texte sur blanc. Créer des **variantes foncées** (ex. fuchsia `-700`, bleu `-700`, vert `-700`) pour le texte, les liens et les boutons, et vérifier chaque combinaison (≥ 4.5:1 texte courant, ≥ 3:1 grands titres et éléments d'interface). Les teintes claires du logo restent pour les décors (filets, pastilles, soulignements).
-
-Variantes foncées retenues pour le texte (contrastes mesurés, voir `resources/css/app.css`) : fuchsia `#B8185A`, bleu `#1F6FB8`, vert `#147572`. Pour le vert, `LOGO.md` indique `#17807D`, mais cette teinte n'atteint que 4,19:1 sur son fond clair `#E3F4F3` : `#147572` (4,85:1) la remplace.
+⚠️ **Contraste WCAG AA obligatoire** : le bleu (3,26:1) et le vert (3,45:1) échouent en texte sur blanc. Le texte, les liens et les étiquettes utilisent des **variantes foncées** de la même teinte : fuchsia `#BB2355`, bleu `#0D5FC8`, vert `#306B68` (≥ 6:1 sur blanc, et blanc dessus). Sur fond sombre : fuchsia clair `#E781A3` (7,08:1) pour le texte, bleu et vert de la charte en gros caractères (5,65 et 5,35:1). Détail des mesures dans `resources/css/app.css`.
 
 Astuce de cohérence : rappeler le logo en attribuant une couleur par axe (Sensibiliser = fuchsia, Informer = bleu, Prévenir = vert).
 

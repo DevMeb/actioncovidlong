@@ -39,14 +39,14 @@ Adresse provisoire **covidlong.devmeb.com** (non indexée : `SITE_INDEXABLE=fals
 
 ## Design
 
-Maquette retenue **provisoirement : proposition A « Sobre et équilibré »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), en attendant la réponse de Nora. Les propositions B et C sont sur le même canevas : en cas de changement, adapter les jetons de `resources/css/app.css` (`@theme`, composants) et les partials de `resources/views/partials/site/`.
+Maquette retenue par l'association (09/12/2026) : **proposition B « Militant affirmé »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), aux couleurs de sa charte (`SPEC.md` §5.1). En-tête, pied de page et bandeaux sur fond nuit, capitales pour le menu, les boutons et les titres courts ; le texte courant reste en minuscules. Le logo garde ses propres couleurs (`LOGO.md`).
 
 ## Avancement
 
 Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 
 - [x] 1. Installation
-- [x] 2. Design system (maquette A provisoire : couleurs aux contrastes mesurés, typographie, composants, en-tête et pied de page, menu responsive)
+- [x] 2. Design system (maquette B validée et charte de l'association : couleurs aux contrastes mesurés, typographie, composants, en-tête et pied de page sombres, menu responsive)
 - [x] 3. Modèle de contenu
 - [x] 4. Templates : accueil, pages de rubrique (liste filtrable par type, 12 par page), article, actualités et ressources, contact, pages légales, plan du site, 404 et 429
   - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible

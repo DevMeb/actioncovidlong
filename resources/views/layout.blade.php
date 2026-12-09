@@ -9,8 +9,9 @@
 </head>
 <body class="flex min-h-screen flex-col">
     <a href="#contenu"
-       class="bouton bouton-sombre sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Aller au contenu</a>
+       class="bouton bouton-primaire sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Aller au contenu</a>
 
+    <div class="bandeau-tricolore" aria-hidden="true"></div>
     @include('partials.site.en-tete')
 
     <main id="contenu" tabindex="-1" class="flex-1 focus:outline-none">

@@ -24,7 +24,9 @@ L'illustration de l'escargot (`logo-escargot.png`) reste utilisée telle quelle 
 - Garder une marge libre autour du logo d'au moins 1/10 de son diamètre.
 - `alt` : « Action Covid Long – Les Oubliés du Covid ».
 
-## Couleurs du logo (à reporter dans Tailwind)
+## Couleurs du logo
+
+Le site utilise les couleurs de la **charte de l'association** (`SPEC.md` §5.1 : `#D82F67`, `#408FF3`, `#449793`) ; le logo garde les siennes, ci-dessous (choix de l'association, 09/12/2026 : pas de recoloration).
 
 | Nom | Hex | Usage |
 |---|---|---|
@@ -33,7 +35,7 @@ L'illustration de l'escargot (`logo-escargot.png`) reste utilisée telle quelle 
 | vert | `#2BA3A0` | décor (texte : variante foncée `#17807D`) |
 | noir | `#1C1C1E` | texte, contours du sceau |
 
-Ces couleurs remplacent les estimations de `SPEC.md` §5.1 (le bleu passe de `#3A8FE0` à `#3A9BEA`). Les variantes foncées restent obligatoires pour le texte (contraste WCAG AA).
+Les variantes foncées indiquées ici datent de la maquette A ; celles du site sont dans `SPEC.md` §5.1.
 
 ## Favicons — balises à placer dans le layout
 
