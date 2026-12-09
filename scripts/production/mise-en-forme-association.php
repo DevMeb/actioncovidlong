@@ -1,4 +1,5 @@
 <?php
+
 // Usage (VPS, après déploiement) :
 //   docker exec -i -u www-data -w /var/www/html acl_app php < /var/www/actioncovidlong/scripts/production/mise-en-forme-association.php
 // Script à usage unique (09/12/2026) : le contenu de production vit dans un volume Docker.
@@ -6,8 +7,10 @@
 // S'arrête sans rien modifier si un paragraphe attendu est introuvable.
 require 'vendor/autoload.php';
 $app = require 'bootstrap/app.php';
-$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+$app->make(Kernel::class)->bootstrap();
+use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Str;
+use Statamic\Facades\AssetContainer;
 use Statamic\Facades\Entry;
 
 $page = Entry::query()->where('collection', 'pages')->where('slug', 'l-association')->first();
@@ -41,7 +44,7 @@ $terrain = [$para('Nous sommes aussi une association de terrain'), $para('Nous p
 $citation = [$para("Notre engagement s'enracine dans le vécu"), $para('Nous avançons de manière concrète')];
 $refus = $para('Nous refusons que les personnes vivant avec un COVID long');
 $fin = [$para('Agir pour et avec les personnes vivant avec un COVID long.'), $para('Sensibiliser – Informer – Prévenir'), $para("S'unir pour agir, Ensemble pour la reconnaissance.")];
-$photo = \Statamic\Facades\AssetContainer::find('images')->assets('/', true)
+$photo = AssetContainer::find('images')->assets('/', true)
     ->first(fn ($a) => str_contains(strtolower($a->filename()), '2026-12-09-19-27-00'));
 
 // 2. Reconstruction, dans l'ordre d'origine
