@@ -5,13 +5,14 @@
 // Script à usage unique (09/12/2026) : le contenu de production vit dans un volume Docker.
 // Mise en forme de la page « L'association » (maquette validée le 09/12/2026). Texte de l'association inchangé.
 // S'arrête sans rien modifier si un paragraphe attendu est introuvable.
-require 'vendor/autoload.php';
-$app = require 'bootstrap/app.php';
-$app->make(Kernel::class)->bootstrap();
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Str;
 use Statamic\Facades\AssetContainer;
 use Statamic\Facades\Entry;
+
+require 'vendor/autoload.php';
+$app = require 'bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
 
 $page = Entry::query()->where('collection', 'pages')->where('slug', 'l-association')->first();
 $noeuds = $page->get('content');
