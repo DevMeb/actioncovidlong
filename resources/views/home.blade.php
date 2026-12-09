@@ -14,7 +14,16 @@
         $photos = collect([\App\Content\Support\ImageResponsive::marque('mosaique-actions', [480, 960, 1600], 1800, 1800,
             'Mosaïque de photos en noir et blanc des mobilisations de l’association : rassemblements devant des hôpitaux, pancartes « Urgence sanitaire », « Recherche et traitements », « Ce n’est pas dans notre tête, c’est dans nos organes »')]);
     }
-    $colonnesPhotos = [1 => '', 2 => '', 3 => 'md:grid-cols-3', 4 => 'md:grid-cols-4'][min($photos->count(), 4)];
+    // Mosaïque du bandeau : deux rangées sur grand écran (7 photos → 4 + 3) dans une grille de 12 colonnes ;
+    // deux colonnes sur mobile, la dernière photo d'un nombre impair occupant toute la largeur.
+    $photos = $photos->take(8);
+    $nbPhotos = $photos->count();
+    $premiereRangee = $nbPhotos <= 4 ? $nbPhotos : (int) ceil($nbPhotos / 2);
+    $largeurs = [1 => 'md:col-span-12', 2 => 'md:col-span-6', 3 => 'md:col-span-4', 4 => 'md:col-span-3'];
+    $classesPhotos = $photos->keys()->map(fn ($i) => implode(' ', array_filter([
+        $largeurs[$i < $premiereRangee ? $premiereRangee : $nbPhotos - $premiereRangee] ?? 'md:col-span-3',
+        $nbPhotos % 2 === 1 && $i === $nbPhotos - 1 ? 'max-md:col-span-2' : null,
+    ])))->all();
     $escargot = \App\Content\Support\ImageResponsive::depuis($comprendre_image)
         ?? \App\Content\Support\ImageResponsive::marque('escargot', [480, 960], 960, 948,
             'Illustration : un escargot sous oxygène, portant un virus en ballon, avec le texte « Le COVID loooong »');
@@ -32,9 +41,9 @@
         @if ($photos->count() === 1)
             <x-image :image="$photos->first()" sizes="100vw" :prioritaire="true" alt="" class="size-full object-cover grayscale" />
         @else
-            <div class="grid size-full grid-cols-2 {{ $colonnesPhotos }}">
+            <div class="grid size-full auto-rows-fr grid-cols-2 md:grid-cols-12">
                 @foreach ($photos as $photo)
-                    <x-image :image="$photo" sizes="(min-width: 48rem) 25vw, 50vw" chargement="eager" alt="" class="size-full object-cover grayscale" />
+                    <x-image :image="$photo" sizes="(min-width: 48rem) 34vw, 100vw" chargement="eager" alt="" class="size-full min-h-0 object-cover grayscale {{ $classesPhotos[$loop->index] }}" />
                 @endforeach
             </div>
         @endif

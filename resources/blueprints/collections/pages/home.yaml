@@ -48,10 +48,10 @@ tabs:
             field:
               type: assets
               display: 'Photos des mobilisations'
-              instructions: "Affichées en noir et blanc à droite du titre. Une seule photo (ou une mosaïque) donne le meilleur résultat ; plusieurs photos s'affichent en grille. Chaque photo doit avoir un texte alternatif. Sans photo, la mosaïque fournie par l'association est affichée."
+              instructions: "Affichées en fond du grand bandeau de l'accueil, en noir et blanc et estompées derrière le texte. Jusqu'à 8 photos, réparties sur deux rangées (par exemple 4 en haut et 3 en bas) dans l'ordre de la liste : faites glisser les photos pour changer l'ordre. Chaque photo doit avoir un texte alternatif. Sans photo, la mosaïque fournie par l'association est affichée."
               container: images
               mode: grid
-              max_files: 4
+              max_files: 8
               validate:
                 - 'new App\Content\Rules\TexteAlternatifRenseigne'
   presentation:
