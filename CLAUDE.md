@@ -35,7 +35,7 @@ Logo validé : **le sceau au ruban**. Fichiers et règles d'usage (tailles minim
 
 ## Production
 
-Adresse provisoire **covidlong.devmeb.com** (non indexée : `SITE_INDEXABLE=false`) en attendant l'achat de actioncovidlong.fr. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Détails : `docs/technique.md`.
+En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom de l'association), **non indexé** (`SITE_INDEXABLE=false`) jusqu'à l'annonce publique, après la recette. Mails envoyés par `noreply@actioncovidlong.fr`. L'adresse provisoire covidlong.devmeb.com est coupée. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Détails : `docs/technique.md`.
 
 ## Design
 
@@ -67,4 +67,5 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [x] `docs/technique.md` : installation, déploiement, restauration, bascule de domaine
   - [x] Mise en ligne sur covidlong.devmeb.com (08/12/2026) : DNS, certificat, proxy, premier déploiement
   - [x] Compte administrateur, sauvegarde nocturne (2 h 55, copie sur le PC vérifiée), CD activé : push sur main → CI → Deploy verts
-- [ ] 8. Recette cliente (avant la mise en ligne : supprimer les articles « [Démonstration] »)
+  - [x] Bascule sur actioncovidlong.fr (09/12/2026) : DNS, certificat, proxy, `APP_URL`, compte d'envoi `noreply@actioncovidlong.fr` (SPF, DKIM, DMARC), ancienne adresse coupée
+- [ ] 8. Recette cliente, puis ouverture au public (`docs/technique.md` §6 : supprimer les articles « [Démonstration] », dates des pages légales, `SITE_INDEXABLE=true`, Search Console)

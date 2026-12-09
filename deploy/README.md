@@ -2,15 +2,15 @@
 
 Guide **à suivre une seule fois** (adapté du squelette `laravel-socle`). Ensuite, chaque push sur `main` est déployé automatiquement (CI puis CD).
 
-Adresse provisoire : **covidlong.devmeb.com** (DNS `A` → `87.106.98.119`, sans `www`, sans AAAA).
+Adresse : **actioncovidlong.fr** (DNS `A` de `actioncovidlong.fr` et de `www` → `87.106.98.119`, sans AAAA). Le site a d'abord été mis en ligne sur l'adresse provisoire `covidlong.devmeb.com` (08/12/2026), coupée lors de la bascule du 09/12/2026.
 
 Toutes les commandes se lancent **sur le VPS**, avec le compte `mehdi`. **Une commande à la fois**, en vérifiant le résultat attendu avant de passer à la suivante.
 
 ## 0. Vérifications préalables
 
 ```bash
-getent hosts covidlong.devmeb.com                     # attendu : 87.106.98.119  covidlong.devmeb.com
-docker exec mailserver setup email list | grep noreply@devmeb.com   # attendu : une ligne noreply@devmeb.com
+getent hosts actioncovidlong.fr                       # attendu : 87.106.98.119  actioncovidlong.fr
+docker exec mailserver setup email list | grep noreply@actioncovidlong.fr   # attendu : une ligne noreply@actioncovidlong.fr
 docker network inspect sites_network --format '{{.Name}}'           # attendu : sites_network
 ```
 
@@ -54,19 +54,19 @@ Dans `.env`, à remplir :
 - `MAIL_PASSWORD` : celui du compte `noreply@devmeb.com`, déjà présent dans `/var/www/devmeb-site/.env` (`grep ^MAIL_ /var/www/devmeb-site/.env`) ;
 - `CP_ROUTE` : la valeur générée ci-dessus.
 
-Le reste est déjà réglé pour l'adresse provisoire (`APP_URL`, `SITE_INDEXABLE=false`). `APP_KEY` reste vide : `deploy.sh` la génère au premier lancement.
+Le reste est déjà réglé (`APP_URL`, `SITE_INDEXABLE=false` jusqu'à l'annonce publique). `APP_KEY` reste vide : `deploy.sh` la génère au premier lancement.
 
 ## 3. Certificat HTTPS et proxy
 
 ```bash
 # 3a. Certificat : --dry-run d'abord, pour ne pas consommer le quota Let's Encrypt en cas d'erreur
 docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly --dry-run \
-  --webroot -w /var/www/certbot -d covidlong.devmeb.com
+  --webroot -w /var/www/certbot -d actioncovidlong.fr -d www.actioncovidlong.fr
 docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly \
-  --webroot -w /var/www/certbot -d covidlong.devmeb.com
+  --webroot -w /var/www/certbot -d actioncovidlong.fr -d www.actioncovidlong.fr
 
 # 3b. Configuration HTTPS du proxy
-cp /var/www/actioncovidlong/deploy/proxy/covidlong.devmeb.com.conf /var/www/proxy/conf.d/covidlong.devmeb.conf
+cp /var/www/actioncovidlong/deploy/proxy/actioncovidlong.fr.conf /var/www/proxy/conf.d/actioncovidlong.fr.conf
 docker exec nginx_proxy nginx -t
 ```
 
@@ -79,10 +79,10 @@ docker exec nginx_proxy nginx -s reload
 **Si `nginx -t` échoue : ne pas recharger, et retirer le fichier immédiatement.** Sinon le proxy partagé refusera de redémarrer (cron des certificats à 3 h, reboot) et **tous les sites tomberont** :
 
 ```bash
-rm /var/www/proxy/conf.d/covidlong.devmeb.conf && docker exec nginx_proxy nginx -t
+rm /var/www/proxy/conf.d/actioncovidlong.fr.conf && docker exec nginx_proxy nginx -t
 ```
 
-Tant que l'étape 4 n'est pas faite, `https://covidlong.devmeb.com` renvoie une erreur 502 : c'est normal et sans effet sur les autres sites. Le renouvellement du certificat est assuré par la cron existante (`/usr/local/bin/renew-certbot.sh`, 3 h).
+Tant que l'étape 4 n'est pas faite, `https://actioncovidlong.fr` renvoie une erreur 502 : c'est normal et sans effet sur les autres sites. Le renouvellement du certificat est assuré par la cron existante (`/usr/local/bin/renew-certbot.sh`, 3 h).
 
 ## 4. Premier déploiement
 
@@ -100,7 +100,7 @@ Au premier démarrage, Docker remplit les volumes de contenu avec le contenu ini
 docker exec -it -u www-data acl_app php please make:user
 ```
 
-Répondre : e-mail de Nora, nom, mot de passe (`openssl rand -base64 18` pour en générer un), **super utilisateur : oui**. Lui transmettre l'adresse `https://covidlong.devmeb.com/<CP_ROUTE>` et ses identifiants par deux canaux différents.
+Répondre : e-mail de Nora, nom, mot de passe (`openssl rand -base64 18` pour en générer un), **super utilisateur : oui**. Lui transmettre l'adresse `https://actioncovidlong.fr/<CP_ROUTE>` et ses identifiants par deux canaux différents.
 
 `-u www-data` est indispensable : en root, les fichiers créés ne seraient plus modifiables par le site (erreurs 500).
 
@@ -133,9 +133,9 @@ Pour révoquer le CD : supprimer la ligne `github-cd-actioncovidlong` de `~/.ssh
 
 ## 8. Vérifications finales
 
-- `https://covidlong.devmeb.com` s'affiche, et `http://` redirige vers `https://`.
-- `curl -sI https://covidlong.devmeb.com | grep -i x-robots-tag` → `noindex, nofollow` (adresse provisoire).
-- Un vrai message envoyé depuis `/contact` arrive bien. Tant que l'e-mail de l'association est un placeholder dans les globals, il arrive sur `noreply@devmeb.com`.
+- `https://actioncovidlong.fr` s'affiche ; `http://` et `www` redirigent vers `https://actioncovidlong.fr`.
+- `curl -sI https://actioncovidlong.fr | grep -i x-robots-tag` → `noindex, nofollow` tant que `SITE_INDEXABLE=false` (avant l'annonce publique).
+- Un vrai message envoyé depuis `/contact` arrive bien. Il arrive à l'e-mail de contact des globals ; sans e-mail valide, à l'expéditeur `noreply@actioncovidlong.fr`.
 - Un commit sur `main` déclenche `CI` puis `Deploy`, tous deux verts.
 - Le lendemain, `/var/backups/actioncovidlong/backup.log` contient une ligne `OK` de 2 h 55.
 

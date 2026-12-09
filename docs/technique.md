@@ -59,7 +59,7 @@ Après un changement d'un logo de `resources/brand/` : `npm run images` (favicon
 | `docker-compose.prod.yml` | services `app` et `web`, volumes de contenu ; seul `web` est sur `sites_network` |
 | `deploy.sh` | déploiement (contrôle du `.env` avant la mise en ligne, caches, contrôle de santé) |
 | `.env.production.example` | modèle du `.env` de production |
-| `deploy/proxy/covidlong.devmeb.com.conf` | fichier du reverse proxy partagé |
+| `deploy/proxy/actioncovidlong.fr.conf` | fichier du reverse proxy partagé (`www` → domaine principal) |
 | `deploy/backup-actioncovidlong.sh` | sauvegarde nocturne des volumes |
 | `scripts/smoke-test-deploy.sh` | test local de bout en bout du déploiement |
 | `.github/workflows/ci.yml`, `deploy.yml` | CI (Pint, tests) puis déploiement automatique |
@@ -80,21 +80,21 @@ Un container **`acl_scheduler`** (même image qu'`app`, en `www-data`, `php arti
 - le planificateur (en marche, en `www-data`, purge planifiée et exécutable) ;
 - la sauvegarde puis la restauration.
 
-### Premier déploiement (adresse provisoire covidlong.devmeb.com)
+### Premier déploiement (réinstallation sur un VPS neuf)
 
 Procédure détaillée, commande par commande : [`deploy/README.md`](../deploy/README.md). Résumé :
 
 Les commandes sont lancées par Mehdi sur le VPS, une par une. L'ordre :
 
-1. **DNS** : enregistrement `A` `covidlong.devmeb.com` → `87.106.98.119`.
+1. **DNS** : enregistrements `A` de `actioncovidlong.fr` et de `www` → `87.106.98.119`.
 2. **Code** : `git clone` du dépôt dans `/var/www/actioncovidlong`.
 3. **`.env`** : copier `.env.production.example` en `.env` (`chmod 600`), puis remplir `MAIL_PASSWORD` et choisir un `CP_ROUTE` non évident.
 4. **Déploiement** : `bash /var/www/actioncovidlong/deploy.sh`. Le contrôle HTTP final échoue tant que le proxy n'est pas configuré : c'est normal à ce stade.
 5. **Certificat** :
    ```bash
-   docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly --webroot -w /var/www/certbot -d covidlong.devmeb.com
+   docker compose -f /var/www/proxy/docker-compose.yaml run --rm certbot certonly --webroot -w /var/www/certbot -d actioncovidlong.fr -d www.actioncovidlong.fr
    ```
-6. **Proxy** : copier `deploy/proxy/covidlong.devmeb.com.conf` dans `/var/www/proxy/conf.d/covidlong.devmeb.conf`, puis `docker exec nginx_proxy nginx -t`, et **seulement si c'est OK** `docker exec nginx_proxy nginx -s reload`. Si `nginx -t` échoue, retirer le fichier immédiatement.
+6. **Proxy** : copier `deploy/proxy/actioncovidlong.fr.conf` dans `/var/www/proxy/conf.d/actioncovidlong.fr.conf`, puis `docker exec nginx_proxy nginx -t`, et **seulement si c'est OK** `docker exec nginx_proxy nginx -s reload`. Si `nginx -t` échoue, retirer le fichier immédiatement.
 7. **Compte administrateur** (en www-data, voir §4) :
    ```bash
    docker exec -it -u www-data acl_app php please make:user
@@ -153,22 +153,27 @@ Cette procédure est testée par le smoke test (section 9).
 
 **Travailler en local avec le contenu de production** : extraire l'archive, puis recopier `content/` et `assets/` dans le projet local, sans commiter.
 
-## 6. Bascule vers actioncovidlong.fr
+## 6. Domaine actioncovidlong.fr
 
-1. **DNS** : `actioncovidlong.fr` et `www.actioncovidlong.fr` → `87.106.98.119`.
-2. **Certificat** : `-d actioncovidlong.fr -d www.actioncovidlong.fr`.
-3. **Fichier proxy** : en créer un pour `actioncovidlong.fr` sur le modèle de `deploy/proxy/covidlong.devmeb.com.conf`, avec `www` redirigé vers le domaine principal en 301 (gabarit du squelette `laravel-socle`).
-4. **Ancienne adresse** : transformer le fichier `covidlong.devmeb.conf` en redirection 301 vers `https://actioncovidlong.fr$request_uri`.
-5. **`.env`** :
-   - `APP_URL=https://actioncovidlong.fr` ;
-   - `SITE_INDEXABLE=true` ;
-   - compte mail `noreply@actioncovidlong.fr` (SPF, DKIM et DMARC du domaine, test mail-tester ≥ 9/10).
+### Bascule (faite le 09/12/2026)
 
-   Puis lancer `bash deploy.sh`.
-6. **Avant l'annonce publique** :
-   - supprimer les articles « [Démonstration] » ;
-   - déclarer le sitemap dans Google Search Console ;
-   - vérifier sans JavaScript que chaque page a un seul `<title>`, une seule description, une seule balise canonical et un seul `<h1>` : `curl -s https://actioncovidlong.fr/<page>`.
+Le site a d'abord tourné sur l'adresse provisoire `covidlong.devmeb.com`. Bascule :
+
+1. **Domaine** acheté chez IONOS, au nom de l'association (titulaire et contact administratif). Renouvellement automatique.
+2. **DNS** : `A` de `actioncovidlong.fr` et de `www` → `87.106.98.119`.
+3. **Certificat** : `-d actioncovidlong.fr -d www.actioncovidlong.fr` (dry-run, puis réel).
+4. **Proxy** : `deploy/proxy/actioncovidlong.fr.conf` copié dans `conf.d/`, `nginx -t`, puis rechargement.
+5. **`.env`** : `APP_URL=https://actioncovidlong.fr`, puis déploiement. Le premier déploiement après un changement de `DOMAINE` dans `deploy.sh` contrôle encore l'ancien domaine (le script est lu avant le `git pull`) : relancer le workflow Deploy.
+6. **Ancienne adresse coupée** : fichier proxy retiré, certificat `covidlong.devmeb.com` supprimé (`certbot delete`), DNS `covidlong` de `devmeb.com` supprimé.
+7. **Mail** : compte d'envoi `noreply@actioncovidlong.fr` sur le serveur mail du VPS. Mot de passe généré et écrit directement dans le `.env`. Clé DKIM `config/rspamd/dkim/actioncovidlong.fr-mail.private` (nom des clés en v17) déclarée dans `override.d/dkim_signing.conf`. DNS : MX `mail.soboothparis.com`, SPF `v=spf1 a mx ip4:87.106.98.119 ~all`, DKIM `mail._domainkey`, DMARC `v=DMARC1; p=quarantine; adkim=r; aspf=r`.
+
+### Ouverture au public (après la recette avec l'association)
+
+- supprimer les articles « [Démonstration] » ;
+- compléter les dates entre crochets des pages Politique de confidentialité et Accessibilité ;
+- `SITE_INDEXABLE=true` dans le `.env`, puis déploiement ;
+- déclarer le site et son sitemap dans Google Search Console ;
+- vérifier sans JavaScript que chaque page a un seul `<title>`, une seule description, une seule balise canonical et un seul `<h1>` : `curl -s https://actioncovidlong.fr/<page>`.
 
 ## 7. Maintenance
 
@@ -191,7 +196,7 @@ docker build -t acl-audit scripts/audit
 # Pile de production locale démarrée (voir smoke test) :
 docker run --rm --network sites_network -v "$PWD/scripts/audit/audit.mjs:/audit/audit.mjs:ro" \
   -v /tmp/rapports:/audit/rapports acl-audit node /audit/audit.mjs
-# En production : ajouter -e BASE=https://covidlong.devmeb.com (sans --network)
+# En production : ajouter -e BASE=https://actioncovidlong.fr (sans --network)
 ```
 
 Résultat dans `rapports/resultats.json`. Audit du 08/12/2026, sur la pile de production locale avec `SITE_INDEXABLE=true` :
