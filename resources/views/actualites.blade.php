@@ -23,11 +23,12 @@
     'typeActif' => $typeActif,
     'titreListe' => 'Dernières publications',
     'idListe' => 'publications',
+    'fondGris' => false,
 ])
 
-<section aria-labelledby="titre-ressources" id="liste-ressources" class="border-t border-gris-200 bg-gris-50">
-    <div class="conteneur py-16">
-        <h2 id="titre-ressources" class="titre-section mb-8">Ressources</h2>
+<section aria-labelledby="titre-ressources" id="liste-ressources" class="bg-gris-100">
+    <div class="conteneur py-16 md:py-20">
+        <h2 id="titre-ressources" class="titre-section mb-8 uppercase">Ressources</h2>
 
         @if ($genres->count() > 1)
             <nav aria-label="Filtrer les ressources par type" class="mb-10">

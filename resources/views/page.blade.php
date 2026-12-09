@@ -31,31 +31,33 @@
 @endif
 
 @if ($sousPages->isNotEmpty())
-    <section class="conteneur pb-16" aria-label="Pages de cette rubrique">
-        <ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
-            @foreach ($sousPages as $sousPage)
-                <li>
-                    <a href="{{ $sousPage->url() }}" class="carte flex h-full flex-col gap-2 p-7 text-encre no-underline transition-colors hover:border-fuchsia-700">
-                        <span class="flex items-center justify-between gap-3 font-display text-xl font-bold">{{ $sousPage->get('title') }} <x-icone nom="fleche" class="text-fuchsia-700" /></span>
-                        @if ($sousPage->get('intro'))
-                            <span class="text-gris-700">{{ $sousPage->get('intro') }}</span>
-                        @endif
-                    </a>
-                </li>
-            @endforeach
-        </ul>
+    {{-- Sous-pages : cartes blanches sur bandeau gris, filet de couleur tournant (fuchsia, bleu, vert). --}}
+    @php($filets = ['border-t-fuchsia-500', 'border-t-bleu-500', 'border-t-vert-500'])
+    <section class="bg-gris-100" aria-label="Pages de cette rubrique">
+        <div class="conteneur py-12 md:py-16">
+            <ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
+                @foreach ($sousPages as $sousPage)
+                    <li>
+                        <a href="{{ $sousPage->url() }}" class="carte flex h-full flex-col gap-2 border-t-6 p-7 text-encre no-underline transition-shadow hover:shadow-lg {{ $filets[$loop->index % 3] }}">
+                            <span class="flex items-center justify-between gap-3 font-display text-xl leading-tight font-black uppercase">{{ $sousPage->get('title') }} <x-icone nom="fleche" class="text-fuchsia-700" /></span>
+                            @if ($sousPage->get('intro'))
+                                <span class="text-gris-700">{{ $sousPage->get('intro') }}</span>
+                            @endif
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
     </section>
 @endif
 
 @if ($avecArticles)
-    <div class="border-t border-gris-200">
-        @include('partials.liste-articles', [
-            'articles' => $articles,
-            'types' => $types,
-            'typeActif' => $typeActif,
-            'titreListe' => 'Publications : '.$terme->title(),
-            'idListe' => 'publications',
-        ])
-    </div>
+    @include('partials.liste-articles', [
+        'articles' => $articles,
+        'types' => $types,
+        'typeActif' => $typeActif,
+        'titreListe' => 'Publications : '.$terme->title(),
+        'idListe' => 'publications',
+    ])
 @endif
 @endsection

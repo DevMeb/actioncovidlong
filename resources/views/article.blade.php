@@ -25,8 +25,8 @@
 
 @section('contenu')
 <article>
-    <header class="border-b border-gris-200 bg-gris-50">
-        <div class="conteneur py-10 md:py-14">
+    <header class="sur-fond-sombre border-t border-gris-800 bg-nuit text-white">
+        <div class="conteneur pt-10 pb-12 md:pt-14 md:pb-16">
             <x-fil-ariane :etapes="\App\Content\FilAriane::pour($article)" class="mb-6" />
             <p class="m-0 mb-5 flex flex-wrap items-center gap-2">
                 @if ($typeValeur?->value())
@@ -35,14 +35,16 @@
                 @foreach ($termes as $terme)
                     @php($pageRubrique = \App\Content\Rubriques::pagePour($terme->slug()))
                     @if ($pageRubrique)
-                        <a href="{{ $pageRubrique->url() }}" class="pastille border border-gris-300 bg-white text-encre no-underline hover:border-encre">{{ $terme->title() }}</a>
+                        <a href="{{ $pageRubrique->url() }}" class="pastille border border-gris-400 text-white no-underline hover:border-white hover:text-white">{{ $terme->title() }}</a>
                     @else
-                        <span class="pastille border border-gris-300 bg-white text-encre">{{ $terme->title() }}</span>
+                        <span class="pastille border border-gris-400 text-white">{{ $terme->title() }}</span>
                     @endif
                 @endforeach
             </p>
-            <h1 class="m-0 max-w-4xl text-[2rem] font-extrabold md:text-5xl">{{ $title }}</h1>
-            <p class="mt-5 mb-0 flex flex-wrap items-center gap-x-5 gap-y-1 text-gris-600">
+            {{-- Titre d'article souvent long : très gras, sans capitales (lisibilité). --}}
+            <h1 class="m-0 max-w-5xl text-[clamp(1.75rem,4.5vw,3.25rem)] leading-[1.1] font-black">{{ $title }}</h1>
+            <div class="barre-fuchsia mt-6" aria-hidden="true"></div>
+            <p class="mt-6 mb-0 flex flex-wrap items-center gap-x-5 gap-y-1 text-gris-300">
                 <time datetime="{{ $article->date()->format('Y-m-d') }}">Publié le {{ $article->date()->translatedFormat('j F Y') }}</time>
                 <span class="inline-flex items-center gap-1.5"><x-icone nom="horloge" taille="18" /> {{ $minutes }} min de lecture</span>
                 @if ($author->value())
@@ -87,7 +89,7 @@
             @endif
 
             <section class="mt-10 border-t border-gris-300 pt-8" aria-labelledby="titre-partage">
-                <h2 id="titre-partage" class="m-0 mb-4 text-lg font-bold">Partager cet article</h2>
+                <h2 id="titre-partage" class="surtitre mb-4 text-gris-600">Partager cet article</h2>
                 <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
                     @foreach ($partages as $reseau => $lien)
                         <li><a href="{{ $lien }}" class="bouton bouton-contour" rel="noopener" @if (! str_starts_with($lien, 'mailto:')) target="_blank" @endif>{{ $reseau }}@if (! str_starts_with($lien, 'mailto:'))<span class="sr-only"> (nouvelle fenêtre)</span>@endif</a></li>
@@ -99,9 +101,9 @@
 </article>
 
 @if ($lies->isNotEmpty())
-    <section class="border-t border-gris-200 bg-gris-50" aria-labelledby="titre-lies">
+    <section class="bg-gris-100" aria-labelledby="titre-lies">
         <div class="conteneur py-16">
-            <h2 id="titre-lies" class="titre-section mb-8">À lire aussi</h2>
+            <h2 id="titre-lies" class="titre-section mb-8 uppercase">À lire aussi</h2>
             <ul class="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($lies as $lie)
                     <li class="flex"><x-carte-article :article="$lie" /></li>

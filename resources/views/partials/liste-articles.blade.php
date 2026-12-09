@@ -1,9 +1,11 @@
 {{--
     Liste paginée d'articles avec filtre par type.
-    Paramètres : $articles (paginator), $types (collection valeur => libellé), $typeActif, $titreListe, $idListe.
+    Paramètres : $articles (paginator), $types (collection valeur => libellé), $typeActif, $titreListe, $idListe,
+    $fondGris (facultatif, vrai par défaut : bandeau gris clair de la maquette B).
 --}}
-<section aria-labelledby="{{ $idListe }}" class="conteneur py-16" id="liste-{{ $idListe }}">
-    <h2 id="{{ $idListe }}" class="titre-section mb-8">{{ $titreListe }}</h2>
+<section aria-labelledby="{{ $idListe }}" @class(['bg-gris-100' => $fondGris ?? true]) id="liste-{{ $idListe }}">
+<div class="conteneur py-16 md:py-20">
+    <h2 id="{{ $idListe }}" class="titre-section mb-8 uppercase">{{ $titreListe }}</h2>
 
     @if ($types->count() > 1)
         <nav aria-label="Filtrer par type de publication" class="mb-10">
@@ -28,4 +30,5 @@
         </ul>
         {{ $articles->links('vendor.pagination.acl') }}
     @endif
+</div>
 </section>
