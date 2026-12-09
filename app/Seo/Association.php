@@ -34,10 +34,10 @@ class Association
         return filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : null;
     }
 
-    /** @return list<string> Adresses des réseaux sociaux renseignées. */
+    /** @return list<string> Adresses des comptes de l'association (sameAs) ; le groupe de soutien, qui n'est pas un compte de l'association, en est exclu. */
     public function reseaux(): array
     {
-        return collect(['facebook', 'instagram', 'x', 'linkedin', 'youtube', 'bluesky'])
+        return collect(['facebook', 'instagram', 'x', 'linkedin', 'youtube', 'bluesky', 'tiktok'])
             ->map(fn ($reseau) => (string) $this->get($reseau))
             ->filter(fn ($url) => filter_var($url, FILTER_VALIDATE_URL))
             ->values()

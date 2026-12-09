@@ -157,6 +157,16 @@ tabs:
                 - nullable
                 - url
           -
+            handle: facebook_groupe
+            field:
+              type: text
+              input_type: url
+              display: 'Groupe de soutien (Facebook)'
+              instructions: 'Adresse du groupe Facebook de soutien, affiché à part de la page de l’association.'
+              validate:
+                - nullable
+                - url
+          -
             handle: instagram
             field:
               type: text
@@ -198,6 +208,15 @@ tabs:
               type: text
               input_type: url
               display: Bluesky
+              validate:
+                - nullable
+                - url
+          -
+            handle: tiktok
+            field:
+              type: text
+              input_type: url
+              display: TikTok
               validate:
                 - nullable
                 - url

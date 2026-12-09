@@ -35,7 +35,7 @@ class DonneesDuSite
             'axes' => $association?->get('axes') ?? [],
             'email' => $email,
             'email_valide' => filter_var($email, FILTER_VALIDATE_EMAIL) !== false,
-            'reseaux' => collect(['facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X (Twitter)', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'bluesky' => 'Bluesky'])
+            'reseaux' => collect(['facebook' => 'Facebook', 'facebook_groupe' => 'Groupe de soutien (Facebook)', 'instagram' => 'Instagram', 'x' => 'X (Twitter)', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'bluesky' => 'Bluesky', 'tiktok' => 'TikTok'])
                 ->map(fn ($libelle, $cle) => ['libelle' => $libelle, 'url' => (string) $association?->get($cle)])
                 ->filter(fn ($reseau) => filter_var($reseau['url'], FILTER_VALIDATE_URL))
                 ->values()->all(),
