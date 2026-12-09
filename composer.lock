@@ -954,16 +954,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.4",
+            "version": "7.17.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3"
+                "reference": "e69909f90dfeee0bd3e170057b18e0e82df030dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
-                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/e69909f90dfeee0bd3e170057b18e0e82df030dc",
+                "reference": "e69909f90dfeee0bd3e170057b18e0e82df030dc",
                 "shasum": ""
             },
             "require": {
@@ -1062,7 +1062,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.4"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.5"
             },
             "funding": [
                 {
@@ -1078,8 +1078,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-07T03:06:33+00:00",
-            "published-time": "2026-12-07T03:08:09+00:00"
+            "time": "2026-12-09T17:49:47+00:00",
+            "published-time": "2026-12-09T17:58:02+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1720,16 +1720,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v13.45.0",
+            "version": "v13.46.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea"
+                "reference": "7129f8a374a0fa604800440050edb827a3d9113e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
-                "reference": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/7129f8a374a0fa604800440050edb827a3d9113e",
+                "reference": "7129f8a374a0fa604800440050edb827a3d9113e",
                 "shasum": ""
             },
             "require": {
@@ -1949,21 +1949,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-01T17:10:21+00:00",
-            "published-time": "2026-12-01T17:10:33+00:00"
+            "time": "2026-12-08T15:33:02+00:00",
+            "published-time": "2026-12-08T15:33:14+00:00"
         },
         {
             "name": "laravel/prompts",
-            "version": "v0.3.28",
+            "version": "v0.3.29",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/prompts.git",
-                "reference": "72247703c4d4ac1d6122955c90433aa9429bd236"
+                "reference": "2620e1a43526a13e9e22a55fc5d3a681718e9ff2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/prompts/zipball/72247703c4d4ac1d6122955c90433aa9429bd236",
-                "reference": "72247703c4d4ac1d6122955c90433aa9429bd236",
+                "url": "https://api.github.com/repos/laravel/prompts/zipball/2620e1a43526a13e9e22a55fc5d3a681718e9ff2",
+                "reference": "2620e1a43526a13e9e22a55fc5d3a681718e9ff2",
                 "shasum": ""
             },
             "require": {
@@ -2006,10 +2006,10 @@
             ],
             "description": "Add beautiful and user-friendly forms to your command-line applications.",
             "support": {
-                "source": "https://github.com/laravel/prompts/tree/v0.3.28"
+                "source": "https://github.com/laravel/prompts/tree/v0.3.29"
             },
-            "time": "2026-11-23T14:41:10+00:00",
-            "published-time": "2026-11-24T16:27:03+00:00"
+            "time": "2026-12-07T15:51:45+00:00",
+            "published-time": "2026-12-08T16:31:50+00:00"
         },
         {
             "name": "laravel/serializable-closure",
@@ -9565,16 +9565,16 @@
         },
         {
             "name": "webmozart/assert",
-            "version": "2.5.1",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webmozarts/assert.git",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec"
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozarts/assert/zipball/e578132c01bd0c64108386ab20d8217cd175ddec",
-                "reference": "e578132c01bd0c64108386ab20d8217cd175ddec",
+                "url": "https://api.github.com/repos/webmozarts/assert/zipball/b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
+                "reference": "b0d359fa709f74e89a1bd1e83c502aed6209f4eb",
                 "shasum": ""
             },
             "require": {
@@ -9625,10 +9625,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webmozarts/assert/issues",
-                "source": "https://github.com/webmozarts/assert/tree/2.5.1"
+                "source": "https://github.com/webmozarts/assert/tree/2.6.0"
             },
-            "time": "2026-11-15T13:41:13+00:00",
-            "published-time": "2026-11-15T13:41:42+00:00"
+            "time": "2026-12-09T11:00:09+00:00",
+            "published-time": "2026-12-09T11:00:28+00:00"
         },
         {
             "name": "webonyx/graphql-php",
@@ -10150,7 +10150,7 @@
         },
         {
             "name": "laravel-lang/actions",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/actions.git",
@@ -10196,11 +10196,11 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:06:11+00:00"
+            "published-time": "2026-12-09T14:44:04+00:00"
         },
         {
             "name": "laravel-lang/attributes",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/attributes.git",
@@ -10246,11 +10246,11 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:05:44+00:00"
+            "published-time": "2026-12-09T14:44:20+00:00"
         },
         {
             "name": "laravel-lang/common",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/common.git",
@@ -10311,20 +10311,20 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:05:58+00:00"
+            "published-time": "2026-12-09T14:44:09+00:00"
         },
         {
             "name": "laravel-lang/config",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/config.git",
-                "reference": "02f8229ffeb427fca74724157f8043d18af6de07"
+                "reference": "85b5c05c98119b139b8d3ad39490e54ef151ecc7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/config/zipball/02f8229ffeb427fca74724157f8043d18af6de07",
-                "reference": "02f8229ffeb427fca74724157f8043d18af6de07",
+                "url": "https://api.github.com/repos/Laravel-Lang/config/zipball/85b5c05c98119b139b8d3ad39490e54ef151ecc7",
+                "reference": "85b5c05c98119b139b8d3ad39490e54ef151ecc7",
                 "shasum": ""
             },
             "require": {
@@ -10372,23 +10372,23 @@
                 "translations"
             ],
             "support": {
-                "source": "https://github.com/Laravel-Lang/config/tree/20.0.0"
+                "source": "https://github.com/Laravel-Lang/config/tree/20.2.0"
             },
-            "time": "2026-12-06T00:01:52+00:00",
-            "published-time": "2026-12-06T03:05:53+00:00"
+            "time": "2026-12-09T14:28:49+00:00",
+            "published-time": "2026-12-09T14:44:12+00:00"
         },
         {
             "name": "laravel-lang/country-names",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/country-names.git",
-                "reference": "c87c9038621c6b0a25bdfb6a73cdd2f67bd3c63a"
+                "reference": "edccb76508ed3439f92b2ef733206467f73dc263"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/country-names/zipball/c87c9038621c6b0a25bdfb6a73cdd2f67bd3c63a",
-                "reference": "c87c9038621c6b0a25bdfb6a73cdd2f67bd3c63a",
+                "url": "https://api.github.com/repos/Laravel-Lang/country-names/zipball/edccb76508ed3439f92b2ef733206467f73dc263",
+                "reference": "edccb76508ed3439f92b2ef733206467f73dc263",
                 "shasum": ""
             },
             "require": {
@@ -10438,21 +10438,21 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-02T18:20:20+00:00",
-            "published-time": "2026-12-06T03:05:51+00:00"
+            "time": "2026-12-08T23:34:42+00:00",
+            "published-time": "2026-12-09T14:44:09+00:00"
         },
         {
             "name": "laravel-lang/currency-names",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/currency-names.git",
-                "reference": "061965fb459f7511a86c021f068a2163a2c4889b"
+                "reference": "c4a444e7a57504b1be655425353e4c486bed7bfb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/currency-names/zipball/061965fb459f7511a86c021f068a2163a2c4889b",
-                "reference": "061965fb459f7511a86c021f068a2163a2c4889b",
+                "url": "https://api.github.com/repos/Laravel-Lang/currency-names/zipball/c4a444e7a57504b1be655425353e4c486bed7bfb",
+                "reference": "c4a444e7a57504b1be655425353e4c486bed7bfb",
                 "shasum": ""
             },
             "require": {
@@ -10499,12 +10499,12 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:06:07+00:00"
+            "time": "2026-12-08T23:34:42+00:00",
+            "published-time": "2026-12-09T14:44:05+00:00"
         },
         {
             "name": "laravel-lang/exceptions",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/exceptions.git",
@@ -10550,20 +10550,20 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-06T00:35:11+00:00",
-            "published-time": "2026-12-06T03:05:36+00:00"
+            "published-time": "2026-12-09T14:44:05+00:00"
         },
         {
             "name": "laravel-lang/filesystem",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/filesystem.git",
-                "reference": "98d428e8cdc822d09b4888164f266a295aec7c90"
+                "reference": "7fb898b15ecbcf97173e1a26d2feb276e69bcf28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/filesystem/zipball/98d428e8cdc822d09b4888164f266a295aec7c90",
-                "reference": "98d428e8cdc822d09b4888164f266a295aec7c90",
+                "url": "https://api.github.com/repos/Laravel-Lang/filesystem/zipball/7fb898b15ecbcf97173e1a26d2feb276e69bcf28",
+                "reference": "7fb898b15ecbcf97173e1a26d2feb276e69bcf28",
                 "shasum": ""
             },
             "require": {
@@ -10606,12 +10606,12 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-06T00:35:11+00:00",
-            "published-time": "2026-12-06T03:06:09+00:00"
+            "time": "2026-12-09T14:28:49+00:00",
+            "published-time": "2026-12-09T14:44:19+00:00"
         },
         {
             "name": "laravel-lang/http-statuses",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/http-statuses.git",
@@ -10656,11 +10656,11 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:05:34+00:00"
+            "published-time": "2026-12-09T14:44:05+00:00"
         },
         {
             "name": "laravel-lang/json-fallback",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/json-fallback.git",
@@ -10707,23 +10707,23 @@
                 "localization"
             ],
             "support": {
-                "source": "https://github.com/Laravel-Lang/json-fallback/tree/20.0.0"
+                "source": "https://github.com/Laravel-Lang/json-fallback/tree/20.2.0"
             },
             "time": "2026-12-02T04:07:45+00:00",
-            "published-time": "2026-12-06T03:05:47+00:00"
+            "published-time": "2026-12-09T14:44:04+00:00"
         },
         {
             "name": "laravel-lang/lang",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/lang.git",
-                "reference": "4f1b41d7990420c7ca5e6b09f9cec342c58b3baf"
+                "reference": "f6a5db2d59cc10d49feb718e845132605d2be33e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/lang/zipball/4f1b41d7990420c7ca5e6b09f9cec342c58b3baf",
-                "reference": "4f1b41d7990420c7ca5e6b09f9cec342c58b3baf",
+                "url": "https://api.github.com/repos/Laravel-Lang/lang/zipball/f6a5db2d59cc10d49feb718e845132605d2be33e",
+                "reference": "f6a5db2d59cc10d49feb718e845132605d2be33e",
                 "shasum": ""
             },
             "require": {
@@ -10757,21 +10757,21 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-06T02:32:59+00:00",
-            "published-time": "2026-12-06T03:05:59+00:00"
+            "time": "2026-12-07T17:04:44+00:00",
+            "published-time": "2026-12-09T14:44:09+00:00"
         },
         {
             "name": "laravel-lang/library",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/library.git",
-                "reference": "962db62b3367c3a7e89968ab9909f8da81ba2adb"
+                "reference": "3107e72bb5518fb7868ce7d6bb572d155a4f2fc6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/library/zipball/962db62b3367c3a7e89968ab9909f8da81ba2adb",
-                "reference": "962db62b3367c3a7e89968ab9909f8da81ba2adb",
+                "url": "https://api.github.com/repos/Laravel-Lang/library/zipball/3107e72bb5518fb7868ce7d6bb572d155a4f2fc6",
+                "reference": "3107e72bb5518fb7868ce7d6bb572d155a4f2fc6",
                 "shasum": ""
             },
             "require": {
@@ -10804,12 +10804,12 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-06T01:46:52+00:00",
-            "published-time": "2026-12-06T03:05:54+00:00"
+            "time": "2026-12-07T16:25:43+00:00",
+            "published-time": "2026-12-09T14:44:07+00:00"
         },
         {
             "name": "laravel-lang/locale-list",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/locale-list.git",
@@ -10858,20 +10858,20 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:05:57+00:00"
+            "published-time": "2026-12-09T14:44:06+00:00"
         },
         {
             "name": "laravel-lang/locale-names",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/locale-names.git",
-                "reference": "5aab889ec455f7d949ebd948524e96423a853064"
+                "reference": "b8521fc08533b6f106d31513517327d9f54a4ced"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/locale-names/zipball/5aab889ec455f7d949ebd948524e96423a853064",
-                "reference": "5aab889ec455f7d949ebd948524e96423a853064",
+                "url": "https://api.github.com/repos/Laravel-Lang/locale-names/zipball/b8521fc08533b6f106d31513517327d9f54a4ced",
+                "reference": "b8521fc08533b6f106d31513517327d9f54a4ced",
                 "shasum": ""
             },
             "require": {
@@ -10918,21 +10918,21 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:06:09+00:00"
+            "time": "2026-12-08T23:34:42+00:00",
+            "published-time": "2026-12-09T14:44:10+00:00"
         },
         {
             "name": "laravel-lang/locales",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/locales.git",
-                "reference": "5cc0617ec5397d92c88e2f7e7d819724776f14a4"
+                "reference": "bb32600286b8a9ee522a0b396f67b86ffd01d6e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/locales/zipball/5cc0617ec5397d92c88e2f7e7d819724776f14a4",
-                "reference": "5cc0617ec5397d92c88e2f7e7d819724776f14a4",
+                "url": "https://api.github.com/repos/Laravel-Lang/locales/zipball/bb32600286b8a9ee522a0b396f67b86ffd01d6e2",
+                "reference": "bb32600286b8a9ee522a0b396f67b86ffd01d6e2",
                 "shasum": ""
             },
             "require": {
@@ -10976,21 +10976,21 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-02T03:47:25+00:00",
-            "published-time": "2026-12-06T03:06:04+00:00"
+            "time": "2026-12-08T23:34:42+00:00",
+            "published-time": "2026-12-09T14:44:06+00:00"
         },
         {
             "name": "laravel-lang/models",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/models.git",
-                "reference": "1fcd8db8854b1ef16949f9812b0262f3a180a8a2"
+                "reference": "6d04d7a3d15b2c3fa92690f6a782f09f48d5a133"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/models/zipball/1fcd8db8854b1ef16949f9812b0262f3a180a8a2",
-                "reference": "1fcd8db8854b1ef16949f9812b0262f3a180a8a2",
+                "url": "https://api.github.com/repos/Laravel-Lang/models/zipball/6d04d7a3d15b2c3fa92690f6a782f09f48d5a133",
+                "reference": "6d04d7a3d15b2c3fa92690f6a782f09f48d5a133",
                 "shasum": ""
             },
             "require": {
@@ -11055,12 +11055,12 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-02T05:59:38+00:00",
-            "published-time": "2026-12-06T03:05:50+00:00"
+            "time": "2026-12-08T23:34:42+00:00",
+            "published-time": "2026-12-09T14:44:06+00:00"
         },
         {
             "name": "laravel-lang/moonshine",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/moonshine.git",
@@ -11105,20 +11105,20 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-06T02:39:22+00:00",
-            "published-time": "2026-12-06T03:05:46+00:00"
+            "published-time": "2026-12-09T14:44:06+00:00"
         },
         {
             "name": "laravel-lang/publisher",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/publisher.git",
-                "reference": "284a9e834a2d5f5b10b4fb58affda68853a8a644"
+                "reference": "e454861a66d9b8b6833acf311b4081a4d78e19e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Laravel-Lang/publisher/zipball/284a9e834a2d5f5b10b4fb58affda68853a8a644",
-                "reference": "284a9e834a2d5f5b10b4fb58affda68853a8a644",
+                "url": "https://api.github.com/repos/Laravel-Lang/publisher/zipball/e454861a66d9b8b6833acf311b4081a4d78e19e5",
+                "reference": "e454861a66d9b8b6833acf311b4081a4d78e19e5",
                 "shasum": ""
             },
             "require": {
@@ -11177,12 +11177,12 @@
             "support": {
                 "source": "https://github.com/Laravel-Lang/mona"
             },
-            "time": "2026-12-06T00:35:11+00:00",
-            "published-time": "2026-12-06T03:05:38+00:00"
+            "time": "2026-12-09T14:28:49+00:00",
+            "published-time": "2026-12-09T14:44:12+00:00"
         },
         {
             "name": "laravel-lang/routes",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/routes.git",
@@ -11248,11 +11248,11 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-02T04:07:13+00:00",
-            "published-time": "2026-12-06T03:05:43+00:00"
+            "published-time": "2026-12-09T14:44:21+00:00"
         },
         {
             "name": "laravel-lang/starter-kits",
-            "version": "20.0.0",
+            "version": "20.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Laravel-Lang/starter-kits.git",
@@ -11296,7 +11296,7 @@
                 "source": "https://github.com/Laravel-Lang/mona"
             },
             "time": "2026-12-06T02:33:15+00:00",
-            "published-time": "2026-12-06T03:06:11+00:00"
+            "published-time": "2026-12-09T14:44:08+00:00"
         },
         {
             "name": "laravel/agent-detector",
