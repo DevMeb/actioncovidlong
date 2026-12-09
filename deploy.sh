@@ -9,6 +9,7 @@ set -euo pipefail
 APP_DIR="${APP_DIR:-/var/www/actioncovidlong}"
 COMPOSE="docker compose -p actioncovidlong -f docker-compose.prod.yml"
 APP_CONTAINER="acl_app"
+SCHEDULER_CONTAINER="acl_scheduler"
 DOMAINE="${DOMAINE:-covidlong.devmeb.com}"
 HEALTH_URL="${HEALTH_URL:-https://$DOMAINE/}"
 # Vide = pas de --resolve (smoke test local) ; par défaut, on passe par le proxy local
@@ -53,6 +54,7 @@ fi
 $COMPOSE up -d --no-start app
 $COMPOSE up -d --no-start
 inject_env "$APP_CONTAINER"
+inject_env "$SCHEDULER_CONTAINER"
 $COMPOSE up -d
 
 # 4. Un cache de config précédent peut contenir des valeurs obsolètes
@@ -63,6 +65,7 @@ if ! grep -q "^APP_KEY=base64:" .env; then
     APP_KEY=$(artisan key:generate --show)
     sed -i "s|^APP_KEY=.*|APP_KEY=$APP_KEY|" .env
     inject_env "$APP_CONTAINER"
+    inject_env "$SCHEDULER_CONTAINER"
     artisan config:clear
 fi
 
@@ -77,7 +80,10 @@ artisan view:cache
 # 7. Permissions (les commandes ci-dessus tournent en root ; PHP-FPM écrit en www-data)
 $COMPOSE exec -T app chown -R www-data:www-data storage bootstrap/cache content users public/assets
 
-# 8. Contrôle de santé via le proxy
+# 8. Planificateur : relancé avec le nouveau code, les caches et le .env à jour
+$COMPOSE restart scheduler
+
+# 9. Contrôle de santé via le proxy
 resolve_args=()
 if [ -n "$HEALTH_RESOLVE" ]; then
     resolve_args=(--resolve "$HEALTH_RESOLVE")
@@ -94,6 +100,14 @@ done
 if [ "$code" != "200" ]; then
     echo "Erreur : $HEALTH_URL répond '$code' au lieu de 200." >&2
     docker logs --tail 30 "$APP_CONTAINER" >&2 || true
+    exit 1
+fi
+
+# 10. Planificateur en marche et stable (sinon la purge des messages ne tourne plus)
+sleep 5
+if [ "$(docker inspect -f '{{.State.Running}} {{.RestartCount}}' "$SCHEDULER_CONTAINER" 2>/dev/null)" != "true 0" ]; then
+    echo "Erreur : le planificateur ($SCHEDULER_CONTAINER) n'est pas en marche ou redémarre en boucle." >&2
+    docker logs --tail 30 "$SCHEDULER_CONTAINER" >&2 || true
     exit 1
 fi
 

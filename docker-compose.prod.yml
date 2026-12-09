@@ -1,9 +1,9 @@
 # Production Action Covid Long (adapté du squelette DevMeb/laravel-socle).
 # Statamic stocke le contenu en fichiers : pas de base de données, pas de worker
-# (QUEUE_CONNECTION=sync). Le contenu édité en production vit dans des volumes
+# (QUEUE_CONNECTION=sync), mais un planificateur (scheduler) pour les tâches de nuit. Le contenu édité en production vit dans des volumes
 # nommés qui survivent aux déploiements (SPEC §11) ; au premier démarrage, Docker
 # remplit chaque volume vide avec le contenu initial de l'image.
-# deploy.sh injecte le .env dans acl_app par `docker cp` (jamais env_file).
+# deploy.sh injecte le .env dans acl_app et acl_scheduler par `docker cp` (jamais env_file).
 # Seul `web` est sur sites_network (joint par le reverse proxy).
 services:
   app:
@@ -18,6 +18,29 @@ services:
       - acl_users:/var/www/html/users
       - acl_assets:/var/www/html/public/assets
       - acl_storage:/var/www/html/storage
+    networks:
+      - acl
+
+  # Tâches planifiées (routes/console.php) : purge des messages du formulaire.
+  # Mêmes volumes qu'app, contenu compris : une commande qui reconstruit l'index Statamic
+  # ne doit jamais lire le contenu initial de l'image et l'écrire dans le cache partagé.
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: production
+    container_name: acl_scheduler
+    restart: unless-stopped
+    user: www-data
+    command: ["php", "artisan", "schedule:work"]
+    stop_grace_period: 30s
+    volumes:
+      - acl_content:/var/www/html/content
+      - acl_users:/var/www/html/users
+      - acl_assets:/var/www/html/public/assets
+      - acl_storage:/var/www/html/storage
+    depends_on:
+      - app
     networks:
       - acl
 

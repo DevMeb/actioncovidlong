@@ -66,6 +66,8 @@ Après un changement d'un logo de `resources/brand/` : `npm run images` (favicon
 
 Pas de base de données ni de worker : les e-mails du formulaire partent pendant la requête (`QUEUE_CONNECTION=sync`).
 
+Un container **`acl_scheduler`** (même image qu'`app`, en `www-data`, `php artisan schedule:work`) exécute les tâches planifiées de `routes/console.php` : chaque nuit à 3 h 30, `formulaires:purger` supprime les messages du formulaire de plus de 12 mois (durée annoncée dans la politique de confidentialité, réglée dans `config/site.php`). Il monte les mêmes volumes qu'`app`, contenu compris : une commande qui reconstruit l'index Statamic ne doit jamais lire le contenu initial de l'image. `deploy.sh` lui injecte le `.env`, le relance, puis vérifie qu'il tourne.
+
 ### Avant toute mise en production
 
 `./scripts/smoke-test-deploy.sh` doit finir sur « 0 échec(s) ». Il déploie deux fois sur une stack locale et vérifie :
@@ -74,6 +76,8 @@ Pas de base de données ni de worker : les e-mails du formulaire partent pendant
 - que le contenu édité en production est conservé ;
 - un vrai envoi du formulaire par SMTP ;
 - l'isolation réseau et le refus d'un `.env` invalide ;
+- les images retaillées par Glide (`/img/…`), transmises à PHP et non captées par nginx ;
+- le planificateur (en marche, en `www-data`, purge planifiée et exécutable) ;
 - la sauvegarde puis la restauration.
 
 ### Premier déploiement (adresse provisoire covidlong.devmeb.com)
@@ -113,6 +117,8 @@ PHP-FPM tourne en `www-data` : **toute commande qui écrit (please, artisan) se 
 docker exec -it -u www-data acl_app php please make:user        # créer un compte
 docker exec -u www-data acl_app php please stache:refresh       # réindexer le contenu modifié à la main
 docker logs --tail 50 acl_app                                   # journaux (aussi dans Dozzle)
+docker exec acl_scheduler php artisan schedule:list           # tâches planifiées et prochaine exécution
+docker exec acl_scheduler php artisan formulaires:purger        # purge des messages de plus de 12 mois, à la demande
 ```
 
 Si une commande a été lancée en root par erreur :

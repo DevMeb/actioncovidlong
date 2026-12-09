@@ -90,6 +90,17 @@ check "robots.txt refuse tout" "$($CURL -s -H "X-Forwarded-Proto: https" "$SITE/
 check "assets Vite servis par nginx" "$(http "$SITE$(grep -o '/build/assets/app-[^"]*\.css' <<<"$home" | head -1)")" 200
 check "image de marque WebP" "$(http "$SITE/images/escargot-480.webp")" 200
 
+# Images Glide de l'admin (/img/…/photo.jpg) : transmises à PHP, pas captées par la règle nginx des .jpg
+glide=$($CURL -s -H "X-Forwarded-Proto: https" "$SITE/img/asset/aW1hZ2VzL3Rlc3QuanBn/test.jpg?p=webp-480&s=0")
+if grep -q '<center>nginx</center>' <<<"$glide"; then fail "URL Glide captée par nginx (404 statique)"; else pass "URL Glide transmise à PHP"; fi
+
+echo "== 1b. Planificateur (purge des messages)"
+check "acl_scheduler en marche" "$(docker inspect -f '{{.State.Running}}' acl_scheduler 2>/dev/null)" true
+check "acl_scheduler tourne en www-data" "$(docker exec acl_scheduler id -un 2>/dev/null)" www-data
+check "purge planifiée" "$(docker exec acl_scheduler php artisan schedule:list 2>/dev/null | grep -c 'formulaires:purger')" 1
+check "purge exécutable" "$(docker exec acl_scheduler php artisan formulaires:purger >/dev/null 2>&1; echo $?)" 0
+check "acl_scheduler voit le contenu de production" "$(docker exec acl_scheduler sh -c 'ls content/collections/pages/accueil.md >/dev/null 2>&1 && echo oui')" oui
+
 echo "== 2. Hôte non autorisé refusé (trustHosts)"
 check "Host forgé" "$($CURL -s -o /dev/null -w '%{http_code}' -H 'Host: intrus.example' "$SITE/")" 400
 
