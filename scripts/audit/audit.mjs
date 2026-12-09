@@ -4,7 +4,7 @@ import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import puppeteer from 'puppeteer-core';
 
-// BASE : adresse auditée (pile locale sur sites_network, ou https://covidlong.devmeb.com).
+// BASE : adresse auditée (pile locale sur sites_network, ou https://actioncovidlong.fr).
 const BASE = process.env.BASE || 'http://acl_web';
 const PAGES = ['/', '/l-association', '/comprendre-le-covid-long', '/droits-et-enjeux-sociaux', '/articles/demonstration-plaidoyer', '/actualites-et-ressources', '/contact', '/mentions-legales', '/page-inexistante'];
 const axeSource = fs.readFileSync('/audit/node_modules/axe-core/axe.min.js', 'utf8');

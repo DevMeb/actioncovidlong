@@ -11,16 +11,16 @@ class ProductionTest extends TestCase
         config([
             'app.env' => 'production',
             'app.debug' => false,
-            'app.url' => 'https://covidlong.devmeb.com',
+            'app.url' => 'https://actioncovidlong.fr',
             'app.locale' => 'fr',
             'statamic.cp.route' => 'gestion-acl',
             'session.secure' => true,
             'logging.default' => 'stderr',
             'mail.default' => 'smtp',
             'mail.mailers.smtp.host' => 'mail.soboothparis.com',
-            'mail.mailers.smtp.username' => 'noreply@devmeb.com',
+            'mail.mailers.smtp.username' => 'noreply@actioncovidlong.fr',
             'mail.mailers.smtp.password' => 'secret',
-            'mail.from.address' => 'noreply@devmeb.com',
+            'mail.from.address' => 'noreply@actioncovidlong.fr',
         ]);
     }
 
@@ -35,7 +35,7 @@ class ProductionTest extends TestCase
     {
         foreach ([
             ['app.debug', true, 'APP_DEBUG'],
-            ['app.url', 'http://covidlong.devmeb.com', 'APP_URL'],
+            ['app.url', 'http://actioncovidlong.fr', 'APP_URL'],
             ['statamic.cp.route', 'cp', 'CP_ROUTE'],
             ['session.secure', false, 'SESSION_SECURE_COOKIE'],
             ['mail.mailers.smtp.password', null, 'MAIL_PASSWORD'],
