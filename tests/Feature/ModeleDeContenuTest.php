@@ -73,7 +73,7 @@ class ModeleDeContenuTest extends TestCase
         $bard = Collection::find('articles')->entryBlueprint('article')->field('content');
 
         $this->assertEqualsCanonicalizing(
-            ['image', 'document', 'bouton', 'encadre', 'video'],
+            ['image', 'document', 'bouton', 'encadre', 'video', 'cartes', 'texte_photo'],
             array_keys($bard->fieldtype()->flattenedSetsConfig()->all()),
         );
         $this->assertNotContains('image', $bard->get('buttons'), 'Pas d’image hors set (alt et légende obligatoires)');

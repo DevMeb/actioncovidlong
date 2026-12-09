@@ -62,6 +62,19 @@ Le site affiche automatiquement le nom, le format et le poids du fichier. Taille
 3. Plus bas, la partie **Articles de la rubrique** indique quelle rubrique est listée sous le texte. L'interrupteur « Afficher la liste des articles » permet de la masquer tant que la rubrique n'a pas encore d'articles.
 4. Enregistrez avec le bouton en haut à droite.
 
+## 4. Mettre un texte en forme
+
+Pour qu'une longue page reste agréable à lire (exemple : la page « L'association ») :
+
+- **Chapô** (champ au-dessus du contenu) : la phrase qui résume la page, affichée en grand en haut.
+- **Introduction** : les deux paragraphes qui suivent le premier « Titre 2 » s'affichent automatiquement un peu plus grands.
+- **Gras** (bouton **B**) : pour quelques mots clés seulement, qui ressortent en fuchsia (par exemple « Nous revendiquons »).
+- **Citation** (bouton guillemets) : une ou deux phrases fortes, affichées en très grand. Si la citation a deux paragraphes, le second ressort en fuchsia.
+- Bouton **+** › **Encadré** : un message important dans un cadre coloré.
+- Bouton **+** › **Cartes** : plusieurs paragraphes côte à côte, chacun avec un court titre en capitales (par exemple les actions de l'association). Ajoutez une carte avec « Ajouter une carte » ; choisissez la couleur du filet de chacune.
+- Bouton **+** › **Texte et photo** : un ou deux paragraphes à côté d'une photo (à gauche ou à droite). Laissez une ligne vide entre deux paragraphes.
+- **Bandeau de fin de page** (trois champs sous le contenu) : une phrase en grandes capitales sur fond fuchsia en bas de la page, avec une deuxième ligne et une signature facultatives. Laissez la phrase principale vide pour ne pas afficher de bandeau.
+
 ## Autres modifications fréquentes
 
 - **Textes de l'accueil** : Collections › Pages › « Action Covid Long – Les Oubliés du Covid ». Chaque section de la page d'accueil a son onglet.

@@ -60,4 +60,6 @@
         'idListe' => 'publications',
     ])
 @endif
+
+@include('partials.page.conclusion')
 @endsection

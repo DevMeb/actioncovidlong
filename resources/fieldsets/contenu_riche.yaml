@@ -5,7 +5,7 @@ fields:
     field:
       type: bard
       display: Contenu
-      instructions: "Texte de la page. Utilisez « Titre 2 » (bouton H2) pour les grandes parties et « Titre 3 » (H3) pour les sous-parties. Le bouton « + » ajoute une image, un document PDF, un bouton, un encadré ou une vidéo."
+      instructions: "Texte de la page. Utilisez « Titre 2 » (bouton H2) pour les grandes parties et « Titre 3 » (H3) pour les sous-parties. Le bouton « + » ajoute une image, un document PDF, un bouton, un encadré, une vidéo, des cartes ou un texte accompagné d'une photo. Le bouton « Citation » met une phrase forte en très grand."
       buttons:
         - h2
         - h3
@@ -140,6 +140,83 @@ fields:
                     type: textarea
                     display: Texte
                     instructions: 'Le message à mettre en avant : court et direct.'
+                    validate:
+                      - required
+            cartes:
+              display: Cartes
+              instructions: "Plusieurs paragraphes côte à côte, chacun avec un court titre (par exemple les actions de l'association). Deux ou trois cartes par ligne selon la largeur de l'écran."
+              icon: dashboard-layout-3
+              fields:
+                -
+                  handle: cartes
+                  field:
+                    type: grid
+                    display: Cartes
+                    mode: stacked
+                    add_row: 'Ajouter une carte'
+                    min_rows: 2
+                    max_rows: 9
+                    fields:
+                      -
+                        handle: titre
+                        field:
+                          type: text
+                          display: Titre
+                          instructions: 'Deux ou trois mots, affichés en capitales.'
+                          character_limit: 40
+                          validate:
+                            - required
+                      -
+                        handle: texte
+                        field:
+                          type: textarea
+                          display: Texte
+                          instructions: 'Laissez une ligne vide pour commencer un nouveau paragraphe.'
+                          validate:
+                            - required
+                      -
+                        handle: couleur
+                        field:
+                          type: button_group
+                          display: Couleur
+                          instructions: 'Couleur du filet en haut de la carte.'
+                          options:
+                            fuchsia: Fuchsia
+                            bleu: Bleu
+                            vert: Vert
+                          default: fuchsia
+            texte_photo:
+              display: 'Texte et photo'
+              instructions: 'Un ou deux paragraphes à côté d’une photo (les deux s’empilent sur téléphone).'
+              icon: layout-flip-left
+              fields:
+                -
+                  handle: image
+                  field:
+                    type: assets
+                    display: Photo
+                    instructions: 'Affichée en noir et blanc. Son texte alternatif est obligatoire.'
+                    container: images
+                    max_files: 1
+                    mode: list
+                    validate:
+                      - required
+                      - 'new App\Content\Rules\TexteAlternatifRenseigne'
+                -
+                  handle: position
+                  field:
+                    type: button_group
+                    display: 'Place de la photo'
+                    options:
+                      gauche: 'À gauche'
+                      droite: 'À droite'
+                    default: gauche
+                -
+                  handle: texte
+                  field:
+                    type: textarea
+                    display: Texte
+                    instructions: 'Laissez une ligne vide pour commencer un nouveau paragraphe.'
                     validate:
                       - required
             video:

@@ -32,6 +32,24 @@ tabs:
               instructions: "Affiche le logo (sceau au ruban) à côté du titre de la page. Prévu pour la page « L'association »."
               default: false
           -
+            handle: conclusion_titre
+            field:
+              type: text
+              display: 'Bandeau de fin de page : phrase principale'
+              instructions: "Facultatif. Affiche un bandeau fuchsia en bas de la page, en grandes capitales (par exemple « Agir pour et avec les personnes vivant avec un COVID long. »). Vide : pas de bandeau."
+          -
+            handle: conclusion_ligne
+            field:
+              type: text
+              display: 'Bandeau de fin de page : deuxième ligne'
+              instructions: 'Facultatif. Courte ligne en capitales sous la phrase principale (par exemple « Sensibiliser – Informer – Prévenir »).'
+          -
+            handle: conclusion_signature
+            field:
+              type: text
+              display: 'Bandeau de fin de page : signature'
+              instructions: 'Facultatif. Dernière ligne, en italique (par exemple le slogan).'
+          -
             handle: hero_image
             field:
               type: assets
