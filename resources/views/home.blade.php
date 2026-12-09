@@ -29,6 +29,8 @@
             'Illustration : un escargot sous oxygène, portant un virus en ballon, avec le texte « Le COVID loooong »');
     $publications = \App\Seo\Publications::class;
     $articles = app($publications)->articles((int) ($publications_nombre->value() ?: 3));
+    // Grande carte « à la une » seulement si l'article le plus récent a une image (sinon grand vide blanc).
+    $aLaUne = $articles->isNotEmpty() && \App\Content\Support\ImageResponsive::depuis($articles->first()->augmentedValue('featured_image')) !== null;
     $lienPublications = $publications_lien->value();
     $lienBandeau = $mobilisations_lien->value();
 @endphp
@@ -83,7 +85,8 @@
     <section @if ($presentation_titre->value()) aria-labelledby="titre-presentation" @endif>
         <div class="conteneur grid gap-10 py-16 md:py-28 lg:grid-cols-[2fr_3fr] lg:gap-18">
             @if ($presentation_titre->value())
-                <h2 id="titre-presentation" class="titre-section">{{ $presentation_titre }}</h2>
+                {{-- Phrase longue : un cran plus petite sur mobile pour atteindre plus vite le texte. --}}
+                <h2 id="titre-presentation" class="titre-section max-md:text-2xl">{{ $presentation_titre }}</h2>
             @endif
             <div class="flex max-w-[42.5rem] flex-col gap-4.5 text-[1.1875rem]">
                 @include('partials.contenu', ['blocs' => $presentation])
@@ -138,7 +141,8 @@
     </div>
 </section>
 
-{{-- DERNIÈRES PUBLICATIONS (masquées tant qu'aucun article n'est publié) : la plus récente en grand, les suivantes en colonne. --}}
+{{-- DERNIÈRES PUBLICATIONS (masquées tant qu'aucun article n'est publié) : la plus récente en grand si elle a une image,
+     les suivantes en colonne ; sinon une grille de cartes égales. --}}
 @if ($articles->isNotEmpty())
     <section class="bg-gris-100" aria-labelledby="titre-publications">
         <div class="conteneur py-16 md:py-24">
@@ -150,18 +154,26 @@
                     </a>
                 @endif
             </div>
-            <ul class="m-0 grid list-none gap-7 p-0 lg:grid-cols-[2fr_1fr]">
-                <li class="flex"><x-carte-article :article="$articles->first()" :une="true" /></li>
-                @if ($articles->count() > 1)
-                    <li>
-                        <ul class="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-1">
-                            @foreach ($articles->skip(1) as $article)
-                                <li class="flex"><x-carte-article :article="$article" :compacte="true" /></li>
-                            @endforeach
-                        </ul>
-                    </li>
-                @endif
-            </ul>
+            @if (! $aLaUne)
+                <ul class="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($articles as $article)
+                        <li class="flex"><x-carte-article :article="$article" /></li>
+                    @endforeach
+                </ul>
+            @else
+                <ul class="m-0 grid list-none gap-7 p-0 lg:grid-cols-[2fr_1fr]">
+                    <li class="flex"><x-carte-article :article="$articles->first()" :une="true" /></li>
+                    @if ($articles->count() > 1)
+                        <li>
+                            <ul class="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-1">
+                                @foreach ($articles->skip(1) as $article)
+                                    <li class="flex"><x-carte-article :article="$article" :compacte="true" /></li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @endif
+                </ul>
+            @endif
         </div>
     </section>
 @endif

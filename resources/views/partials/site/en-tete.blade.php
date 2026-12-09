@@ -26,16 +26,18 @@
         <ul class="conteneur m-0 flex list-none flex-col py-2 font-display text-[0.875rem] leading-snug font-bold tracking-[0.03em] uppercase nav:flex-row nav:py-0">
             @foreach ($site['menu'] as $lien)
                 <li class="relative nav:flex nav:flex-auto nav:items-stretch" @if ($lien['enfants']) x-data="{ sousMenu: false }" @click.outside="sousMenu = false" @focusout="if (! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
-                    <div class="flex w-full items-stretch">
+                    {{-- Avec sous-menu, sur grand écran : libellé et chevron groupés au centre (le chevron suit le texte). --}}
+                    <div @class(['flex w-full items-stretch', 'nav:justify-center' => $lien['enfants']])>
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
                            @class([
                                'flex min-h-11 flex-1 items-center px-2 py-3 no-underline transition-colors nav:justify-center nav:px-2 nav:py-3.5 nav:text-center xl:px-4',
+                               'nav:min-w-0 nav:flex-initial nav:pr-0 xl:pr-0' => $lien['enfants'],
                                'border-b-4 border-transparent hover:text-fuchsia-300',
                                'text-fuchsia-300 nav:border-fuchsia-500' => $lien['actif'],
                                'text-white' => ! $lien['actif'],
                            ])>{{ $lien['titre'] }}</a>
                         @if ($lien['enfants'])
-                            <button type="button" class="flex min-h-11 min-w-11 items-center justify-center text-white hover:text-fuchsia-300"
+                            <button type="button" class="flex min-h-11 min-w-11 items-center justify-center text-white hover:text-fuchsia-300 nav:justify-start nav:pl-1"
                                     :aria-expanded="sousMenu.toString()" aria-expanded="false" aria-controls="sous-menu-{{ $loop->index }}"
                                     @click="sousMenu = ! sousMenu">
                                 <x-icone nom="chevron" taille="20" class="transition-transform" x-bind:class="sousMenu && 'rotate-180'" />
