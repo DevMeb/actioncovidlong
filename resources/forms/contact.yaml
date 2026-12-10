@@ -25,7 +25,7 @@ fields:
         -
           handle: objet
           field:
-            type: dropdown
+            type: radio
             display: 'Objet de votre message'
             options:
               information: "Demande d'information"

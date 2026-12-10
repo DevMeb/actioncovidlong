@@ -25,8 +25,57 @@ tabs:
             field: contenu_riche.contenu
       -
         display: Formulaire
-        instructions: 'Les questions du formulaire (libellés, choix de l’objet, case de consentement) se modifient dans Formulaires › Contact.'
+        instructions: 'Les questions du formulaire (libellés, choix du sujet, case de consentement) se modifient dans Formulaires › Contact. Ici : les textes qui les accompagnent.'
         fields:
+          -
+            handle: champs_requis
+            field:
+              type: text
+              display: 'Phrase sur les champs à remplir'
+              instructions: 'Affichée en haut du formulaire (par exemple « Tous les champs sont nécessaires pour vous répondre. »).'
+          -
+            handle: question_objet
+            field:
+              type: text
+              display: 'Question au-dessus des sujets'
+              instructions: 'Par exemple « De quoi voulez-vous nous parler ? ». Vide : le libellé du formulaire (« Objet de votre message ») est affiché.'
+          -
+            handle: objet_information
+            field:
+              type: text
+              display: 'Phrase sous le sujet « Demande d’information »'
+              instructions: 'Une phrase courte qui aide à choisir ce sujet. Vide : rien sous le sujet.'
+              width: 50
+          -
+            handle: objet_temoignage
+            field:
+              type: text
+              display: 'Phrase sous le sujet « Témoignage »'
+              width: 50
+          -
+            handle: objet_presse
+            field:
+              type: text
+              display: 'Phrase sous le sujet « Presse / médias »'
+              width: 50
+          -
+            handle: objet_partenariat
+            field:
+              type: text
+              display: 'Phrase sous le sujet « Partenariat »'
+              width: 50
+          -
+            handle: objet_autre
+            field:
+              type: text
+              display: 'Phrase sous le sujet « Autre »'
+              width: 50
+          -
+            handle: aide_message
+            field:
+              type: text
+              display: 'Aide sous « Votre message »'
+              instructions: 'Par exemple « Écrivez à votre rythme, en plusieurs fois si besoin : quelques lignes suffisent. »'
           -
             handle: mention_donnees
             field:
@@ -41,6 +90,16 @@ tabs:
               remove_empty_nodes: trim
               link_collections:
                 - pages
+      -
+        display: 'Après l’envoi'
+        instructions: 'Le formulaire disparaît et laisse place à ce message.'
+        fields:
+          -
+            handle: confirmation_titre
+            field:
+              type: text
+              display: 'Titre de la confirmation'
+              instructions: 'Par exemple « Message envoyé ».'
           -
             handle: message_confirmation
             field:
@@ -49,6 +108,67 @@ tabs:
               instructions: 'Affiché après l’envoi réussi d’un message.'
               validate:
                 - required
+          -
+            handle: confirmation_suite
+            field:
+              type: textarea
+              display: 'Et ensuite ?'
+              instructions: 'Ce qui va se passer (par exemple : la réponse arrivera par e-mail, penser aux courriers indésirables).'
+          -
+            handle: confirmation_lien
+            field:
+              type: entries
+              display: 'Page proposée après l’envoi'
+              instructions: 'Facultatif. Un bouton vers cette page s’affiche à côté de « Retour à l’accueil ».'
+              collections:
+                - pages
+              max_items: 1
+      -
+        display: 'Colonne « Avant d’écrire »'
+        instructions: 'À droite du formulaire sur grand écran, en dessous sur téléphone (sauf le message sur l’avis médical, affiché avant le formulaire).'
+        fields:
+          -
+            handle: avant_titre
+            field:
+              type: text
+              display: 'Titre de la colonne'
+          -
+            handle: urgence_titre
+            field:
+              type: text
+              display: 'Avis médical : phrase principale'
+              instructions: 'Par exemple « Nous ne pouvons pas donner d’avis médical. »'
+          -
+            handle: urgence_texte
+            field:
+              type: text
+              display: 'Avis médical : numéros d’urgence'
+          -
+            handle: delai_titre
+            field:
+              type: text
+              display: 'Réponse : titre'
+              width: 50
+          -
+            handle: delai_texte
+            field:
+              type: textarea
+              display: 'Réponse : texte'
+              instructions: 'Qui lit les messages et sous quel délai vous répondez.'
+          -
+            handle: email_titre
+            field:
+              type: text
+              display: 'Titre au-dessus de l’e-mail'
+              instructions: 'L’adresse affichée est celle de Globales › L’association.'
+              width: 50
+          -
+            handle: reseaux_titre
+            field:
+              type: text
+              display: 'Titre au-dessus des réseaux sociaux'
+              instructions: 'Les liens sont ceux de Globales › L’association › Réseaux sociaux.'
+              width: 50
           -
             handle: bouton_envoi
             field:
