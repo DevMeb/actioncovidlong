@@ -6,12 +6,13 @@ use Tests\TestCase;
 
 class LogosEtFaviconsTest extends TestCase
 {
-    public function test_l_en_tete_affiche_le_logo_horizontal_lie_a_l_accueil_et_le_pied_de_page_le_sceau(): void
+    public function test_l_en_tete_lie_le_sceau_et_le_nom_a_l_accueil_et_le_pied_de_page_affiche_le_sceau(): void
     {
         $html = $this->get('/l-association')->assertOk()->getContent();
 
+        // En-tête : sceau fond sombre décoratif (alt vide), le nom de l'association en texte donne le nom du lien.
         $this->assertMatchesRegularExpression(
-            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-horizontal-[^"]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su',
+            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-sceau-fond-sombre-[^"]+\.svg"[^>]*alt="".*?Oubliés du Covid</span>#su',
             $html,
         );
         $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-sceau-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su', $html);

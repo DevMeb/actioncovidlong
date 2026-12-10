@@ -7,7 +7,7 @@ Les anciens logos (`logo-acl.png`, `logo-acl*.svg` redessinés, escargot except�
 
 | Fichier | Usage sur le site |
 |---|---|
-| `logo-acl-horizontal.svg` | **En-tête du site** (sceau + nom). Hauteur conseillée : 64–80 px desktop, 52 px mobile |
+| `logo-acl-horizontal.svg` | Sceau + nom sur fond clair (documents). **Plus utilisé dans l'en-tête** depuis le 10/12/2026 : voir ci-dessous |
 | `logo-acl-sceau.svg` | Sceau seul : pied de page, page « L'association », 404 |
 | `logo-acl-sceau-fond-sombre.svg` | Sceau sur fond sombre (bandeaux noirs, pied de page sombre) |
 | `logo-acl-ruban.svg` | Ruban seul : petits formats, séparateurs, favicon SVG |
@@ -16,6 +16,10 @@ Les anciens logos (`logo-acl.png`, `logo-acl*.svg` redessinés, escargot except�
 | `favicon/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
 
 L'illustration de l'escargot (`logo-escargot.png`) reste utilisée telle quelle dans le bloc « Comprendre le COVID long » de l'accueil et sur la 404.
+
+## En-tête du site (10/12/2026)
+
+L'en-tête sombre affiche le **sceau fond sombre** (64 px sur grand écran, 48 px sur téléphone : jamais sous 48 px) à côté du **nom composé en texte**, en trois couleurs comme les noms de la charte : « ACTION » fuchsia, « COVID » bleu, « LONG » vert, puis « Les Oubliés du Covid ». Le nom vient des Globales. Sur téléphone, « ACTION » passe au fuchsia clair `#E781A3` (le fuchsia de la charte n'atteint que 3,97 sur le fond nuit, valable seulement en grand). **Présentation à faire valider par l'association.**
 
 ## Règles
 

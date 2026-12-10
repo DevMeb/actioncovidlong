@@ -1,17 +1,64 @@
-{{-- En-tête sombre (maquette B) : logo dans un cartouche blanc (LOGO.md : ni recoloré ni retouché), menu en capitales. --}}
-<header class="sur-fond-sombre bg-nuit text-white" x-data="{ menuOuvert: false }" @keydown.escape.window="menuOuvert = false">
-    <div class="conteneur flex items-center justify-between gap-3 py-4 sm:gap-5">
-        {{-- Logo horizontal (sceau + nom) : 44 px de haut sous 384 px de large, 52 px sur mobile, 72 px sur grand écran. --}}
-        <a href="/" class="flex shrink-0 items-center rounded-xl bg-white p-1.5 no-underline">
-            <img src="{{ Vite::asset('resources/brand/logo-acl-horizontal.svg') }}" width="243" height="80"
-                 class="h-11 w-auto min-[24rem]:h-13 nav:h-18" alt="{{ $site['nom'] }}">
+{{--
+    En-tête (maquette B, barre de navigation du 10/12/2026).
+    - Le nom de l'association composé en trois couleurs, comme les noms de la charte (ACTION fuchsia, COVID bleu,
+      LONG vert), avec le sceau fond sombre (LOGO.md : ≥ 48 px). Le nom vient des Globales.
+    - Intitulés complets en minuscules, deux lignes au plus ; sous-menu avec le chapô des sous-pages.
+    - Barre collante qui se retire quand on descend et réapparaît quand on remonte : sur grand écran, seule la ligne
+      du menu revient ; sur téléphone, le sceau, le nom et le bouton Menu. Sans animation si l'utilisateur la refuse.
+--}}
+@php
+    [$nomCourt, $sousTitre] = array_pad(explode(' – ', (string) $site['nom'], 2), 2, null);
+    // Sur nuit : fuchsia de la charte 3,97 (texte en grand seulement, ≥ 24 px sur grand écran) ; en petit sur
+    // téléphone, fuchsia clair 7,08. Bleu 5,65 et vert 5,35 conviennent à toutes les tailles.
+    $couleursNom = ['text-fuchsia-300 nav:text-fuchsia-500', 'text-bleu-500', 'text-vert-500'];
+@endphp
+<header class="sur-fond-sombre sticky top-0 z-40 bg-nuit text-white transition-transform duration-300 motion-reduce:transition-none"
+        x-data="{
+            menuOuvert: false,
+            masquee: false,
+            decalage: 0,
+            dernier: 0,
+            init() {
+                const grandEcran = window.matchMedia('(min-width: 75rem)');
+                window.addEventListener('scroll', () => {
+                    const y = window.scrollY;
+                    const hauteur = this.$el.offsetHeight;
+                    if (this.menuOuvert || y < hauteur) {
+                        this.masquee = false;
+                        this.decalage = 0;
+                    } else if (y > this.dernier + 6) {
+                        this.masquee = true;
+                    } else if (y < this.dernier - 6) {
+                        this.masquee = false;
+                        this.decalage = grandEcran.matches ? this.$refs.haut.offsetHeight : 0;
+                    }
+                    this.dernier = y;
+                }, { passive: true });
+            },
+        }"
+        :style="masquee ? 'transform: translateY(-100%)' : (decalage ? 'transform: translateY(-' + decalage + 'px)' : '')"
+        @focusin="masquee = false" @keydown.escape.window="menuOuvert = false">
+    <div x-ref="haut" class="conteneur flex items-center justify-between gap-3 py-3.5 nav:py-4.5">
+        <a href="/" class="flex min-w-0 items-center gap-3 text-white no-underline nav:gap-3.5">
+            <img src="{{ Vite::asset('resources/brand/logo-acl-sceau-fond-sombre.svg') }}" width="64" height="64" alt=""
+                 class="size-12 shrink-0 nav:size-16">
+            <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="font-display text-sm leading-none font-black uppercase min-[26rem]:text-[1.0625rem] min-[26rem]:tracking-[0.02em] nav:text-2xl">
+                    @foreach (preg_split('/\s+/', trim($nomCourt)) as $mot)
+                        <span class="{{ $couleursNom[$loop->index % 3] }}">{{ $mot }}</span>
+                    @endforeach
+                </span>
+                @if ($sousTitre)
+                    <span class="text-[0.8125rem] leading-snug text-gris-300 nav:text-[0.9375rem]">{{ $sousTitre }}</span>
+                @endif
+            </span>
         </a>
 
-        <div class="flex items-center gap-5">
+        <div class="flex shrink-0 items-center gap-5">
             @foreach ($site['boutons'] as $bouton)
                 <a href="{{ $bouton['url'] }}" class="bouton bouton-primaire max-sm:hidden" @if ($bouton['courant']) aria-current="page" @endif>{{ $bouton['titre'] }}</a>
             @endforeach
-            <button type="button" class="bouton bouton-contour-clair max-[24rem]:px-3.5 nav:hidden" aria-controls="menu-principal"
+            <button type="button" class="bouton bouton-contour-clair gap-1.5 px-3 text-sm tracking-normal min-[26rem]:px-3.5 min-[26rem]:text-base nav:hidden" aria-controls="menu-principal"
                     :aria-expanded="menuOuvert.toString()" aria-expanded="false" @click="menuOuvert = ! menuOuvert">
                 <x-icone nom="menu" x-show="! menuOuvert" />
                 <x-icone nom="fermer" x-show="menuOuvert" x-cloak />
@@ -21,37 +68,43 @@
     </div>
 
     <nav id="menu-principal" aria-label="Menu principal"
-         class="border-t border-gris-800 max-nav:hidden"
+         class="border-t border-gris-800 max-nav:hidden max-nav:max-h-[calc(100dvh-5rem)] max-nav:overflow-y-auto"
          :class="{ 'max-nav:hidden': ! menuOuvert }">
-        <ul class="conteneur m-0 flex list-none flex-col py-2 font-display text-[0.875rem] leading-snug font-bold tracking-[0.03em] uppercase nav:flex-row nav:py-0">
+        <ul class="conteneur m-0 flex list-none flex-col pt-1 pb-5 font-display text-lg leading-snug font-semibold nav:flex-row nav:gap-1 nav:py-0 nav:text-sm xl:text-[0.9375rem]">
             @foreach ($site['menu'] as $lien)
-                <li class="relative nav:flex nav:flex-auto nav:items-stretch" @if ($lien['enfants']) x-data="{ sousMenu: false }" @click.outside="sousMenu = false" @focusout="if (! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
-                    {{-- Avec sous-menu, sur grand écran : libellé et chevron groupés au centre (le chevron suit le texte). --}}
+                <li class="relative max-nav:border-t max-nav:border-gris-800 max-nav:first:border-t-0 nav:flex nav:flex-auto nav:items-stretch nav:justify-center"
+                    @if ($lien['enfants']) x-data="{ sousMenu: false }" @click.outside="sousMenu = false" @focusout="if (! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
                     <div @class(['flex w-full items-stretch', 'nav:justify-center' => $lien['enfants']])>
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
                            @class([
-                               'flex min-h-11 flex-1 items-center px-2 py-3 no-underline transition-colors nav:justify-center nav:px-2 nav:py-3.5 nav:text-center xl:px-4',
-                               'nav:min-w-0 nav:flex-initial nav:pr-0 xl:pr-0' => $lien['enfants'],
-                               'border-b-4 border-transparent hover:text-fuchsia-300',
-                               'text-fuchsia-300 nav:border-fuchsia-500' => $lien['actif'],
-                               'text-white' => ! $lien['actif'],
+                               'flex min-h-13 flex-1 items-center border-l-4 py-3 pl-4 no-underline transition-colors text-balance',
+                               'nav:min-h-16 nav:justify-center nav:border-b-4 nav:border-l-0 nav:px-2 nav:py-3 nav:text-center xl:px-2.5',
+                               'nav:min-w-0 nav:flex-initial nav:pr-0' => $lien['enfants'],
+                               'border-fuchsia-500 text-fuchsia-300' => $lien['actif'],
+                               'border-transparent text-white hover:text-fuchsia-300 nav:hover:border-gris-400' => ! $lien['actif'],
                            ])>{{ $lien['titre'] }}</a>
                         @if ($lien['enfants'])
-                            <button type="button" class="flex min-h-11 min-w-11 items-center justify-center text-white hover:text-fuchsia-300 nav:justify-start nav:pl-1"
+                            {{-- Sur grand écran : bouton du sous-menu. Sur téléphone, les sous-pages sont toujours visibles. --}}
+                            <button type="button" class="hidden min-h-11 min-w-11 items-center justify-start pl-1 text-white hover:text-fuchsia-300 nav:flex"
                                     :aria-expanded="sousMenu.toString()" aria-expanded="false" aria-controls="sous-menu-{{ $loop->index }}"
                                     @click="sousMenu = ! sousMenu">
-                                <x-icone nom="chevron" taille="20" class="transition-transform" x-bind:class="sousMenu && 'rotate-180'" />
+                                <x-icone nom="chevron" taille="18" class="transition-transform motion-reduce:transition-none" x-bind:class="sousMenu && 'rotate-180'" />
                                 <span class="sr-only">Sous-menu « {{ $lien['titre'] }} »</span>
                             </button>
                         @endif
                     </div>
                     @if ($lien['enfants'])
-                        <ul id="sous-menu-{{ $loop->index }}" x-show="sousMenu" x-cloak
-                            class="m-0 list-none py-1 pl-4 nav:absolute nav:top-full nav:left-0 nav:z-20 nav:w-72 nav:border nav:border-gris-800 nav:bg-nuit nav:p-2 nav:shadow-lg">
+                        <ul id="sous-menu-{{ $loop->index }}" :class="sousMenu && 'nav:block!'"
+                            class="m-0 mb-3 ml-5 list-none border-l-2 border-bleu-500 p-0 font-sans font-normal nav:absolute nav:top-full nav:left-0 nav:z-20 nav:mb-0 nav:ml-0 nav:hidden nav:w-[27.5rem] nav:border-t-4 nav:border-l-0 nav:border-gris-800 nav:border-t-bleu-500 nav:bg-[#1c1c1e] nav:p-2.5 nav:shadow-2xl">
                             @foreach ($lien['enfants'] as $enfant)
                                 <li>
                                     <a href="{{ $enfant['url'] }}" @if ($enfant['courant']) aria-current="page" @endif
-                                       @class(['flex min-h-11 items-center rounded px-3 py-2 no-underline hover:bg-gris-800 hover:text-fuchsia-300', 'text-fuchsia-300' => $enfant['actif'], 'text-white' => ! $enfant['actif']])>{{ $enfant['titre'] }}</a>
+                                       @class(['flex min-h-11 flex-col justify-center gap-1 py-2.5 pl-4 no-underline nav:rounded-md nav:px-4 nav:py-3.5 nav:hover:bg-gris-800', 'text-fuchsia-300' => $enfant['actif'], 'text-gris-300 hover:text-white nav:text-white' => ! $enfant['actif']])>
+                                        <span class="text-[1.0625rem] nav:font-display nav:font-bold">{{ $enfant['titre'] }}</span>
+                                        @if ($enfant['chapo'] !== '')
+                                            <span class="hidden text-[0.9375rem] leading-snug text-gris-400 nav:block">{{ $enfant['chapo'] }}</span>
+                                        @endif
+                                    </a>
                                 </li>
                             @endforeach
                         </ul>
@@ -59,7 +112,7 @@
                 </li>
             @endforeach
             @foreach ($site['boutons'] as $bouton)
-                <li class="py-3 sm:hidden"><a href="{{ $bouton['url'] }}" class="bouton bouton-primaire w-full">{{ $bouton['titre'] }}</a></li>
+                <li class="pt-4 sm:hidden"><a href="{{ $bouton['url'] }}" class="bouton bouton-primaire w-full">{{ $bouton['titre'] }}</a></li>
             @endforeach
         </ul>
     </nav>

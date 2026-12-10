@@ -24,7 +24,7 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 Logo validé : **le sceau au ruban**. Fichiers et règles d'usage (tailles minimales, couleurs, `alt`) : **`LOGO.md`**.
 
-- `resources/brand/logo-acl-horizontal.svg` — sceau + nom : en-tête du site
+- `resources/brand/logo-acl-horizontal.svg` — sceau + nom sur fond clair ; l'en-tête affiche le sceau fond sombre et le nom en texte, en trois couleurs (`LOGO.md`)
 - `resources/brand/logo-acl-sceau.svg` — sceau seul : pied de page (`logo-acl-sceau-fond-sombre.svg` sur fond sombre, `logo-acl-sceau.png` pour les données structurées)
 - `resources/brand/logo-acl-ruban.svg` — ruban seul, sous 48 px (le texte en couronne devient illisible)
 - `resources/brand/og-image.png` — image de partage par défaut ; `resources/brand/favicon/` — favicons fournis
@@ -39,7 +39,7 @@ En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom
 
 ## Design
 
-Maquette retenue par l'association (09/12/2026) : **proposition B « Militant affirmé »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), aux couleurs de sa charte (`SPEC.md` §5.1). En-tête, pied de page et bandeaux sur fond nuit, capitales pour le menu, les boutons et les titres courts ; le texte courant reste en minuscules. Le logo garde ses propres couleurs (`LOGO.md`).
+Maquette retenue par l'association (09/12/2026) : **proposition B « Militant affirmé »** du canevas « Maquettes – Site Action Covid Long » (https://claude.ai/artifact/F6JXNY8gLwSiGuDFJDtBCo), aux couleurs de sa charte (`SPEC.md` §5.1). En-tête, pied de page et bandeaux sur fond nuit, capitales pour les boutons et les titres courts ; le menu et le texte courant restent en minuscules (navigation du 10/12/2026 : intitulés complets sur deux lignes au plus, barre qui réapparaît quand on remonte, à faire valider par l'association). Le logo garde ses propres couleurs (`LOGO.md`).
 
 ## Avancement
 

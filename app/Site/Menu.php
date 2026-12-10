@@ -7,11 +7,11 @@ use Statamic\Facades\Nav;
 
 /**
  * Menus du site (navigations Statamic « main » et « pied_de_page »), réduits à
- * ce dont les templates ont besoin : intitulé, adresse, état actif, bouton, enfants.
+ * ce dont les templates ont besoin : intitulé, chapô de la page (sous-menu), adresse, état actif, bouton, enfants.
  */
 class Menu
 {
-    /** @return list<array{titre: string, url: string, actif: bool, courant: bool, bouton: bool, enfants: list<array>}> */
+    /** @return list<array{titre: string, chapo: string, url: string, actif: bool, courant: bool, bouton: bool, enfants: list<array>}> */
     public static function liens(string $navigation, string $cheminCourant): array
     {
         $arbre = Nav::find($navigation)?->in('default')?->tree() ?? [];
@@ -40,6 +40,7 @@ class Menu
 
             $liens[] = [
                 'titre' => (string) ($element['title'] ?? $entree?->get('title')),
+                'chapo' => (string) $entree?->get('intro'),
                 'url' => $url,
                 'courant' => $estCourant,
                 // Rubrique active : la page elle-même ou l'une de ses sous-pages.
