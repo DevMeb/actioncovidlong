@@ -1,6 +1,6 @@
 # Guide d'administration du site Action Covid Long
 
-Ce guide explique les gestes les plus courants : publier un article, ajouter un PDF, modifier le texte d'une rubrique, la mettre en forme, renommer une entrée du menu, construire un sommaire et citer ses sources. Chaque champ de l'administration porte aussi une courte aide, juste sous son nom.
+Ce guide explique les gestes les plus courants : publier un article, ajouter un PDF, modifier le texte d'une rubrique, la mettre en forme, renommer une entrée du menu, construire un sommaire et citer ses sources. Chaque champ de l'administration porte aussi une courte aide, juste sous son nom. Ce guide est aussi affiché sur le tableau de bord de l'administration : cliquez sur une partie pour l'ouvrir.
 
 ## Se connecter
 

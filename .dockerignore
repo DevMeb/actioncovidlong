@@ -49,3 +49,6 @@ docker-compose.prod.yml
 deploy.sh
 database/*.sqlite
 *:Zone.Identifier
+
+# Exception : le guide d'administration est affiché sur l'accueil de l'administration (widget cp.guide)
+!docs/guide-administration.md

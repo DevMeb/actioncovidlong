@@ -66,7 +66,12 @@ return [
     */
 
     'widgets' => [
-        //
+        // Guide d'administration (docs/guide-administration.md) sur la page d'accueil de l'administration.
+        [
+            'type' => 'template',
+            'template' => 'cp.guide',
+            'width' => 100,
+        ],
     ],
 
     /*
