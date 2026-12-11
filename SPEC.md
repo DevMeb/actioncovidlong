@@ -233,7 +233,7 @@ Tous les textes de l'accueil sont **modifiables depuis l'admin** (blueprint `hom
 - **L'association** : textes « Qui sommes-nous ? » et « Notre ambition » (Annexe B et C), en deux sections avec ancres. Prévoir un sommaire en haut de page (texte long).
 - **Pages de rubrique** : titre, chapô, texte de présentation, puis liste paginée des articles de la rubrique (12 par page), filtrable par type (Analyse, Plaidoyer…).
 - **Comprendre le COVID long** : page parente avec texte + liens vers les deux sous-pages ; « COVID long pédiatrique » a sa propre page et sa propre rubrique.
-- **Actualités et ressources** : derniers articles (toutes rubriques) + section ressources (PDF, liens) filtrable par type.
+- **Actualités et ressources** : une seule liste, filtrable : Toutes / Actualités / Recherche et avancées scientifiques / Ressources et documents utiles (demande de l'association, 11/12/2026). Un article n'y figure que si une catégorie lui est donnée (champ « Page « Actualités et ressources » ») ; les plaidoyers restent dans « Nos actions et plaidoyers ». Les ressources (PDF, liens) forment le dernier filtre.
 - **Article** : fil d'Ariane, type + rubriques (liens), date, temps de lecture estimé, résumé mis en avant en tête, contenu, documents joints, avertissement médical, boutons de partage simples (liens, sans scripts tiers), articles liés (même rubrique).
 - **Contact** : formulaire + e-mail + réseaux.
 - **Pages légales** : mentions légales (infos tirées des globals), confidentialité (formulaire de contact uniquement, pas de cookies), déclaration d'accessibilité.

@@ -1,13 +1,16 @@
 @extends('layout')
 
+{{--
+    « Actualités et ressources » : une seule liste, filtrable (Toutes, catégories proposées aux articles, Ressources
+    et documents utiles). Un article n'y figure que si une catégorie lui a été donnée dans l'admin : les autres
+    (plaidoyers, prises de position…) restent seulement dans leur rubrique.
+--}}
 @php
-    $types = \App\Content\Listes::typesPresents();
-    $typeActif = $types->has(request('type')) ? request('type') : null;
-    $articles = \App\Content\Listes::articles(null, $typeActif);
-    $genres = \App\Content\Listes::genresPresents();
-    $genreActif = $genres->has(request('ressources')) ? request('ressources') : null;
-    $ressources = \App\Content\Listes::ressources($genreActif);
+    $filtres = \App\Content\Listes::filtresActualites();
+    $filtreActif = array_key_exists((string) request('filtre'), $filtres) ? (string) request('filtre') : null;
+    $elements = \App\Content\Listes::actualitesEtRessources($filtreActif);
     $html = view('partials.contenu', ['blocs' => $content])->render();
+    $lien = fn (?string $filtre) => request()->url().($filtre ? '?filtre='.$filtre : '').'#liste-publications';
 @endphp
 
 @section('contenu')
@@ -17,65 +20,36 @@
     <div class="conteneur pt-12">{!! $html !!}</div>
 @endif
 
-@include('partials.liste-articles', [
-    'articles' => $articles,
-    'types' => $types,
-    'typeActif' => $typeActif,
-    'titreListe' => 'Dernières publications',
-    'idListe' => 'publications',
-    'fondGris' => false,
-])
-
-<section aria-labelledby="titre-ressources" id="liste-ressources" class="bg-gris-100">
+<section aria-labelledby="publications" id="liste-publications">
     <div class="conteneur py-16 md:py-20">
-        <h2 id="titre-ressources" class="titre-section mb-8 uppercase">Ressources</h2>
+        <h2 id="publications" class="titre-section mb-8 uppercase">Dernières publications</h2>
 
-        @if ($genres->count() > 1)
-            <nav aria-label="Filtrer les ressources par type" class="mb-10">
-                <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-                    <li><a href="{{ request()->url() }}#liste-ressources" @class(['bouton', 'bouton-sombre' => ! $genreActif, 'bouton-contour' => $genreActif]) @if (! $genreActif) aria-current="true" @endif>Toutes</a></li>
-                    @foreach ($genres as $valeur => $libelle)
-                        <li><a href="{{ request()->url() }}?ressources={{ $valeur }}#liste-ressources" @class(['bouton', 'bouton-sombre' => $genreActif === $valeur, 'bouton-contour' => $genreActif !== $valeur]) @if ($genreActif === $valeur) aria-current="true" @endif>{{ $libelle }}</a></li>
-                    @endforeach
-                </ul>
-            </nav>
-        @endif
+        <nav aria-label="Filtrer les publications" class="mb-10">
+            <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+                <li><a href="{{ $lien(null) }}" @class(['bouton', 'bouton-sombre' => ! $filtreActif, 'bouton-contour' => $filtreActif]) @if (! $filtreActif) aria-current="true" @endif>Toutes</a></li>
+                @foreach ($filtres as $valeur => $libelle)
+                    <li><a href="{{ $lien($valeur) }}" @class(['bouton', 'bouton-sombre' => $filtreActif === $valeur, 'bouton-contour' => $filtreActif !== $valeur]) @if ($filtreActif === $valeur) aria-current="true" @endif>{{ $libelle }}</a></li>
+                @endforeach
+            </ul>
+        </nav>
 
-        @if ($ressources->isEmpty())
-            <p class="carte m-0 p-8 text-center text-gris-700">Aucune ressource pour le moment : revenez bientôt.</p>
+        @if ($elements->isEmpty())
+            <p class="carte m-0 p-8 text-center text-gris-700">
+                {{ $filtreActif ? 'Rien dans cette catégorie pour le moment : revenez bientôt.' : 'Aucune publication pour le moment : revenez bientôt.' }}
+            </p>
         @else
-            <ul class="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
-                @foreach ($ressources as $ressource)
-                    @php
-                        $fichier = $ressource->augmentedValue('file')->value();
-                        $url = (string) $ressource->get('url');
-                        $genre = $ressource->augmentedValue('kind')->value();
-                    @endphp
-                    <li class="carte flex flex-col gap-3 p-6">
-                        @if ($genre?->value())
-                            <p class="m-0"><span class="pastille pastille-vert">{{ $genre->label() }}</span></p>
+            <ul class="m-0 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($elements as $element)
+                    <li class="flex">
+                        @if ($element->collectionHandle() === 'ressources')
+                            <x-carte-ressource :ressource="$element" />
+                        @else
+                            <x-carte-article :article="$element" class="flex-1" />
                         @endif
-                        <h3 class="m-0 text-xl font-bold">{{ $ressource->get('title') }}</h3>
-                        @if ($ressource->get('description'))
-                            <p class="m-0 text-gris-700">{{ $ressource->get('description') }}</p>
-                        @endif
-                        <p class="m-0 mt-auto flex flex-wrap gap-3 pt-2">
-                            @if ($fichier instanceof \Statamic\Contracts\Assets\Asset)
-                                <a href="{{ $fichier->url() }}" class="bouton bouton-sombre" download>
-                                    <x-icone nom="telecharger" taille="20" />
-                                    Télécharger <span class="font-normal">({{ strtoupper($fichier->extension()) }}, {{ \App\Content\Support\Fichier::poids((int) $fichier->size()) }})</span>
-                                </a>
-                            @endif
-                            @if ($url)
-                                <a href="{{ $url }}" class="bouton bouton-contour" rel="noopener" target="_blank">
-                                    Consulter <x-icone nom="externe" taille="20" /><span class="sr-only"> (site externe, nouvelle fenêtre)</span>
-                                </a>
-                            @endif
-                        </p>
                     </li>
                 @endforeach
             </ul>
-            {{ $ressources->fragment('liste-ressources')->links('vendor.pagination.acl') }}
+            {{ $elements->fragment('liste-publications')->links('vendor.pagination.acl') }}
         @endif
     </div>
 </section>

@@ -132,7 +132,7 @@ class TemplatesTest extends TestCase
     {
         $this->get('/actualites-et-ressources')->assertOk()
             ->assertSee('Dernières publications')
-            ->assertSee('Aucune ressource pour le moment');
+            ->assertSee('Aucune publication pour le moment');
     }
 
     public function test_la_page_404_est_en_francais_avec_le_site_autour_et_non_indexee(): void

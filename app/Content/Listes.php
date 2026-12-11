@@ -3,6 +3,7 @@
 namespace App\Content;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator as Paginator;
 use Illuminate\Support\Collection;
 use Statamic\Facades\Collection as Collections;
 use Statamic\Facades\Entry;
@@ -36,21 +37,42 @@ class Listes
         return collect($options)->only($presents->all());
     }
 
-    public static function ressources(?string $genre = null): LengthAwarePaginator
-    {
-        $requete = Entry::query()->where('collection', 'ressources')->whereStatus('published')
-            ->when($genre, fn ($q) => $q->where('kind', $genre))
-            ->orderByDesc('date');
+    /** Filtre de la page « Actualités et ressources » qui regroupe la collection Ressources. */
+    public const FILTRE_RESSOURCES = 'ressources';
 
-        return self::paginer($requete, 'page_ressources');
+    /**
+     * Filtres de la page « Actualités et ressources » (valeur => libellé) : les catégories proposées aux articles
+     * (champ « actualites_categorie »), puis les ressources. « Toutes » n'en fait pas partie.
+     *
+     * @return array<string, string>
+     */
+    public static function filtresActualites(): array
+    {
+        return self::options('articles', 'article', 'actualites_categorie')
+            + [self::FILTRE_RESSOURCES => 'Ressources et documents utiles'];
     }
 
-    public static function genresPresents(): Collection
+    /**
+     * Page « Actualités et ressources » : articles auxquels une catégorie a été donnée (les autres, plaidoyers
+     * compris, restent dans leur rubrique) et ressources, du plus récent au plus ancien, 12 par page.
+     */
+    public static function actualitesEtRessources(?string $filtre = null): LengthAwarePaginator
     {
-        $presents = Entry::query()->where('collection', 'ressources')->whereStatus('published')
-            ->get()->map(fn ($ressource) => $ressource->get('kind'))->filter()->unique();
+        $categories = array_keys(self::options('articles', 'article', 'actualites_categorie'));
+        $articles = $filtre === self::FILTRE_RESSOURCES ? collect() : Entry::query()
+            ->where('collection', 'articles')->whereStatus('published')
+            ->whereIn('actualites_categorie', $filtre ? [$filtre] : $categories)
+            ->get();
+        $ressources = $filtre && $filtre !== self::FILTRE_RESSOURCES ? collect() : Entry::query()
+            ->where('collection', 'ressources')->whereStatus('published')->get();
 
-        return collect(self::options('ressources', 'ressource', 'kind'))->only($presents->all());
+        $tout = $articles->concat($ressources)->sortByDesc(fn ($entree) => $entree->date()?->timestamp)->values();
+        $page = Paginator::resolveCurrentPage('page');
+
+        return (new Paginator($tout->forPage($page, self::PAR_PAGE)->values(), $tout->count(), self::PAR_PAGE, $page, [
+            'path' => request()->url(),
+            'pageName' => 'page',
+        ]))->withQueryString();
     }
 
     /** @return array<string, string> */

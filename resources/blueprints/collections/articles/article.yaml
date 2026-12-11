@@ -90,6 +90,16 @@ tabs:
               validate:
                 - required
           -
+            handle: actualites_categorie
+            field:
+              type: select
+              display: 'Page « Actualités et ressources »'
+              instructions: "Facultatif. Choisissez une catégorie pour faire aussi apparaître l'article sur la page « Actualités et ressources », sous le filtre correspondant. Laissez vide pour un plaidoyer, une prise de position ou tout article qui n'a sa place que dans sa rubrique."
+              clearable: true
+              options:
+                actualites: Actualités
+                recherche: 'Recherche et avancées scientifiques'
+          -
             handle: featured_image
             field:
               type: assets

@@ -18,7 +18,7 @@ tabs:
             field:
               type: select
               display: 'Type de ressource'
-              instructions: 'Sert au filtre de la page « Actualités et ressources ».'
+              instructions: 'Affiché en étiquette sur la carte de la ressource. Toutes les ressources apparaissent sous le filtre « Ressources et documents utiles » de la page « Actualités et ressources ».'
               options:
                 document: 'Document PDF'
                 lien: 'Lien externe'
