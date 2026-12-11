@@ -1,6 +1,6 @@
 /**
  * Prépare dans public/ les fichiers de marque tirés de resources/brand/ (voir LOGO.md) :
- * favicons et image de partage fournis tels quels, logo du sceau pour les données
+ * favicons et image de partage fournis tels quels, logo ACL en PNG pour les données
  * structurées, versions WebP des illustrations (images de repli de l'accueil et de la 404).
  * Usage : npm run images (à relancer si un fichier de resources/brand/ change).
  */
@@ -14,9 +14,9 @@ for (const fichier of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'ic
     await copyFile(`resources/brand/favicon/${fichier}`, `public/${fichier}`);
 }
 
-// Image de partage par défaut (Open Graph, 1200 × 630) et sceau (logo des données structurées).
+// Image de partage par défaut (Open Graph, 1200 × 630) et logo des données structurées.
 await copyFile('resources/brand/og-image.png', 'public/images/og-image.png');
-await copyFile('resources/brand/logo-acl-sceau.png', 'public/images/logo-acl-sceau.png');
+await copyFile('resources/brand/logo-acl.png', 'public/images/logo-acl.png');
 
 // Illustrations en WebP responsives (repli quand l'admin n'a pas choisi d'image).
 for (const [source, nom, largeurs] of [
@@ -28,4 +28,4 @@ for (const [source, nom, largeurs] of [
     }
 }
 
-console.log('Favicons, image de partage, sceau et illustrations prêts dans public/.');
+console.log('Favicons, image de partage, logo et illustrations prêts dans public/.');

@@ -39,12 +39,12 @@ class BarreDeNavigationTest extends TestCase
         return substr($html, strpos($html, '<header'), strpos($html, '</header>') - strpos($html, '<header'));
     }
 
-    public function test_le_nom_de_l_association_est_compose_en_trois_couleurs_avec_le_sceau_fond_sombre(): void
+    public function test_le_nom_de_l_association_est_compose_en_trois_couleurs_avec_le_logo_fond_sombre(): void
     {
         $enTete = $this->enTete();
 
-        $this->assertStringContainsString('logo-acl-sceau-fond-sombre', $enTete);
-        $this->assertStringNotContainsString('logo-acl-horizontal', $enTete);
+        $this->assertStringContainsString('logo-acl-fond-sombre', $enTete);
+        $this->assertStringNotContainsString('logo-acl-sceau', $enTete);
         $this->assertMatchesRegularExpression('#<span class="text-fuchsia-300 nav:text-fuchsia-500">Action</span>\s*<span class="text-bleu-500">Covid</span>\s*<span class="text-vert-500">Long</span>#', $enTete);
         $this->assertStringContainsString('Les Oubliés du Covid', $enTete);
     }

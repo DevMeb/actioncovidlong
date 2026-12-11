@@ -3,9 +3,9 @@
     $entreeCourante = isset($id) ? \Statamic\Facades\Entry::find((string) $id) : null;
     $imagePrincipale = \App\Content\Support\ImageResponsive::depuis($hero_image ?? null);
 @endphp
-@php($avecSceau = \Statamic\View\Blade\value($afficher_sceau ?? false))
+@php($avecLogo = \Statamic\View\Blade\value($afficher_sceau ?? false))
 <div class="sur-fond-sombre border-t border-gris-800 bg-nuit text-white">
-    <div @class(['conteneur pt-10 pb-12 md:pt-14 md:pb-18', 'flex flex-col-reverse gap-8 md:flex-row md:items-center md:justify-between' => $avecSceau])>
+    <div @class(['conteneur pt-10 pb-12 md:pt-14 md:pb-18', 'flex flex-col-reverse gap-8 md:flex-row md:items-center md:justify-between' => $avecLogo])>
         <div>
             <x-fil-ariane :etapes="\App\Content\FilAriane::pour($entreeCourante)" class="mb-6" />
             <h1 class="m-0 max-w-5xl text-[clamp(1.875rem,6vw,4rem)] leading-[1.05] font-black uppercase">{{ $title }}</h1>
@@ -14,10 +14,11 @@
                 <p class="mt-6 mb-0 max-w-3xl text-xl leading-normal text-gris-300 md:text-[1.375rem]">{{ $intro }}</p>
             @endif
         </div>
-        @if ($avecSceau)
-            {{-- Sceau au ruban (LOGO.md) : marge libre ≥ 1/10 du diamètre, jamais sous 48 px. --}}
-            <img src="{{ Vite::asset('resources/brand/logo-acl-sceau-fond-sombre.svg') }}" width="176" height="176"
-                 class="size-28 shrink-0 md:size-44" alt="Action Covid Long – Les Oubliés du Covid">
+        @if ($avecLogo)
+            {{-- Logo complet (LOGO.md) : jamais posé directement sur le fond noir, d'où la pastille blanche. --}}
+            <div class="w-full max-w-80 shrink-0 rounded-[1.25rem] bg-white p-4 md:w-80 md:p-5">
+                <x-logo-complet class="w-full" />
+            </div>
         @endif
     </div>
 </div>

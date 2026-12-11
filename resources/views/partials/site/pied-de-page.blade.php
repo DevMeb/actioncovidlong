@@ -1,9 +1,9 @@
-{{-- Pied de page sombre (maquette B) : sceau en version fond sombre (LOGO.md). --}}
+{{-- Pied de page sombre (maquette B) : logo ACL en version fond sombre (LOGO.md). --}}
 <footer class="sur-fond-sombre mt-auto bg-nuit text-base text-gris-300">
     <div class="conteneur grid gap-12 pt-16 pb-8 md:grid-cols-3">
         <div class="flex flex-col gap-3.5">
-            <img src="{{ Vite::asset('resources/brand/logo-acl-sceau-fond-sombre.svg') }}" width="160" height="160" loading="lazy"
-                 class="size-40" alt="{{ $site['nom'] }}">
+            <img src="{{ Vite::asset('resources/brand/logo-acl-fond-sombre.svg') }}" width="224" height="153" loading="lazy"
+                 class="h-auto w-56" alt="{{ $site['nom'] }}">
             @if ($site['slogan'])
                 <p class="m-0 italic">{{ $site['slogan'] }}</p>
             @endif

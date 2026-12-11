@@ -9,9 +9,9 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 // Logos servis avec une URL versionnée (Vite::asset()).
-                'resources/brand/logo-acl-horizontal.svg',
-                'resources/brand/logo-acl-sceau.svg',
-                'resources/brand/logo-acl-sceau-fond-sombre.svg',
+                'resources/brand/logo-acl.svg',
+                'resources/brand/logo-acl-sans-slogan.svg',
+                'resources/brand/logo-acl-fond-sombre.svg',
             ],
             refresh: true,
         }),

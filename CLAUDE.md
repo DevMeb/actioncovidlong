@@ -22,16 +22,16 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 ## Assets fournis
 
-Logo validé : **le sceau au ruban**. Fichiers et règles d'usage (tailles minimales, couleurs, `alt`) : **`LOGO.md`**.
+Logo : **le logo d'origine de l'association** (lettres ACL + bombe « Les Oubliés »), retenu par Nora le 11/12/2026 à la place du sceau au ruban. Fichiers et règles d'usage : **`LOGO.md`**.
 
-- `resources/brand/logo-acl-horizontal.svg` — sceau + nom sur fond clair ; l'en-tête affiche le sceau fond sombre et le nom en texte, en trois couleurs (`LOGO.md`)
-- `resources/brand/logo-acl-sceau.svg` — sceau seul : pied de page (`logo-acl-sceau-fond-sombre.svg` sur fond sombre, `logo-acl-sceau.png` pour les données structurées)
-- `resources/brand/logo-acl-ruban.svg` — ruban seul, sous 48 px (le texte en couronne devient illisible)
+- `resources/brand/logo-acl-fond-sombre.svg` — logo sur pastille blanche : en-tête (à côté du nom en texte, en trois couleurs) et pied de page, tous deux sur fond noir
+- `resources/brand/logo-acl.svg` — logo complet avec slogan : page « L'association » (sur pastille blanche) et 404, via `<x-logo-complet>` qui passe à `logo-acl-sans-slogan.svg` sur les écrans étroits (slogan illisible sous ~300 px)
+- `resources/brand/logo-acl-icone.svg` — lettres ACL + bombe seules (petits formats) ; `logo-acl.png` — PNG 1024 px, logo des données structurées
 - `resources/brand/og-image.png` — image de partage par défaut ; `resources/brand/favicon/` — favicons fournis
 - `resources/brand/logo-escargot.png` — illustration escargot « Le COVID loooong » (accueil, 404)
 - `resources/brand/mosaique-actions.png` — mosaïque photos N&B des mobilisations
 
-`npm run images` copie favicons, image de partage et sceau dans `public/`, et génère les WebP de repli (`public/images/`).
+`npm run images` copie favicons, image de partage et logo PNG dans `public/`, et génère les WebP de repli (`public/images/`).
 
 ## Production
 
@@ -51,7 +51,7 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [x] 4. Templates : accueil, pages de rubrique (liste filtrable par type, 12 par page), article, actualités et ressources, contact, pages légales, plan du site, 404 et 429
   - [x] Formulaire de contact complet (§4.8) : pot de miel, limite de débit, case RGPD, notification e-mail, confirmation accessible
 - [ ] 5. Contenu initial
-  - [x] Logo validé (sceau au ruban) dans l'en-tête et le pied de page, favicons et image de partage fournis (`npm run images`)
+  - [x] Logo d'origine (ACL + bombe, 11/12/2026, à la place du sceau au ruban) dans l'en-tête et le pied de page, favicons et image de partage fournis (`npm run images`)
   - [x] Pages légales mot pour mot (`PAGES_LEGALES.md`) ; infos de l'association dans les globals, placeholders `[…]` à compléter
   - [x] Accueil (annexe A) et page « L'association » (annexes B et C) mot pour mot
   - [x] 3 articles « [Démonstration] » (`content/collections/articles/*demonstration-*`) — **à supprimer avant la mise en ligne**

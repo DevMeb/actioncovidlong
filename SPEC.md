@@ -174,7 +174,7 @@ Direction : **fond blanc, sobre, authentique, associatif et militant.** Pas de s
 
 ### 5.1 Couleurs (charte de l'association, 09/12/2026)
 
-Codes couleurs fournis par Nora. Le logo (sceau au ruban, `LOGO.md`) garde ses propres teintes, proches.
+Codes couleurs fournis par Nora. Le logo (ACL + bombe, `LOGO.md`) garde ses propres teintes, proches.
 
 | Rôle | Couleur de la charte | Usage |
 |---|---|---|
@@ -202,7 +202,7 @@ Astuce de cohérence : rappeler le logo en attribuant une couleur par axe (Sensi
 
 ### 5.4 Logos fournis
 
-- **Logo ACL : le sceau au ruban** (validé pour le site web). Fichiers, usages et règles (tailles minimales, marges, couleurs, texte alternatif) : voir **`LOGO.md`**. En résumé : version horizontale (sceau + nom) dans l'en-tête, sceau seul dans le pied de page, ruban seul sous 48 px, version fond sombre pour les bandeaux noirs, favicons et image de partage fournis. Il remplace l'ancien logo (lettres ACL et bombe « Les oubliés »), qui n'est plus utilisé.
+- **Logo ACL : le logo d'origine de l'association** (lettres ACL, bombe « Les Oubliés », nom et slogan), retenu par Nora le 11/12/2026 à la place du sceau au ruban, redessiné en vectoriel. Fichiers, usages et règles : voir **`LOGO.md`**. En résumé : version sur pastille blanche dans l'en-tête et le pied de page noirs, logo complet sur la page « L'association » et la 404 (sans slogan sous ~300 px), favicons et image de partage fournis.
 - **Logo escargot** (« Le COVID loooong ») — illustration à intégrer sur la page d'accueil (voir §6) et sur la page 404. Droits d'utilisation confirmés.
 
 ---

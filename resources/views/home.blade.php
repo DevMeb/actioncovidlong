@@ -71,7 +71,7 @@
     </div>
 </section>
 
-{{-- LES TROIS AXES : aplats de couleur, comme le ruban du logo --}}
+{{-- LES TROIS AXES : aplats de couleur, aux couleurs du logo --}}
 @if ($site['axes'])
     <ul class="m-0 grid list-none grid-cols-1 p-0 text-center font-display text-xl font-black tracking-[0.04em] text-white uppercase {{ $colonnesAxes }} md:text-[1.625rem]">
         @foreach ($site['axes'] as $axe)

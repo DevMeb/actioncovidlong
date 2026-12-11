@@ -38,7 +38,7 @@ class DonneesStructurees
             'name' => $this->association->nom(),
             'alternateName' => 'ACL',
             'url' => Url::absolue('/'),
-            'logo' => Url::absolue('/images/logo-acl-sceau.png'),
+            'logo' => Url::absolue('/images/logo-acl.png'),
             'slogan' => $this->association->get('slogan'),
             'description' => $this->association->presentation(),
             'email' => $this->association->email(),
@@ -68,7 +68,7 @@ class DonneesStructurees
                 '@type' => 'NGO',
                 '@id' => Url::absolue('/#organisation'),
                 'name' => $this->association->nom(),
-                'logo' => ['@type' => 'ImageObject', 'url' => Url::absolue('/images/logo-acl-sceau.png')],
+                'logo' => ['@type' => 'ImageObject', 'url' => Url::absolue('/images/logo-acl.png')],
             ],
         ]);
     }

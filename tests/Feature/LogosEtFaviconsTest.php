@@ -6,16 +6,16 @@ use Tests\TestCase;
 
 class LogosEtFaviconsTest extends TestCase
 {
-    public function test_l_en_tete_lie_le_sceau_et_le_nom_a_l_accueil_et_le_pied_de_page_affiche_le_sceau(): void
+    public function test_l_en_tete_lie_le_logo_et_le_nom_a_l_accueil_et_le_pied_de_page_affiche_le_logo(): void
     {
         $html = $this->get('/l-association')->assertOk()->getContent();
 
-        // En-tête : sceau fond sombre décoratif (alt vide), le nom de l'association en texte donne le nom du lien.
+        // En-tête : logo fond sombre décoratif (alt vide), le nom de l'association en texte donne le nom du lien.
         $this->assertMatchesRegularExpression(
-            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-sceau-fond-sombre-[^"]+\.svg"[^>]*alt="".*?Oubliés du Covid</span>#su',
+            '#<header[^>]*>.*?<a href="/"[^>]*>\s*<img src="[^"]+/logo-acl-fond-sombre-[^"]+\.svg"[^>]*alt="".*?Oubliés du Covid</span>#su',
             $html,
         );
-        $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-sceau-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su', $html);
+        $this->assertMatchesRegularExpression('#<footer[^>]*>.*?<img src="[^"]+/logo-acl-fond-sombre-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#su', $html);
     }
 
     public function test_les_favicons_sont_declares_et_presents(): void
@@ -35,6 +35,8 @@ class LogosEtFaviconsTest extends TestCase
         $this->assertSame('Action Covid Long', $manifeste['name']);
         $this->assertStringContainsString('<link rel="icon" href="/favicon.ico" sizes="any">', $html);
         $this->assertFileExists(public_path('images/og-image.png'));
+        $this->assertFileEquals(resource_path('brand/og-image.png'), public_path('images/og-image.png'));
+        $this->assertFileEquals(resource_path('brand/logo-acl.png'), public_path('images/logo-acl.png'));
 
         // Les favicons publiés sont exactement ceux fournis avec le logo (LOGO.md).
         foreach (['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'] as $fichier) {
@@ -54,14 +56,15 @@ class LogosEtFaviconsTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('#<a href="/contact"[^>]*class="flex min-h-11#', $menu[0]);
     }
 
-    public function test_le_sceau_s_affiche_sur_l_association_et_la_404_seulement_si_demande(): void
+    public function test_le_logo_complet_s_affiche_sur_l_association_et_la_404_seulement_si_demande(): void
     {
-        $sceau = '#<img src="[^"]+/logo-acl-sceau-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#u';
+        // Logo avec slogan, et version sans slogan sur les écrans étroits (LOGO.md : slogan illisible sous ~300 px).
+        $logo = '#<picture>\s*<source media="\(min-width: 24rem\)" srcset="[^"]+/logo-acl-[A-Za-z0-9_-]+\.svg"[^>]*>\s*<img src="[^"]+/logo-acl-sans-slogan-[A-Za-z0-9_-]+\.svg"[^>]*alt="Action Covid Long – Les Oubliés du Covid"#u';
         $horsPiedDePage = fn (string $html) => preg_replace('#<footer.*</footer>#s', '', $html);
 
-        $this->assertMatchesRegularExpression($sceau, $horsPiedDePage($this->get('/l-association')->getContent()));
-        $this->assertMatchesRegularExpression($sceau, $horsPiedDePage($this->get('/page-inexistante')->assertNotFound()->getContent()));
+        $this->assertMatchesRegularExpression($logo, $horsPiedDePage($this->get('/l-association')->getContent()));
+        $this->assertMatchesRegularExpression($logo, $horsPiedDePage($this->get('/page-inexistante')->assertNotFound()->getContent()));
         // Interrupteur désactivé par défaut sur les autres pages.
-        $this->assertDoesNotMatchRegularExpression($sceau, $horsPiedDePage($this->get('/droits-et-enjeux-sociaux')->getContent()));
+        $this->assertDoesNotMatchRegularExpression($logo, $horsPiedDePage($this->get('/droits-et-enjeux-sociaux')->getContent()));
     }
 }

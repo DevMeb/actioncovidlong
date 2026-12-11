@@ -28,8 +28,8 @@ tabs:
             handle: afficher_sceau
             field:
               type: toggle
-              display: "Afficher le sceau de l'association"
-              instructions: "Affiche le logo (sceau au ruban) à côté du titre de la page. Prévu pour la page « L'association »."
+              display: "Afficher le logo de l'association"
+              instructions: "Affiche le logo complet de l'association (lettres ACL, bombe et slogan) à côté du titre de la page. Prévu pour la page « L'association »."
               default: false
           -
             handle: conclusion_titre

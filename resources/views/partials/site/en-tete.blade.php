@@ -1,10 +1,10 @@
 {{--
     En-tête (maquette B, barre de navigation du 10/12/2026).
     - Le nom de l'association composé en trois couleurs, comme les noms de la charte (ACTION fuchsia, COVID bleu,
-      LONG vert), avec le sceau fond sombre (LOGO.md : ≥ 48 px). Le nom vient des Globales.
+      LONG vert), avec le logo ACL en version fond sombre (pastille blanche, LOGO.md). Le nom vient des Globales.
     - Intitulés complets en minuscules, deux lignes au plus ; sous-menu avec le chapô des sous-pages.
     - Barre collante qui se retire quand on descend et réapparaît quand on remonte : sur grand écran, seule la ligne
-      du menu revient ; sur téléphone, le sceau, le nom et le bouton Menu. Sans animation si l'utilisateur la refuse.
+      du menu revient ; sur téléphone, le logo, le nom et le bouton Menu. Sans animation si l'utilisateur la refuse.
 --}}
 @php
     [$nomCourt, $sousTitre] = array_pad(explode(' – ', (string) $site['nom'], 2), 2, null);
@@ -40,8 +40,8 @@
         @focusin="masquee = false" @keydown.escape.window="menuOuvert = false">
     <div x-ref="haut" class="conteneur flex items-center justify-between gap-3 py-3.5 nav:py-4.5">
         <a href="/" class="flex min-w-0 items-center gap-3 text-white no-underline nav:gap-3.5">
-            <img src="{{ Vite::asset('resources/brand/logo-acl-sceau-fond-sombre.svg') }}" width="64" height="64" alt=""
-                 class="size-12 shrink-0 nav:size-16">
+            <img src="{{ Vite::asset('resources/brand/logo-acl-fond-sombre.svg') }}" width="94" height="64" alt=""
+                 class="h-12 w-auto shrink-0 nav:h-16">
             <span class="flex min-w-0 flex-col gap-0.5">
                 <span class="font-display text-sm leading-none font-black uppercase min-[26rem]:text-[1.0625rem] min-[26rem]:tracking-[0.02em] nav:text-2xl">
                     @foreach (preg_split('/\s+/', trim($nomCourt)) as $mot)
