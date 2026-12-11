@@ -106,7 +106,7 @@ tabs:
             field:
               type: slug
               display: 'Adresse (URL)'
-              instructions: "Partie de l'adresse de la page. À ne plus modifier une fois le site en ligne (les liens existants ne fonctionneraient plus)."
+              instructions: "Partie de l'adresse de la page. Si vous la modifiez, l'ancienne adresse (et celles des sous-pages) est automatiquement redirigée vers la nouvelle : les liens existants continuent de fonctionner."
               localizable: true
               validate:
                 - 'max:200'

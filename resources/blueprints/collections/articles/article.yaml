@@ -121,7 +121,7 @@ tabs:
             field:
               type: slug
               display: 'Adresse (URL)'
-              instructions: "Générée à partir du titre. À ne plus modifier une fois l'article publié."
+              instructions: "Générée à partir du titre. Si vous la modifiez après publication, l'ancienne adresse est automatiquement redirigée vers la nouvelle."
               localizable: true
               validate:
                 - 'max:200'

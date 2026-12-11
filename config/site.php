@@ -17,4 +17,11 @@ return [
     */
     'conservation_messages_mois' => 12,
 
+    /*
+    | Anciennes adresses des pages et des articles (adresse => identifiant de l'entrée), notées quand
+    | l'adresse (slug) d'une entrée change dans l'admin. Une visite sur une ancienne adresse est redirigée
+    | (301) vers l'adresse actuelle. Fichier dans content/ : volume de production, sauvegardé chaque nuit.
+    */
+    'redirections' => env('SITE_REDIRECTIONS', base_path('content/redirections.yaml')),
+
 ];

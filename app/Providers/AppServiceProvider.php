@@ -2,12 +2,15 @@
 
 namespace App\Providers;
 
+use App\Content\NoterAnciennesAdresses;
 use App\Site\DonneesDuSite;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Statamic\Events\EntrySaving;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Templates de page + layout : en-tête, pied de page, globals.
         View::composer(['layout', 'home', 'contact', 'plan-du-site', 'errors.*'], DonneesDuSite::class);
+
+        // Slug modifié dans l'admin : l'ancienne adresse est notée pour être redirigée (301).
+        Event::listen(EntrySaving::class, NoterAnciennesAdresses::class);
     }
 
     /**

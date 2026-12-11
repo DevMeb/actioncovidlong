@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RedirigerAnciennesAdresses;
 use App\Seo\Http\Middleware\BloquerIndexation;
 use App\Site\Console\PurgerMessages;
 use App\Site\Console\VerifierConfiguration;
@@ -20,7 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         // Seul le domaine d'APP_URL est accepté (en-tête Host forgé refusé ; hors local et tests)
         $middleware->trustHosts();
-        $middleware->web(append: [BloquerIndexation::class]);
+        // Ancienne adresse d'une page renommée (slug modifié dans l'admin) : redirection 301.
+        $middleware->web(append: [RedirigerAnciennesAdresses::class, BloquerIndexation::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

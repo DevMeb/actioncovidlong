@@ -229,7 +229,7 @@ tabs:
             field:
               type: entries
               display: 'Page du bouton'
-              instructions: 'Le bouton reprend le titre de la page (par exemple « Nos actions et plaidoyers »).'
+              instructions: 'Le bouton reprend le titre de la page (par exemple « Nos actions et plaidoyer »).'
               collections:
                 - pages
               max_items: 1
