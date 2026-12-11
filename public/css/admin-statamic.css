@@ -1,0 +1,5 @@
+/* Admin Statamic : « Mot de passe oublié » est coupé (config site.reinitialisation_mot_de_passe),
+   on masque donc son lien sur la page de connexion. Chargée seulement quand la fonction est coupée. */
+a[href$="/auth/password/reset"] {
+    display: none !important;
+}

@@ -24,4 +24,11 @@ return [
     */
     'redirections' => env('SITE_REDIRECTIONS', base_path('content/redirections.yaml')),
 
+    /*
+    | « Mot de passe oublié » de l'admin (et du site public). Coupé le 11/12/2026 à la demande de Mehdi, le
+    | temps de tester la réinitialisation avec l'association : lien masqué sur la page de connexion et
+    | adresses de réinitialisation en 404. Pour le rétablir : SITE_REINITIALISATION_MOT_DE_PASSE=true.
+    */
+    'reinitialisation_mot_de_passe' => (bool) env('SITE_REINITIALISATION_MOT_DE_PASSE', false),
+
 ];

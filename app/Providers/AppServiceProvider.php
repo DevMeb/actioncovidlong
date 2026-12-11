@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Content\NoterAnciennesAdresses;
+use App\Http\Middleware\DesactiverReinitialisationMotDePasse;
 use App\Site\DonneesDuSite;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Statamic\Events\EntrySaving;
+use Statamic\Statamic;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +36,24 @@ class AppServiceProvider extends ServiceProvider
 
         // Slug modifié dans l'admin : l'ancienne adresse est notée pour être redirigée (301).
         Event::listen(EntrySaving::class, NoterAnciennesAdresses::class);
+
+        $this->couperMotDePasseOublie();
+    }
+
+    /**
+     * « Mot de passe oublié » coupé (config site.reinitialisation_mot_de_passe) : adresses en 404 dans l'admin
+     * et sur le site public, lien masqué sur la page de connexion de l'admin.
+     */
+    private function couperMotDePasseOublie(): void
+    {
+        $routeur = $this->app['router'];
+        $routeur->pushMiddlewareToGroup('statamic.cp', DesactiverReinitialisationMotDePasse::class);
+        $routeur->pushMiddlewareToGroup('web', DesactiverReinitialisationMotDePasse::class);
+
+        if (! config('site.reinitialisation_mot_de_passe')) {
+            $css = public_path('css/admin-statamic.css');
+            Statamic::externalStyle('/css/admin-statamic.css?v='.(is_file($css) ? filemtime($css) : 0));
+        }
     }
 
     /**

@@ -35,7 +35,7 @@ Logo : **le logo d'origine de l'association** (lettres ACL + bombe « Les Oubli�
 
 ## Production
 
-En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom de l'association), **non indexé** (`SITE_INDEXABLE=false`) jusqu'à l'annonce publique, après la recette. Mails envoyés par `noreply@actioncovidlong.fr`. L'adresse provisoire covidlong.devmeb.com est coupée. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Détails : `docs/technique.md`.
+En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom de l'association), **non indexé** (`SITE_INDEXABLE=false`) jusqu'à l'annonce publique, après la recette. Mails envoyés par `noreply@actioncovidlong.fr`. L'adresse provisoire covidlong.devmeb.com est coupée. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Un seul compte admin (Statamic Solo) ; « Mot de passe oublié » coupé (`SITE_REINITIALISATION_MOT_DE_PASSE=false` : lien masqué, adresses en 404) tant que la réinitialisation n'a pas été testée avec Nora. Détails : `docs/technique.md`.
 
 ## Design
 
