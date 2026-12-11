@@ -6,6 +6,7 @@
 @endphp
 {{-- Ressource (document, lien, étude…) : pas de page propre, on télécharge ou on consulte directement. --}}
 <article class="carte flex w-full flex-col gap-3 p-6">
+    <div class="filet-tricolore mb-1" aria-hidden="true"></div>
     <p class="m-0"><span class="pastille pastille-vert">{{ $genre?->value() ? $genre->label() : 'Ressource' }}</span></p>
     <h3 class="m-0 text-xl leading-snug font-extrabold">{{ $ressource->get('title') }}</h3>
     @if ($ressource->get('description'))

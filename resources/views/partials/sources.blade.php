@@ -19,10 +19,10 @@
     $actualisation = $mois >= 1 && $mois <= 12 && $annee ? \Illuminate\Support\Carbon::create($annee, $mois, 1) : null;
 @endphp
 @if ($groupes->isNotEmpty() || $actualisation)
-    <section aria-label="Sources et références" class="mt-12 border-t border-gris-300 pt-8">
+    <section aria-label="Sources et références" class="mt-12">
         @php($date = $actualisation ? 'Dernière actualisation : <time datetime="'.$actualisation->format('Y-m').'">'.e($actualisation->translatedFormat('F Y')).'</time>' : null)
         @if ($groupes->isEmpty())
-            <p class="m-0 text-[0.9375rem] text-gris-700">{!! $date !!}</p>
+            <p class="m-0 border-t border-gris-300 pt-6 text-[0.9375rem] text-gris-700">{!! $date !!}</p>
         @else
             <details class="group rounded-carte border border-gris-300 bg-white">
                 <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 [&::-webkit-details-marker]:hidden">

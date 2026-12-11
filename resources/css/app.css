@@ -77,7 +77,13 @@
 @layer base {
     html {
         -webkit-text-size-adjust: 100%;
-        scroll-padding-top: 1.5rem;
+        /* Saut vers un intertitre (sommaire) : place pour la barre d'en-tête, qui réapparaît quand on remonte
+           (téléphone : barre entière ; grand écran : seule la ligne du menu). */
+        scroll-padding-top: 8rem;
+
+        @media (width >= 75rem) {
+            scroll-padding-top: 6rem;
+        }
     }
 
     /* Base 18 px (SPEC §5.2), en rem pour suivre le réglage du navigateur */
