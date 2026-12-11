@@ -114,12 +114,27 @@ Un push sur `main` lance la CI, puis le déploiement si la CI est verte. À la m
 PHP-FPM tourne en `www-data` : **toute commande qui écrit (please, artisan) se lance avec `-u www-data`**. Sinon les fichiers créés appartiennent à root et le site renvoie des erreurs 500.
 
 ```bash
-docker exec -it -u www-data acl_app php please make:user        # créer un compte
+docker exec -it -u www-data acl_app php please make:user        # créer un compte (seulement s'il n'y en a aucun : voir plus bas)
 docker exec -u www-data acl_app php please stache:refresh       # réindexer le contenu modifié à la main
 docker logs --tail 50 acl_app                                   # journaux (aussi dans Dozzle)
 docker exec acl_scheduler php artisan schedule:list           # tâches planifiées et prochaine exécution
 docker exec acl_scheduler php artisan formulaires:purger        # purge des messages de plus de 12 mois, à la demande
 ```
+
+### Mot de passe de l'admin perdu
+
+« Mot de passe oublié » est coupé (`SITE_REINITIALISATION_MOT_DE_PASSE=false`) tant que la réinitialisation par e-mail n'a pas été testée avec l'association. Pour donner un nouveau mot de passe au compte de l'admin, sur le VPS :
+
+```bash
+docker exec -it -u www-data -w /var/www/html acl_app php artisan admin:mot-de-passe
+```
+
+- Sans adresse, la commande prend le seul compte existant et affiche son adresse ; sinon : `… admin:mot-de-passe adresse@exemple.fr`.
+- Elle demande le mot de passe deux fois, **sans l'afficher** (12 caractères au moins) ; rien n'est modifié si les deux saisies diffèrent.
+- Attendu à la fin : `Mot de passe changé pour <adresse>.` La connexion se fait ensuite avec la même adresse et le nouveau mot de passe.
+- Le `-it` est indispensable (saisie au clavier) ; le mot de passe n'apparaît ni à l'écran ni dans l'historique du terminal.
+
+**Un seul compte possible** : Statamic Solo refuse un deuxième compte (l'admin affiche alors « Statamic Pro is required for multiple users »). Ne pas lancer `make:user` pour « refaire » un accès : changer le mot de passe du compte existant.
 
 Si une commande a été lancée en root par erreur :
 

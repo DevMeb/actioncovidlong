@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\RedirigerAnciennesAdresses;
 use App\Seo\Http\Middleware\BloquerIndexation;
+use App\Site\Console\ChangerMotDePasseAdmin;
 use App\Site\Console\PurgerMessages;
 use App\Site\Console\VerifierConfiguration;
 use Illuminate\Foundation\Application;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withCommands([VerifierConfiguration::class, PurgerMessages::class])
+    ->withCommands([VerifierConfiguration::class, PurgerMessages::class, ChangerMotDePasseAdmin::class])
     ->withMiddleware(function (Middleware $middleware): void {
         // Derrière le reverse proxy du VPS : https, IP réelle des visiteurs (limite d'envoi du formulaire)
         $middleware->trustProxies(at: '*');

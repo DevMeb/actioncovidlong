@@ -35,7 +35,7 @@ Logo : **le logo d'origine de l'association** (lettres ACL + bombe « Les Oubli�
 
 ## Production
 
-En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom de l'association), **non indexé** (`SITE_INDEXABLE=false`) jusqu'à l'annonce publique, après la recette. Mails envoyés par `noreply@actioncovidlong.fr`. L'adresse provisoire covidlong.devmeb.com est coupée. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Un seul compte admin (Statamic Solo) ; « Mot de passe oublié » coupé (`SITE_REINITIALISATION_MOT_DE_PASSE=false` : lien masqué, adresses en 404) tant que la réinitialisation n'a pas été testée avec Nora. Détails : `docs/technique.md`.
+En ligne sur **https://actioncovidlong.fr** depuis le 09/12/2026 (domaine au nom de l'association), **non indexé** (`SITE_INDEXABLE=false`) jusqu'à l'annonce publique, après la recette. Mails envoyés par `noreply@actioncovidlong.fr`. L'adresse provisoire covidlong.devmeb.com est coupée. Le contenu édité en production vit dans des volumes Docker : ne plus pousser de modifications de `content/` une fois le site en ligne. Commandes dans le container toujours avec `-u www-data`. Un seul compte admin (Statamic Solo) ; « Mot de passe oublié » coupé (`SITE_REINITIALISATION_MOT_DE_PASSE=false` : lien masqué, adresses en 404) tant que la réinitialisation n'a pas été testée avec Nora ; mot de passe perdu : `php artisan admin:mot-de-passe` dans le container (`docs/technique.md` §4). Détails : `docs/technique.md`.
 
 ## Design
 
@@ -63,7 +63,7 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
 - [x] 7. Déploiement VPS + sauvegardes + docs
   - [x] `docs/guide-administration.md` (§10) : publier un article, ajouter un PDF, modifier le texte d'une rubrique
   - [x] Fichiers de déploiement (Dockerfile, compose, `deploy.sh`, proxy, CI/CD) : contenu en volumes Docker, `site:verifier` avant mise en ligne, smoke test vert (déploiement, contenu conservé, SMTP, sauvegarde et restauration)
-  - [x] Sauvegarde nocturne `deploy/backup-actioncovidlong.sh` (30 jours) + copie sur le PC via `copie-sauvegardes-vps`
+  - [x] Sauvegarde nocturne `deploy/backup-actioncovidlong.sh` (30 jours) + copie sur le PC via `copie-sauvegardes-vps`, automatique depuis le 11/12/2026 (tâche Windows « Copie sauvegardes VPS », journal `~/backups-vps/copie.log`)
   - [x] `docs/technique.md` : installation, déploiement, restauration, bascule de domaine
   - [x] Mise en ligne sur covidlong.devmeb.com (08/12/2026) : DNS, certificat, proxy, premier déploiement
   - [x] Compte administrateur, sauvegarde nocturne (2 h 55, copie sur le PC vérifiée), CD activé : push sur main → CI → Deploy verts
@@ -79,3 +79,20 @@ Nora fait elle-même les modifications de contenu dans l'admin : **ne pas touche
 - [x] « Actualités et ressources » : une liste, filtres Toutes / Actualités / Recherche et avancées scientifiques / Ressources et documents utiles. Un article n'y figure que si le champ `actualites_categorie` est rempli ; les plaidoyers restent dans leur rubrique.
 - [x] Renommages : le menu suit le titre de la page ; un changement de slug note l'ancienne adresse (et celles des sous-pages) dans `content/redirections.yaml` → 301 vers l'adresse actuelle (`app/Content/Redirections.php`). Renommer aussi le **nom** du terme de taxonomie (pas son identifiant). Déplacer une page dans l'arborescence n'est pas couvert par les redirections.
 - [x] `docs/guide-administration.md` : renommer une entrée du menu, sommaire par les H2, sources et date d'actualisation. Affiché sur le tableau de bord de l'admin (widget `resources/views/cp/guide.blade.php`, une partie par `<details>` ; `v-pre` obligatoire car le tableau de bord compile le HTML en gabarit Vue ; fichier gardé dans l'image par `.dockerignore`).
+
+## Reste à faire (au 11/12/2026)
+
+**Nora, dans l'admin** (contenu : ne pas le faire à sa place sans demande explicite) :
+- [ ] corrections de « Qui sommes-nous ? » et « Notre ambition » (page « L'association ») ;
+- [ ] renommer « Parcours de soins et accompagnement » → « Parcours de soins » et « Nos actions et plaidoyers » → « Nos actions et plaidoyer » : titre de la page **et** nom du terme dans Taxonomies › Rubriques (identifiant inchangé) ;
+- [ ] remplir puis publier les 4 pages de « Le COVID long (adultes) » (intertitres en Titre 2, sources, date d'actualisation) ;
+- [ ] donner une catégorie aux articles à montrer sur « Actualités et ressources » (la page est vide en attendant) ;
+- [ ] titre du bloc « Comprendre le COVID long » de l'accueil : phrase à choisir (titre actuel gardé) ;
+- [ ] photos des mobilisations en haute définition ;
+- [ ] valider : logo ACL + nom en blanc dans l'en-tête, menu en minuscules, titres des cartes et gras de « L'association », textes proposés de la page Contact.
+
+**Mehdi / technique** :
+- [ ] confirmer la nouvelle adresse du compte admin dans la sauvegarde du 12/12 (`users/<adresse>.yaml`, une seule ligne) ;
+- [ ] avec l'accord de Nora, tester « Mot de passe oublié » (vérifier les indésirables Yahoo), puis `SITE_REINITIALISATION_MOT_DE_PASSE=true` ;
+- [ ] ouvrir l'admin de production une fois pour voir le guide sur le Tableau de bord (non vérifiable sans compte) ;
+- [ ] étape 8, ouverture au public : supprimer les articles « [Démonstration] », dates entre crochets de la politique de confidentialité et de la page Accessibilité, `SITE_INDEXABLE=true`, Search Console (`docs/technique.md` §6).
