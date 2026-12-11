@@ -65,8 +65,15 @@ class ChangerMotDePasseAdminTest extends TestCase
 
     public function test_sans_adresse_avec_plusieurs_comptes_demande_laquelle(): void
     {
-        // En local il existe déjà un compte de développement : avec le compte d'essai, il y en a deux.
-        $this->artisan('admin:mot-de-passe')->assertFailed();
-        $this->assertTrue($this->motDePasseValide('ancien-mot-de-passe-123'));
+        // Deuxième compte créé par le test lui-même : le résultat ne dépend pas des comptes présents sur la machine.
+        $autre = User::make()->id('essai-commande-2')->email('essai-commande-2@example.test');
+        $autre->save();
+
+        try {
+            $this->artisan('admin:mot-de-passe')->assertFailed();
+            $this->assertTrue($this->motDePasseValide('ancien-mot-de-passe-123'));
+        } finally {
+            $autre->delete();
+        }
     }
 }
