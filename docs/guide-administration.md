@@ -1,6 +1,6 @@
 # Guide d'administration du site Action Covid Long
 
-Ce guide explique les gestes les plus courants : publier un article, ajouter un PDF, modifier le texte d'une rubrique, la mettre en forme, renommer une entrée du menu, construire un sommaire et citer ses sources. Chaque champ de l'administration porte aussi une courte aide, juste sous son nom. Ce guide est aussi affiché sur le tableau de bord de l'administration : cliquez sur une partie pour l'ouvrir.
+Ce guide explique les gestes les plus courants : publier un article, ajouter un PDF, modifier le texte d'une rubrique, la mettre en forme, renommer une entrée du menu, construire un sommaire, citer ses sources et faire apparaître un article dans « Actualités et ressources ». Chaque champ de l'administration porte aussi une courte aide, juste sous son nom. Ce guide est aussi affiché sur le tableau de bord de l'administration : cliquez sur une partie pour l'ouvrir.
 
 ## Se connecter
 
@@ -31,7 +31,7 @@ Ce guide explique les gestes les plus courants : publier un article, ajouter un 
    - **Date de publication** : aujourd'hui pour publier tout de suite. Une date future programme l'article : il apparaîtra seul sur le site ce jour-là ;
    - **Type de publication** (Analyse, Plaidoyer, Communiqué…) ;
    - **Rubriques** : une ou plusieurs. L'article sera listé sur la page de chacune ;
-   - **Page « Actualités et ressources »** (facultatif) : choisissez « Actualités » ou « Recherche et avancées scientifiques » pour que l'article apparaisse aussi sur cette page, sous le filtre correspondant. Laissez vide pour un plaidoyer ou une prise de position : il reste dans sa rubrique ;
+   - **Page « Actualités et ressources »** (facultatif) : choisissez « Actualités » ou « Recherche et avancées scientifiques » pour que l'article apparaisse aussi sur cette page, sous le filtre correspondant (voir la partie 8). Laissez vide pour un plaidoyer ou une prise de position : il reste dans sa rubrique ;
    - **Image principale** (facultative) et **Signature** (facultative).
 4. Enregistrez avec le bouton en haut à droite. Pour garder l'article en brouillon, désactivez l'interrupteur « Publiée » avant d'enregistrer.
 
@@ -111,6 +111,20 @@ Chaque page de rubrique et chaque article a, sous le contenu, une partie **Sourc
 2. **Date de dernière actualisation** : choisissez le **mois** et saisissez l'**année** de la dernière vérification du contenu (par exemple après une mise à jour des chiffres). Remplissez les deux, ou aucun.
 
 Sur le site, ce bloc s'affiche en bas de la page, **fermé** : le lecteur l'ouvre s'il veut consulter les sources. La date de dernière actualisation reste visible même bloc fermé. Sans aucune source, seule la date s'affiche ; sans rien, le bloc n'apparaît pas.
+
+## 8. Faire apparaître un article dans « Actualités et ressources »
+
+La page « Actualités et ressources » ne montre **que les articles auxquels vous avez donné une catégorie**. Un article sans catégorie reste visible sur la page de sa rubrique, mais pas sur celle-ci.
+
+1. Ouvrez l'article (Collections › **Articles**).
+2. Dans la colonne de droite, champ **Page « Actualités et ressources »**, choisissez :
+   - **Actualités** : une information récente, un événement, un communiqué ;
+   - **Recherche et avancées scientifiques** : une étude, un résultat de recherche, une analyse scientifique.
+3. Enregistrez. L'article apparaît sous « Toutes » et sous le filtre choisi.
+
+Laissez le champ **vide** pour un plaidoyer ou une prise de position : sa place est dans la rubrique « Nos actions et plaidoyers ». Pour retirer un article de la page, videz le champ (petite croix) et enregistrez.
+
+Le quatrième filtre, **Ressources et documents utiles**, se remplit tout seul avec les entrées de Collections › **Ressources** (voir la partie 2) : rien à choisir.
 
 ## Autres modifications fréquentes
 
