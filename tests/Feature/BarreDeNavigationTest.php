@@ -8,7 +8,7 @@ use Statamic\Facades\Stache;
 use Tests\TestCase;
 
 /**
- * Barre de navigation (maquette du 10/12/2026) : nom en trois couleurs, intitulés complets
+ * Barre de navigation (maquette du 10/12/2026) : nom en blanc à côté du logo, intitulés complets
  * en minuscules, sous-menu avec chapô, sous-pages visibles sur mobile, barre compacte.
  */
 class BarreDeNavigationTest extends TestCase
@@ -39,13 +39,15 @@ class BarreDeNavigationTest extends TestCase
         return substr($html, strpos($html, '<header'), strpos($html, '</header>') - strpos($html, '<header'));
     }
 
-    public function test_le_nom_de_l_association_est_compose_en_trois_couleurs_avec_le_logo_fond_sombre(): void
+    public function test_le_nom_de_l_association_est_en_blanc_a_cote_du_logo_fond_sombre(): void
     {
         $enTete = $this->enTete();
 
         $this->assertStringContainsString('logo-acl-fond-sombre', $enTete);
         $this->assertStringNotContainsString('logo-acl-sceau', $enTete);
-        $this->assertMatchesRegularExpression('#<span class="text-fuchsia-300 nav:text-fuchsia-500">Action</span>\s*<span class="text-bleu-500">Covid</span>\s*<span class="text-vert-500">Long</span>#', $enTete);
+        // Demande de l'association (11/12/2026) : nom en blanc, le logo porte déjà les couleurs.
+        $this->assertMatchesRegularExpression('#<span class="[^"]*\btext-white\b[^"]*">Action Covid Long</span>#', $enTete);
+        $this->assertDoesNotMatchRegularExpression('#<span class="[^"]*text-(fuchsia|bleu|vert)-\d+[^"]*">(Action|Covid|Long)</span>#', $enTete);
         $this->assertStringContainsString('Les Oubliés du Covid', $enTete);
     }
 

@@ -24,7 +24,7 @@ Site associatif pour **Action Covid Long – Les Oubliés du Covid (ACL)**. Le c
 
 Logo : **le logo d'origine de l'association** (lettres ACL + bombe « Les Oubliés »), retenu par Nora le 11/12/2026 à la place du sceau au ruban. Fichiers et règles d'usage : **`LOGO.md`**.
 
-- `resources/brand/logo-acl-fond-sombre.svg` — logo sur pastille blanche : en-tête (à côté du nom en texte, en trois couleurs) et pied de page, tous deux sur fond noir
+- `resources/brand/logo-acl-fond-sombre.svg` — logo sur pastille blanche : en-tête (à côté du nom en texte, en blanc depuis le 11/12/2026) et pied de page, tous deux sur fond noir
 - `resources/brand/logo-acl.svg` — logo complet avec slogan : page « L'association » (sur pastille blanche) et 404, via `<x-logo-complet>` qui passe à `logo-acl-sans-slogan.svg` sur les écrans étroits (slogan illisible sous ~300 px)
 - `resources/brand/logo-acl-icone.svg` — lettres ACL + bombe seules (petits formats) ; `logo-acl.png` — PNG 1024 px, logo des données structurées
 - `resources/brand/og-image.png` — image de partage par défaut ; `resources/brand/favicon/` — favicons fournis
