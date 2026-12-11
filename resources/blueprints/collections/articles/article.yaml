@@ -33,6 +33,12 @@ tabs:
               instructions: "PDF proposés en téléchargement à la fin de l'article (nom et poids affichés automatiquement)."
               container: documents
               mode: list
+      -
+        display: 'Sources et références'
+        instructions: "Facultatif : références scientifiques et date de dernière actualisation, affichées en bas de page."
+        fields:
+          -
+            import: sources
   seo:
     display: Référencement
     sections:

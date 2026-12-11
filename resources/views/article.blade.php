@@ -84,6 +84,8 @@
                 </section>
             @endif
 
+            @include('partials.sources', ['entree' => $article])
+
             @if ($avertissement)
                 <p class="mt-12 rounded-xl bg-gris-100 px-5.5 py-4.5 text-[0.9375rem] text-gris-700">{{ $avertissement }}</p>
             @endif

@@ -19,14 +19,15 @@
 @php
     // Rendu du contenu d'abord : le sommaire se construit à partir de ses intertitres.
     $html = view('partials.contenu', ['blocs' => $content, 'sommaire' => $sommaire])->render();
+    $sources = $entreePage ? trim(view('partials.sources', ['entree' => $entreePage])->render()) : '';
 @endphp
 
-@if (trim(strip_tags($html)) !== '' || $sommaire->estUtile())
+@if (trim(strip_tags($html)) !== '' || $sommaire->estUtile() || $sources !== '')
     <div class="conteneur grid gap-12 py-12 md:py-16 lg:grid-cols-[16rem_1fr]">
         @if ($sommaire->estUtile())
             @include('partials.page.sommaire', ['sommaire' => $sommaire])
         @endif
-        <div @class(['lg:col-start-2' => true])>{!! $html !!}</div>
+        <div class="min-w-0 lg:col-start-2">{!! $html !!}{!! $sources !!}</div>
     </div>
 @endif
 

@@ -61,6 +61,12 @@ tabs:
               validate:
                 - 'new App\Content\Rules\TexteAlternatifRenseigne'
       -
+        display: 'Sources et références'
+        instructions: "Facultatif : références scientifiques et date de dernière actualisation, affichées en bas de page."
+        fields:
+          -
+            import: sources
+      -
         display: 'Articles de la rubrique'
         instructions: 'Sous le texte, la page peut lister automatiquement les articles rattachés à une rubrique.'
         fields:

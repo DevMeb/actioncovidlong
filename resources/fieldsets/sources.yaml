@@ -1,0 +1,91 @@
+title: 'Sources et références'
+fields:
+  -
+    handle: sources
+    field:
+      type: grid
+      display: 'Sources et références'
+      instructions: "Facultatif. Les références sur lesquelles s'appuie le texte, rangées par groupe (par exemple « Organisation mondiale de la santé », « Haute Autorité de santé », « Études scientifiques »). Cliquez sur « Ajouter un groupe », donnez-lui un nom, puis ajoutez ses références. Sur le site, elles s'affichent en bas de page dans un bloc fermé que le lecteur ouvre s'il le souhaite."
+      mode: stacked
+      add_row: 'Ajouter un groupe'
+      reorderable: true
+      fields:
+        -
+          handle: groupe
+          field:
+            type: text
+            display: 'Nom du groupe'
+            instructions: 'Par exemple « Organisation mondiale de la santé ».'
+            validate:
+              - required
+        -
+          handle: references
+          field:
+            type: grid
+            display: Références
+            instructions: "Une ligne par référence. Seul le titre est obligatoire. Le lien (adresse complète, commençant par https://) rend le titre cliquable ; l'année s'affiche après le titre."
+            mode: table
+            add_row: 'Ajouter une référence'
+            min_rows: 1
+            reorderable: true
+            fields:
+              -
+                handle: titre
+                field:
+                  type: text
+                  display: Titre
+                  instructions: "Titre de l'article, du rapport ou de la page."
+                  validate:
+                    - required
+              -
+                handle: lien
+                field:
+                  type: text
+                  input_type: url
+                  display: 'Lien (facultatif)'
+                  validate:
+                    - nullable
+                    - url
+              -
+                handle: annee
+                field:
+                  type: integer
+                  display: 'Année (facultatif)'
+                  validate:
+                    - nullable
+                    - integer
+                    - 'between:1900,2100'
+  -
+    handle: actualisation_mois
+    field:
+      type: select
+      display: 'Date de dernière actualisation : mois'
+      instructions: "Facultatif. Mois de la dernière vérification du contenu (par exemple après une mise à jour des chiffres). Affiché en bas de page, avec l'année, même quand les sources sont repliées. Renseignez le mois et l'année, ou aucun des deux."
+      width: 50
+      clearable: true
+      options:
+        1: janvier
+        2: février
+        3: mars
+        4: avril
+        5: mai
+        6: juin
+        7: juillet
+        8: août
+        9: septembre
+        10: octobre
+        11: novembre
+        12: décembre
+      validate:
+        - required_with:actualisation_annee
+  -
+    handle: actualisation_annee
+    field:
+      type: integer
+      display: 'Date de dernière actualisation : année'
+      instructions: 'Par exemple 2026.'
+      width: 50
+      validate:
+        - nullable
+        - required_with:actualisation_mois
+        - 'between:2020,2100'
