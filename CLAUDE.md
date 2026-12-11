@@ -69,3 +69,13 @@ Suivre le phasage du §12 de `SPEC.md` et cocher ici au fur et à mesure :
   - [x] Compte administrateur, sauvegarde nocturne (2 h 55, copie sur le PC vérifiée), CD activé : push sur main → CI → Deploy verts
   - [x] Bascule sur actioncovidlong.fr (09/12/2026) : DNS, certificat, proxy, `APP_URL`, compte d'envoi `noreply@actioncovidlong.fr` (SPF, DKIM, DMARC), ancienne adresse coupée
 - [ ] 8. Recette cliente, puis ouverture au public (`docs/technique.md` §6 : supprimer les articles « [Démonstration] », dates des pages légales, `SITE_INDEXABLE=true`, Search Console)
+
+## Demandes de l'association du 11/12/2026 (structure seulement)
+
+Nora fait elle-même les modifications de contenu dans l'admin : **ne pas toucher aux textes ni aux intitulés**.
+
+- [x] Sous-rubriques du COVID long : pages enfants possibles sous « Le COVID long (adultes) » et « COVID long pédiatrique » (cartes sur la page parente, brouillons invisibles). Les 4 brouillons des adultes sont créés en production par `scripts/production/pages-covid-long-adultes.php` (usage unique, relançable sans doublon). Sommaire tiré des H2 : colonne collante sur ordinateur, bloc `<details>` replié sur mobile.
+- [x] Sources et références (fieldset `sources`, pages et articles) : groupes de références (titre, lien et année facultatifs) + mois/année de dernière actualisation ; `<details>` fermé en bas de page, date visible fermé.
+- [x] « Actualités et ressources » : une liste, filtres Toutes / Actualités / Recherche et avancées scientifiques / Ressources et documents utiles. Un article n'y figure que si le champ `actualites_categorie` est rempli ; les plaidoyers restent dans leur rubrique.
+- [x] Renommages : le menu suit le titre de la page ; un changement de slug note l'ancienne adresse (et celles des sous-pages) dans `content/redirections.yaml` → 301 vers l'adresse actuelle (`app/Content/Redirections.php`). Renommer aussi le **nom** du terme de taxonomie (pas son identifiant). Déplacer une page dans l'arborescence n'est pas couvert par les redirections.
+- [x] `docs/guide-administration.md` : renommer une entrée du menu, sommaire par les H2, sources et date d'actualisation.

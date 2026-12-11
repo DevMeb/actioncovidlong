@@ -1,6 +1,6 @@
 # Guide d'administration du site Action Covid Long
 
-Ce guide explique les trois gestes les plus courants : publier un article, ajouter un PDF et modifier le texte d'une rubrique. Chaque champ de l'administration porte aussi une courte aide, juste sous son nom.
+Ce guide explique les gestes les plus courants : publier un article, ajouter un PDF, modifier le texte d'une rubrique, la mettre en forme, renommer une entrée du menu, construire un sommaire et citer ses sources. Chaque champ de l'administration porte aussi une courte aide, juste sous son nom.
 
 ## Se connecter
 
@@ -13,7 +13,7 @@ Ce guide explique les trois gestes les plus courants : publier un article, ajout
 |---|---|
 | Collections › **Pages** | Les pages du site : accueil, rubriques, contact, pages légales |
 | Collections › **Articles** | Articles, analyses, plaidoyers, communiqués… |
-| Collections › **Ressources** | Les documents et liens utiles listés sur « Actualités et ressources » |
+| Collections › **Ressources** | Les documents et liens utiles, listés sous le filtre « Ressources et documents utiles » de la page « Actualités et ressources » |
 | Taxonomies › **Rubriques** | La liste des rubriques auxquelles on rattache les articles |
 | **Navigations** | Le menu principal et les liens du pied de page |
 | **Globales** | Les informations de l'association (coordonnées, mentions légales, réseaux sociaux) et l'avertissement médical |
@@ -31,6 +31,7 @@ Ce guide explique les trois gestes les plus courants : publier un article, ajout
    - **Date de publication** : aujourd'hui pour publier tout de suite. Une date future programme l'article : il apparaîtra seul sur le site ce jour-là ;
    - **Type de publication** (Analyse, Plaidoyer, Communiqué…) ;
    - **Rubriques** : une ou plusieurs. L'article sera listé sur la page de chacune ;
+   - **Page « Actualités et ressources »** (facultatif) : choisissez « Actualités » ou « Recherche et avancées scientifiques » pour que l'article apparaisse aussi sur cette page, sous le filtre correspondant. Laissez vide pour un plaidoyer ou une prise de position : il reste dans sa rubrique ;
    - **Image principale** (facultative) et **Signature** (facultative).
 4. Enregistrez avec le bouton en haut à droite. Pour garder l'article en brouillon, désactivez l'interrupteur « Publiée » avant d'enregistrer.
 
@@ -75,6 +76,42 @@ Pour qu'une longue page reste agréable à lire (exemple : la page « L'associat
 - Bouton **+** › **Texte et photo** : un ou deux paragraphes à côté d'une photo (à gauche ou à droite). Laissez une ligne vide entre deux paragraphes.
 - **Bandeau de fin de page** (trois champs sous le contenu) : une phrase en grandes capitales sur fond fuchsia en bas de la page, avec une deuxième ligne et une signature facultatives. Laissez la phrase principale vide pour ne pas afficher de bandeau.
 
+## 5. Renommer une entrée du menu
+
+Le menu reprend le **titre de la page** : on renomme donc la page, pas le menu.
+
+1. Collections › **Pages** › cliquez sur la page (par exemple « Nos actions et plaidoyers »).
+2. Modifiez le **Titre** (par exemple « Nos actions et plaidoyer »), puis enregistrez. Le menu, le fil d'Ariane, le plan du site et le bouton de l'accueil qui mène à cette page suivent automatiquement.
+3. Si la page liste les articles d'une rubrique, renommez aussi la rubrique : Taxonomies › **Rubriques** › cliquez sur la rubrique, modifiez le **Nom de la rubrique**, enregistrez. C'est ce nom qui s'affiche sur les articles et leurs cartes. Ne modifiez pas son **Identifiant** (colonne de droite) : il relie la rubrique à sa page.
+
+**L'adresse de la page ne change pas toute seule** quand on modifie le titre. Pour l'accorder au nouveau titre (facultatif) : dans la colonne de droite de la page, modifiez **Adresse (URL)** (par exemple `nos-actions-et-plaidoyer`), puis enregistrez. L'ancienne adresse, et celles des sous-pages, sont automatiquement redirigées vers les nouvelles : les liens déjà partagés ou enregistrés continuent de fonctionner.
+
+Dans Navigations › « Menu principal », un lien peut porter un titre différent de celui de sa page (c'est le cas de « Accueil ») : laissez ce champ vide pour que le menu suive le titre de la page.
+
+## 6. Construire le sommaire d'une page avec les titres H2
+
+Sur une page ou un article long, un **sommaire cliquable** se construit tout seul à partir des intertitres « Titre 2 » (bouton **H2** de la barre d'outils) : à gauche du texte sur ordinateur, où il reste visible pendant la lecture, et dans un bloc « Sommaire » à ouvrir en haut de la page sur téléphone.
+
+- Chaque **Titre 2** devient une ligne du sommaire : un titre court et clair (« Les symptômes », « Ce que dit la recherche »).
+- Les **Titre 3** (bouton H3) servent aux sous-parties : ils n'apparaissent pas dans le sommaire.
+- Le sommaire s'affiche dès qu'il y a **au moins deux Titre 2**.
+- Pour faire un titre, sélectionnez la ligne puis cliquez sur H2. N'utilisez pas le gras à la place : le site ne le reconnaîtrait pas comme un titre.
+
+**Pages enfants.** Les rubriques « Le COVID long (adultes) » et « COVID long pédiatrique » peuvent avoir leurs propres pages (par exemple « Les symptômes et manifestations cliniques »). Dans Collections › Pages, ces pages apparaissent en retrait sous leur parent. Pour en créer une : survolez la page parente, cliquez sur les trois points › « Créer une entrée enfant » (ou créez la page puis glissez-la sous son parent). Une page en **brouillon** (interrupteur « Publiée » désactivé) n'est visible que dans l'administration ; une fois publiée, elle apparaît en carte sur la page parente.
+
+## 7. Citer ses sources et dater l'actualisation
+
+Chaque page de rubrique et chaque article a, sous le contenu, une partie **Sources et références** (facultative).
+
+1. **Sources et références** : cliquez sur « Ajouter un groupe » et donnez-lui un nom (par exemple « Organisation mondiale de la santé », « Haute Autorité de santé », « Études scientifiques »). Dans le groupe, cliquez sur « Ajouter une référence » :
+   - **Titre** (obligatoire) : le titre de l'article, du rapport ou de la page ;
+   - **Lien** (facultatif) : l'adresse complète, qui commence par `https://` ; le titre devient alors cliquable ;
+   - **Année** (facultatif) : affichée entre parenthèses après le titre.
+   Glissez les groupes ou les lignes pour changer l'ordre.
+2. **Date de dernière actualisation** : choisissez le **mois** et saisissez l'**année** de la dernière vérification du contenu (par exemple après une mise à jour des chiffres). Remplissez les deux, ou aucun.
+
+Sur le site, ce bloc s'affiche en bas de la page, **fermé** : le lecteur l'ouvre s'il veut consulter les sources. La date de dernière actualisation reste visible même bloc fermé. Sans aucune source, seule la date s'affiche ; sans rien, le bloc n'apparaît pas.
+
 ## Autres modifications fréquentes
 
 - **Textes de l'accueil** : Collections › Pages › « Action Covid Long – Les Oubliés du Covid ». Chaque section de la page d'accueil a son onglet.
@@ -82,7 +119,7 @@ Pour qu'une longue page reste agréable à lire (exemple : la page « L'associat
 - **Coordonnées, mentions légales, réseaux sociaux** : Globales › « L'association ». Les pages Mentions légales et Politique de confidentialité reprennent ces informations automatiquement : il suffit de les saisir à cet endroit. L'adresse du siège se saisit sur une seule ligne (elle s'affiche au milieu d'une phrase).
 - **Réseaux sociaux** : même endroit, onglet « Réseaux sociaux » (Facebook, groupe de soutien Facebook, Instagram, X, LinkedIn, YouTube, Bluesky, TikTok). Collez l'adresse complète de la page ; un champ vide masque le réseau. Les liens apparaissent dans le pied de page et sur la page Contact.
 - **Pages légales** : les éléments entre doubles accolades, comme `{{ association:adresse }}`, sont remplacés par les informations des Globales : ne les modifiez pas. Les éléments entre [crochets] restent à compléter dans le texte de la page (aujourd'hui : les dates de mise en ligne).
-- **Menu** : Navigations › « Menu principal ». Glissez-déposez les liens pour changer l'ordre.
+- **Menu** : Navigations › « Menu principal ». Glissez-déposez les liens pour changer l'ordre. Pour renommer une entrée, voir la partie 5.
 - **Page Contact** : Collections › Pages › « Contact ». On y modifie la question au-dessus des sujets, la phrase sous chaque sujet, l'aide sous « Votre message », la colonne « Avant d'écrire » (avis médical et urgence, délai de réponse, titres) et ce qui s'affiche après l'envoi. Les libellés des questions et la liste des sujets se modifient dans Formulaires › Contact › Configurer. Le texte que tape un visiteur est gardé sur son appareil jusqu'à l'envoi (il peut l'effacer) : rien ne se perd si la page se ferme.
 - **Messages reçus** : Formulaires › Contact. Chaque message est aussi envoyé par e-mail à l'adresse de contact. Au début, ces e-mails peuvent arriver dans les **courriers indésirables** : marquez-les « Pas un spam » et ajoutez l'expéditeur à vos contacts pour que les suivants arrivent normalement. Les messages de plus de 12 mois sont supprimés automatiquement chaque nuit, comme l'annonce la politique de confidentialité.
 
