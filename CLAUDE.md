@@ -80,16 +80,19 @@ Nora fait elle-même les modifications de contenu dans l'admin : **ne pas touche
 - [x] Renommages : le menu suit le titre de la page ; un changement de slug note l'ancienne adresse (et celles des sous-pages) dans `content/redirections.yaml` → 301 vers l'adresse actuelle (`app/Content/Redirections.php`). Renommer aussi le **nom** du terme de taxonomie (pas son identifiant). Déplacer une page dans l'arborescence n'est pas couvert par les redirections.
 - [x] `docs/guide-administration.md` : renommer une entrée du menu, sommaire par les H2, sources et date d'actualisation. Affiché sur le tableau de bord de l'admin (widget `resources/views/cp/guide.blade.php`, une partie par `<details>` ; `v-pre` obligatoire car le tableau de bord compile le HTML en gabarit Vue ; fichier gardé dans l'image par `.dockerignore`).
 
-## Reste à faire (au 11/12/2026)
+## Reste à faire (au 14/12/2026)
 
 **Nora, dans l'admin** (contenu : ne pas le faire à sa place sans demande explicite) :
 - [ ] corrections de « Qui sommes-nous ? » et « Notre ambition » (page « L'association ») ;
-- [ ] renommer « Parcours de soins et accompagnement » → « Parcours de soins » et « Nos actions et plaidoyers » → « Nos actions et plaidoyer » : titre de la page **et** nom du terme dans Taxonomies › Rubriques (identifiant inchangé) ;
-- [ ] remplir puis publier les 4 pages de « Le COVID long (adultes) » (intertitres en Titre 2, sources, date d'actualisation) ;
+- [ ] renommer « Nos actions et plaidoyers » → « Nos actions et plaidoyer » : titre de la page **et** nom du terme dans Taxonomies › Rubriques (identifiant inchangé). « Parcours de soins » : page renommée par Nora le 12/12, nom du terme à vérifier ;
+- [ ] « Qu'est-ce que le COVID long ? » (publiée le 12/12, mise en forme par script le 14/12) : corrections de copier-coller signalées le 14/12 (« L » manquant dans l'encadré bleu, paragraphe de répétitions avant la citation finale à supprimer, phrase en doublon avec l'encadré du malaise post-effort, titre de source ANRS tronqué, tiret après « Ganesh R. et al. ») ;
+- [ ] remplir puis publier les 3 autres pages de « Le COVID long (adultes) » (intertitres en Titre 2, sources, date d'actualisation) ;
 - [ ] donner une catégorie aux articles à montrer sur « Actualités et ressources » (la page est vide en attendant) ;
 - [ ] titre du bloc « Comprendre le COVID long » de l'accueil : phrase à choisir (titre actuel gardé) ;
 - [ ] photos des mobilisations en haute définition ;
 - [ ] valider : logo ACL + nom en blanc dans l'en-tête, menu en minuscules, titres des cartes et gras de « L'association », textes proposés de la page Contact.
+
+Fait par script le 14/12 (demandes du 12/12) : mosaïque de l'accueil (Hôtel-Dieu et personne allongée interverties), délai de réponse du Contact « sous 3 à 5 jours ouvrés ».
 
 **Mehdi / technique** :
 - [ ] confirmer la nouvelle adresse du compte admin dans la sauvegarde du 12/12 (`users/<adresse>.yaml`, une seule ligne) ;
