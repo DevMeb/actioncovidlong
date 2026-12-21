@@ -40,11 +40,38 @@ class Redirections
         File::put($fichier, "# Anciennes adresses du site => identifiant de la page ou de l'article (notées automatiquement).\n".YAML::dump($toutes));
     }
 
-    /** Adresse actuelle vers laquelle rediriger un chemin ancien, ou null. */
+    /**
+     * Adresse actuelle vers laquelle rediriger un chemin ancien, ou null.
+     *
+     * Sans correspondance exacte, le chemin peut se trouver sous l'ancienne adresse d'une page renommée (sous-page
+     * créée après le renommage, Parcours de soins du 21/12/2026) : la même fin d'adresse, sous l'adresse actuelle
+     * de cette page, est retenue si une page publiée y répond.
+     */
     public static function cible(string $chemin): ?string
     {
         $chemin = '/'.trim(rawurldecode($chemin), '/');
-        $id = self::toutes()[$chemin] ?? null;
+        $toutes = self::toutes();
+        if ($cible = self::adresseActuelle($toutes[$chemin] ?? null, $chemin)) {
+            return $cible;
+        }
+
+        $segments = explode('/', trim($chemin, '/'));
+        for ($n = count($segments) - 1; $n >= 1; $n--) {
+            $prefixe = '/'.implode('/', array_slice($segments, 0, $n));
+            $parent = self::adresseActuelle($toutes[$prefixe] ?? null, $prefixe);
+            if ($parent) {
+                $nouveau = rtrim($parent, '/').'/'.implode('/', array_slice($segments, $n));
+                $entree = Entry::findByUri($nouveau);
+
+                return $entree && $entree->published() && $nouveau !== $chemin ? $nouveau : null;
+            }
+        }
+
+        return null;
+    }
+
+    private static function adresseActuelle(?string $id, string $chemin): ?string
+    {
         $entree = $id ? Entry::find($id) : null;
 
         if (! $entree || ! $entree->published() || ! $entree->url() || rtrim($entree->url(), '/') === $chemin) {

@@ -99,6 +99,33 @@ class RenommagesEtRedirectionsTest extends TestCase
         $this->get('/parcours')->assertRedirect('/parcours-de-soins-et-accompagnement');
     }
 
+    public function test_une_sous_page_creee_apres_le_renommage_repond_aussi_sous_l_ancienne_adresse(): void
+    {
+        // Rubrique renommée avant la création de ses sous-pages (Parcours de soins, 21/12/2026) : un lien vers
+        // l'ancienne adresse d'une sous-page mène à son adresse actuelle.
+        $page = Entry::find(self::PARCOURS);
+        $page->url();
+        $page->slug('parcours-de-soins')->save();
+        $this->nouvelleRequete();
+
+        $enfant = Entry::make()->collection('pages')->blueprint('page')->locale('default')->slug('essai-apres-renommage')
+            ->published(true)->data(['title' => 'Essai après renommage']);
+        $enfant->save();
+        Collection::find('pages')->structure()->in('default')->appendTo(self::PARCOURS, $enfant)->save();
+        $this->aSupprimer[] = $enfant->id();
+        $this->nouvelleRequete();
+
+        $this->get('/parcours-de-soins/essai-apres-renommage')->assertOk();
+        $this->get('/parcours-de-soins-et-accompagnement/essai-apres-renommage')->assertStatus(301)
+            ->assertRedirect('/parcours-de-soins/essai-apres-renommage');
+        // Une sous-page qui n'existe pas sous la nouvelle adresse reste en 404 (pas de redirection vers la rubrique).
+        $this->get('/parcours-de-soins-et-accompagnement/page-inconnue')->assertNotFound();
+        // Brouillon : pas de redirection.
+        Entry::find($enfant->id())->published(false)->save();
+        $this->nouvelleRequete();
+        $this->get('/parcours-de-soins-et-accompagnement/essai-apres-renommage')->assertNotFound();
+    }
+
     public function test_un_article_renomme_est_redirige_et_une_adresse_inconnue_reste_en_404(): void
     {
         $article = Entry::make()->collection('articles')->blueprint('article')->locale('default')->slug('essai-ancien-slug')

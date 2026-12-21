@@ -7,6 +7,8 @@
 //      et ses réglages, modifiés par Nora, ne sont pas touchés) ; 13 sous-rubriques publiées, dans l'ordre du fichier,
 //      avec intertitres (sommaire), encadrés, liens utiles, fiches d'établissements, sources et actualisation
 //      décembre 2026 ; les 13 sous-rubriques dans le menu principal, sous « Parcours de soins ».
+//      Adresse de la rubrique : /parcours-de-soins-et-accompagnement devient /parcours-de-soins, avant la création des
+//      sous-rubriques (l'ancienne adresse est notée dans content/redirections.yaml : redirection 301).
 //   2. « Comprendre le COVID long » : sous-rubrique « Recherche et avancées scientifiques », vide, en brouillon, après
 //      « COVID long pédiatrique » (et dans le menu, où elle n'apparaîtra qu'une fois publiée).
 //
@@ -28,6 +30,8 @@ $app->make(Kernel::class)->bootstrap();
 const PARCOURS = 'ff88c3f2-57a2-41a3-82d1-888836fef17e';     // « Parcours de soins »
 const COMPRENDRE = '9c490f84-40cd-4ad3-8621-6f87c6e16b06';   // « Comprendre le COVID long »
 const PEDIATRIQUE = '71526627-b579-4c97-b8f5-831bd73b3941';  // « COVID long pédiatrique »
+const ANCIEN_SLUG = 'parcours-de-soins-et-accompagnement';
+const NOUVEAU_SLUG = 'parcours-de-soins';
 const TITRE_RECHERCHE = 'Recherche et avancées scientifiques';
 const ACTUALISATION = [12, 2026];                             // décembre 2026
 
@@ -1320,7 +1324,7 @@ const PAGES = <<<'DONNEES'
        {
         "id": "ps5-l30",
         "titre": "Cartographie nationale des DAC.",
-        "lien": "https://sante.gouv.fr/systeme-de-sante/structures-de-soins/les-dispositifs-d-appui-a-la-coordination-dac/article/la-cartographie-des-dac"
+        "lien": "https://sante.gouv.fr/la-cartographie-des-dac"
        }
       ]
      }
@@ -3541,7 +3545,7 @@ const PAGES = <<<'DONNEES'
        {
         "id": "ps12-l86",
         "titre": "Cartographie nationale des DAC.",
-        "lien": "https://sante.gouv.fr/systeme-de-sante/structures-de-soins/les-dispositifs-d-appui-a-la-coordination-dac/article/la-cartographie-des-dac"
+        "lien": "https://sante.gouv.fr/la-cartographie-des-dac"
        },
        {
         "id": "ps12-l87",
@@ -3762,6 +3766,20 @@ if ($remplie($parcours)) {
 } else {
     $parcours->merge($donnees($parente))->save();
     $bilan[] = 'Page parente « '.$parcours->get('title').' » : introduction et sources ajoutées (titre et réglages inchangés).';
+}
+
+// Adresse de la rubrique, avant la création des sous-rubriques. Le changement de slug note l'ancienne adresse (et
+// celles d'éventuelles sous-pages) dans les redirections (App\Content\NoterAnciennesAdresses).
+$parcours = Entry::find(PARCOURS);
+if ($parcours->slug() === NOUVEAU_SLUG) {
+    $bilan[] = 'Adresse de la rubrique : déjà /'.NOUVEAU_SLUG.'.';
+} elseif ($parcours->slug() !== ANCIEN_SLUG) {
+    $avertissements[] = 'Adresse de la rubrique modifiée entre-temps (« '.$parcours->slug().' ») : non changée.';
+} elseif (Entry::query()->where('collection', 'pages')->where('slug', NOUVEAU_SLUG)->first()) {
+    $avertissements[] = 'Adresse « '.NOUVEAU_SLUG.' » déjà prise par une autre page : adresse de la rubrique non changée.';
+} else {
+    $parcours->slug(NOUVEAU_SLUG)->save();
+    $bilan[] = 'Adresse de la rubrique : /'.ANCIEN_SLUG.' → '.Entry::find(PARCOURS)->url().' (ancienne adresse redirigée).';
 }
 
 // ─── 2. Les 13 sous-rubriques ─────────────────────────────────────────────────────────────────────────────────

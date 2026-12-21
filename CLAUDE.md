@@ -96,13 +96,14 @@ Passé en production le 21/12/2026 (Mehdi), vérifié en ligne. Liens OMS tronqu
 
 Ordre de l'accueil avant le script : 28-18 (allongée), 22-42, 22-59, 27-00 (Hôtel-Dieu), 27-34 (t-shirt), 29-06, 26-18 (affiche).
 
-## Rubrique « Parcours de soins » (21/12/2026, en attente de l'accord de Mehdi)
+## Rubrique « Parcours de soins » (21/12/2026, validée par Mehdi)
 
-Textes de Nora (`parcours-de-soins.md`, non commité), intégrés par `scripts/production/parcours-de-soins.php` (retour : `…-retour.php`) : introduction et sources de la page parente (titre « Parcours de soins » et réglages de Nora conservés ; adresse inchangée `/parcours-de-soins-et-accompagnement`), 13 sous-rubriques publiées et dans le menu, « Recherche et avancées scientifiques » en brouillon sous « Comprendre le COVID long ».
+Textes de Nora (`parcours-de-soins.md`, non commité), intégrés par `scripts/production/parcours-de-soins.php` (retour : `…-retour.php`) : introduction et sources de la page parente (titre « Parcours de soins » et réglages de Nora conservés) ; adresse `/parcours-de-soins-et-accompagnement` → `/parcours-de-soins`, avant la création des sous-rubriques (301 notée dans `content/redirections.yaml` ; une sous-page demandée sous l'ancienne adresse est redirigée vers la même sous-page sous la nouvelle, `Redirections::cible`), 13 sous-rubriques publiées et dans le menu, « Recherche et avancées scientifiques » en brouillon sous « Comprendre le COVID long ».
 
 - Blocs de l'éditeur (pages et articles) : `encadre_acl` (constat rose / vigilance bleu, titre facultatif qui remplace le titre par défaut, `role="note"`, hors sommaire), `liens_utiles` (liens visibles dans le texte), `etablissements` (fiches, nom en H4).
 - Menu : sous-menu de plus de 6 pages sur deux colonnes (ordinateur, lues de haut en bas) et repliable sur téléphone (ouvert dans la rubrique en cours).
 - Page parente avec sous-pages : sources sous les cartes.
+- Lien « Cartographie nationale des DAC » remplacé par https://sante.gouv.fr/la-cartographie-des-dac (accord de Mehdi : l'ancienne adresse menait à l'accueil du ministère). Cartographie des CPTS : lien de Nora gardé, réponse de Nora attendue.
 
 ## Reste à faire (au 14/12/2026)
 
