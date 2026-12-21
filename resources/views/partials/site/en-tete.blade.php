@@ -3,6 +3,9 @@
     - Le nom de l'association en blanc (demande de l'association, 11/12/2026 : le logo porte déjà les couleurs),
       à côté du logo ACL en version fond sombre (pastille blanche, LOGO.md). Le nom vient des Globales.
     - Intitulés complets en minuscules, deux lignes au plus ; sous-menu avec le chapô des sous-pages.
+    - Sous-menu long (plus de 6 pages, « Parcours de soins », 21/12/2026) : deux colonnes sur grand écran, lues de haut
+      en bas (ordre du clavier = ordre visuel) ; repliable sur téléphone, ouvert d'office dans la rubrique en cours
+      (sans JavaScript, tout reste visible).
     - Barre collante qui se retire quand on descend et réapparaît quand on remonte : sur grand écran, seule la ligne
       du menu revient ; sur téléphone, le logo, le nom et le bouton Menu. Sans animation si l'utilisateur la refuse.
 --}}
@@ -66,8 +69,12 @@
          :class="{ 'max-nav:hidden': ! menuOuvert }">
         <ul class="conteneur m-0 flex list-none flex-col pt-1 pb-5 font-display text-lg leading-snug font-semibold nav:flex-row nav:gap-1 nav:py-0 nav:text-sm xl:text-[0.9375rem]">
             @foreach ($site['menu'] as $lien)
+                @php
+                    $long = count($lien['enfants']) > 6;
+                    $rangees = (int) ceil(count($lien['enfants']) / 2);
+                @endphp
                 <li class="relative max-nav:border-t max-nav:border-gris-800 max-nav:first:border-t-0 nav:flex nav:flex-auto nav:items-stretch nav:justify-center"
-                    @if ($lien['enfants']) x-data="{ sousMenu: false }" @click.outside="sousMenu = false" @focusout="if (! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
+                    @if ($lien['enfants']) x-data="{ sousMenu: false }" @if ($long && $lien['actif']) x-init="sousMenu = ! window.matchMedia('(min-width: 75rem)').matches" @endif @click.outside="if (window.matchMedia('(min-width: 75rem)').matches) sousMenu = false" @focusout="if (window.matchMedia('(min-width: 75rem)').matches && ! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
                     <div @class(['flex w-full items-stretch', 'nav:justify-center' => $lien['enfants']])>
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
                            @class([
@@ -78,8 +85,9 @@
                                'border-transparent text-white hover:text-fuchsia-300 nav:hover:border-gris-400' => ! $lien['actif'],
                            ])>{{ $lien['titre'] }}</a>
                         @if ($lien['enfants'])
-                            {{-- Sur grand écran : bouton du sous-menu. Sur téléphone, les sous-pages sont toujours visibles. --}}
-                            <button type="button" class="hidden min-h-11 min-w-11 items-center justify-start pl-1 text-white hover:text-fuchsia-300 nav:flex"
+                            {{-- Sur grand écran : bouton du sous-menu. Sur téléphone, les sous-pages sont toujours visibles, sauf
+                                 dans un sous-menu long, repliable. --}}
+                            <button type="button" @class(['min-h-11 min-w-11 items-center text-white hover:text-fuchsia-300 nav:flex nav:justify-start nav:pl-1', 'hidden' => ! $long, 'flex justify-center' => $long])
                                     :aria-expanded="sousMenu.toString()" aria-expanded="false" aria-controls="sous-menu-{{ $loop->index }}"
                                     @click="sousMenu = ! sousMenu">
                                 <x-icone nom="chevron" taille="18" class="transition-transform motion-reduce:transition-none" x-bind:class="sousMenu && 'rotate-180'" />
@@ -88,8 +96,14 @@
                         @endif
                     </div>
                     @if ($lien['enfants'])
-                        <ul id="sous-menu-{{ $loop->index }}" :class="sousMenu && 'nav:block!'"
-                            class="m-0 mb-3 ml-5 list-none border-l-2 border-bleu-500 p-0 font-sans font-normal nav:absolute nav:top-full nav:left-0 nav:z-20 nav:mb-0 nav:ml-0 nav:hidden nav:w-[27.5rem] nav:border-t-4 nav:border-l-0 nav:border-gris-800 nav:border-t-bleu-500 nav:bg-[#1c1c1e] nav:p-2.5 nav:shadow-2xl">
+                        <ul id="sous-menu-{{ $loop->index }}"
+                            @if ($long) :class="sousMenu ? 'nav:grid!' : 'max-nav:hidden'" style="grid-template-rows: repeat({{ $rangees }}, auto)"
+                            @else :class="sousMenu && 'nav:block!'" @endif
+                            @class([
+                                'm-0 mb-3 ml-5 list-none border-l-2 border-bleu-500 p-0 font-sans font-normal nav:absolute nav:top-full nav:left-0 nav:z-20 nav:mb-0 nav:ml-0 nav:hidden nav:border-t-4 nav:border-l-0 nav:border-gris-800 nav:border-t-bleu-500 nav:bg-[#1c1c1e] nav:p-2.5 nav:shadow-2xl',
+                                'nav:w-[27.5rem]' => ! $long,
+                                'nav:w-[46rem] nav:grid-flow-col nav:gap-x-2' => $long,
+                            ])>
                             @foreach ($lien['enfants'] as $enfant)
                                 <li>
                                     <a href="{{ $enfant['url'] }}" @if ($enfant['courant']) aria-current="page" @endif

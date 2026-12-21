@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
 use Statamic\Facades\Entry;
+use Statamic\Facades\Nav;
 use Statamic\Facades\Stache;
 use Tests\TestCase;
 
@@ -76,5 +77,40 @@ class BarreDeNavigationTest extends TestCase
         $this->assertStringContainsString('sticky top-0', $enTete);
         $this->assertStringContainsString('@focusin="masquee = false"', $enTete);
         $this->assertStringContainsString('motion-reduce:transition-none', $enTete);
+    }
+
+    public function test_un_sous_menu_long_passe_sur_deux_colonnes_et_se_replie_sur_telephone(): void
+    {
+        $navigation = Nav::find('main')->in('default');
+        $avant = $navigation->tree();
+        $parent = 'ff88c3f2-57a2-41a3-82d1-888836fef17e'; // « Parcours de soins »
+        $ids = [];
+        foreach (range(1, 13) as $i) {
+            $page = Entry::make()->collection('pages')->blueprint('page')->locale('default')->slug('essai-menu-'.$i)
+                ->published(true)->data(['title' => 'Sous-rubrique au titre assez long numéro '.$i]);
+            $page->save();
+            $ids[] = $page->id();
+        }
+        $navigation->tree(array_map(fn ($b) => ($b['entry'] ?? null) === $parent
+            ? $b + ['children' => array_map(fn ($id) => ['entry' => $id], $ids)] : $b, $avant))->save();
+
+        try {
+            $enTete = $this->enTete();
+            preg_match('#<ul id="sous-menu-(\d+)"[^>]*>#', substr($enTete, strpos($enTete, 'Parcours de soins')), $ul);
+            // Deux colonnes de 7 rangées sur grand écran, lues de haut en bas ; repliable sur téléphone.
+            $this->assertStringContainsString('grid-template-rows: repeat(7, auto)', $ul[0]);
+            $this->assertStringContainsString('nav:grid-flow-col', $ul[0]);
+            $this->assertStringContainsString("'max-nav:hidden'", $ul[0]);
+            $this->assertMatchesRegularExpression('#<button type="button" class="[^"]*\bflex\b[^"]*"[^>]*aria-controls="sous-menu-'.$ul[1].'"#', $enTete);
+            // Intitulés complets, dans l'ordre.
+            $this->assertSame(range(1, 13), array_map('intval', preg_match_all('#numéro (\d+)#u', $enTete, $m) ? $m[1] : []));
+            // Un sous-menu court reste sur une colonne et toujours visible sur téléphone.
+            $this->assertStringContainsString('nav:w-[27.5rem]', $enTete);
+        } finally {
+            $navigation->tree($avant)->save();
+            foreach ($ids as $id) {
+                Entry::find($id)?->delete();
+            }
+        }
     }
 }

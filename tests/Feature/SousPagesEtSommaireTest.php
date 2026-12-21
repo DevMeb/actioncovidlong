@@ -96,6 +96,25 @@ class SousPagesEtSommaireTest extends TestCase
         }
     }
 
+    public function test_une_page_parente_montre_son_introduction_puis_les_cartes_puis_ses_sources(): void
+    {
+        $parent = Entry::make()->collection('pages')->blueprint('page')->locale('default')->slug('essai-parente')->published(true)
+            ->data(['title' => 'Parente', 'show_articles' => false,
+                'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Introduction de la rubrique.']]]],
+                'sources' => [['id' => 'g', 'groupe' => 'HAS', 'references' => [['id' => 'r', 'titre' => 'Guide du parcours de soins']]]]]);
+        $parent->save();
+        Collection::find('pages')->structure()->in('default')->appendTo(null, $parent)->save();
+        $this->aSupprimer[] = $parent->id();
+        $this->pageEnfant($parent->id(), 'essai-ordre', true);
+
+        $html = $this->get('/essai-parente')->assertOk()->getContent();
+        $intro = strpos($html, 'Introduction de la rubrique.');
+        $cartes = strpos($html, 'aria-label="Pages de cette rubrique"');
+        $sources = strpos($html, 'aria-label="Sources et références"');
+        $this->assertTrue($intro !== false && $cartes !== false && $sources !== false);
+        $this->assertTrue($intro < $cartes && $cartes < $sources, 'ordre attendu : introduction, cartes, sources');
+    }
+
     public function test_le_sommaire_est_replie_sur_mobile_et_collant_sur_ordinateur(): void
     {
         $texte = [

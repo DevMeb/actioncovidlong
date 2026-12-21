@@ -126,6 +126,40 @@ Laissez le champ **vide** pour un plaidoyer ou une prise de position : sa place 
 
 Le quatrième filtre, **Ressources et documents utiles**, se remplit tout seul avec les entrées de Collections › **Ressources** (voir la partie 2) : rien à choisir.
 
+## 9. Encadrés « Constat de terrain » et « Point de vigilance »
+
+Dans le texte d'une page ou d'un article, le bouton **+** › **Encadré de l'association (constat, vigilance)** insère un encadré à trait de couleur :
+
+1. **Type d'encadré** : « Constat de terrain – ACL » (trait rose) ou « Point de vigilance – ACL » (trait bleu). Le titre correspondant s'affiche tout seul, en capitales.
+2. **Titre** (facultatif) : écrivez-en un pour **remplacer** le titre par défaut, par exemple « Point de vigilance – Réentraînement à l'effort ». Laissez vide sinon.
+3. **Texte** : laissez une ligne vide entre deux paragraphes.
+
+Le titre de l'encadré n'entre pas dans le sommaire de la page (seuls les « Titre 2 » y figurent). Pour déplacer un encadré, glissez-le par sa poignée, à gauche.
+
+## 10. Liens utiles dans le texte
+
+Pour des liens pratiques qui doivent rester **visibles à leur place dans le texte** (une cartographie, un site officiel), utilisez le bouton **+** › **Liens utiles** :
+
+1. **Intitulé** (facultatif) : par exemple « Lien utile : » ou « Sources et liens utiles : ».
+2. **Liens** : une ligne par lien, avec le **texte du lien** et son **adresse** complète (commençant par `https://`). « Ajouter un lien » ajoute une ligne.
+
+Ces liens s'affichent sobrement, sous un filet gris. Les références qui appuient le texte vont plutôt dans **Sources et références**, en bas de la page (partie 7), où elles restent repliées.
+
+## 11. Ajouter un établissement ou un département (« Les ressources de soins par territoire »)
+
+Chaque établissement a sa fiche ; les fiches d'un même bloc s'affichent côte à côte (une par ligne sur téléphone).
+
+**Ajouter un établissement** : dans le bloc **Établissements de soins** du département concerné, cliquez sur **Ajouter un établissement**, puis remplissez :
+- **Nom de l'établissement** (obligatoire) ;
+- **Service ou dispositif** (facultatif), par exemple « Dispositif COVID long » ;
+- **Adresse** : la rue sur une ligne, le code postal et la ville sur la suivante ;
+- **Téléphone** et **Site internet** (facultatifs, adresse complète commençant par `https://`) ;
+- **Précisions** (facultatif) : modalités d'accès, public accueilli, courrier du médecin nécessaire…
+
+Glissez les fiches pour changer leur ordre.
+
+**Ajouter un département** : à la fin du texte, écrivez le nom du département en **Titre 2** (par exemple « Essonne (91) »), au besoin un **Titre 3** (« Les établissements et consultations médicales »), puis insérez un bloc **+** › **Établissements de soins** et ajoutez-y les fiches. Le département apparaît dans le sommaire de la page dès qu'il y en a au moins deux.
+
 ## Autres modifications fréquentes
 
 - **Textes de l'accueil** : Collections › Pages › « Action Covid Long – Les Oubliés du Covid ». Chaque section de la page d'accueil a son onglet.
