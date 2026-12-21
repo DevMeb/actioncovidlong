@@ -88,6 +88,10 @@ Nora étant fatiguée, **c'est nous qui intégrons ses textes** désormais (mot 
 - [ ] « Le COVID long (adultes) » : 5e page « Les répercussions sur la vie quotidienne », vide, en brouillon ;
 - [ ] accueil : t-shirt et affiche « Les Oubliés du Covid » intervertis ; textes alternatifs de la personne allongée et de l'affiche remis sur leurs photos (ils étaient inversés) ; point focal de l'Hôtel-Dieu sur les pancartes. Le point focal (admin : Ressources › Images › photo › Point focal) est pris en compte par `<x-image>` (`object-position`).
 
+Retour arrière : `scripts/production/covid-long-pediatrique-et-accueil-retour.php` (s'arrête et liste ce qui serait perdu si un fichier a changé depuis le passage du script). Les sauvegardes `storage/sauvegardes-scripts/` vivent dans le volume `acl_storage`, conservé par les déploiements (mais pas dans la sauvegarde nocturne, qui ne prend que `storage/forms`).
+
+Page parente avec sous-pages et aucune publication : la liste « Publications : … » n'est plus affichée (plus de « Aucune publication pour le moment » sous les cartes).
+
 Ordre de l'accueil avant le script : 28-18 (allongée), 22-42, 22-59, 27-00 (Hôtel-Dieu), 27-34 (t-shirt), 29-06, 26-18 (affiche).
 
 ## Reste à faire (au 14/12/2026)

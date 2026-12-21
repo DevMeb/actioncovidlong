@@ -15,7 +15,9 @@
 //   5. Photo de l'Hôtel-Dieu : point focal sur les pancartes (bas de la photo), pour qu'elles restent visibles
 //      quand la case de la mosaïque recadre la photo. Réglable ensuite dans l'admin (Ressources › photo › Point focal).
 //
-// Avant toute modification : copie de content/ et des métadonnées des images dans storage/sauvegardes-scripts/.
+// Avant toute modification : copie de content/ et des métadonnées des images dans storage/sauvegardes-scripts/
+// (volume Docker acl_storage, conservé par les déploiements) ; après : empreinte des fichiers (etat-apres.json).
+// Retour arrière : covid-long-pediatrique-et-accueil-retour.php.
 // Relançable : une page déjà présente (même titre) n'est pas recréée ; une page déjà remplie (texte, chapô ou
 // sources) n'est jamais modifiée ; chaque changement de l'accueil et des images vérifie d'abord l'état attendu et,
 // s'il a changé dans l'admin entre-temps, n'y touche pas.
@@ -267,8 +269,12 @@ $bilan = [];
 $avertissements = [];
 
 // ─── 0. Sauvegarde ────────────────────────────────────────────────────────────────────────────────────────────
-$sauvegarde = storage_path('sauvegardes-scripts/'.date('Y-m-d-His').'-covid-long-pediatrique-et-accueil');
+// Horodatage à la microseconde (largeur fixe : l'ordre alphabétique reste chronologique) ; jamais d'écrasement.
+$sauvegarde = storage_path('sauvegardes-scripts/'.now()->format('Y-m-d-His-u').'-covid-long-pediatrique-et-accueil');
 $meta = public_path('assets/images/.meta');
+if (File::exists($sauvegarde)) {
+    exit("ARRÊT, rien n'a été modifié : la sauvegarde {$sauvegarde} existe déjà\n");
+}
 if (! File::copyDirectory(base_path('content'), $sauvegarde.'/content')
     || (File::isDirectory($meta) && ! File::copyDirectory($meta, $sauvegarde.'/images-meta'))) {
     exit("ARRÊT, rien n'a été modifié : sauvegarde impossible dans {$sauvegarde}\n");
@@ -469,6 +475,17 @@ if (! $hotelDieu) {
     $hotelDieu->set('focus', POINT_FOCAL_HOTEL_DIEU)->save();
     $bilan[] = 'Hôtel-Dieu : point focal réglé sur les pancartes ('.POINT_FOCAL_HOTEL_DIEU.').';
 }
+
+// État après passage (empreinte de chaque fichier) : le retour arrière s'en sert pour refuser d'écraser une
+// modification faite ensuite dans l'admin.
+$etat = [];
+foreach ([base_path('content'), $meta] as $dossier) {
+    foreach (File::isDirectory($dossier) ? File::allFiles($dossier, true) : [] as $f) {
+        $etat[Str::after($f->getPathname(), base_path().'/')] = hash_file('sha256', $f->getPathname());
+    }
+}
+ksort($etat);
+File::put($sauvegarde.'/etat-apres.json', json_encode($etat, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
 echo "\n".implode("\n", $bilan)."\n";
 if ($avertissements) {
