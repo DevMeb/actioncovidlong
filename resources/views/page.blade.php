@@ -10,6 +10,8 @@
         $types = \App\Content\Listes::typesPresents($terme->slug());
         $typeActif = $types->has(request('type')) ? request('type') : null;
         $articles = \App\Content\Listes::articles($terme->slug(), $typeActif);
+        // Page parente avec sous-pages et aucune publication : pas de liste vide (« Aucune publication… ») sous les cartes.
+        $avecArticles = ! ($sousPages->isNotEmpty() && ! $typeActif && $articles->total() === 0);
     }
 @endphp
 

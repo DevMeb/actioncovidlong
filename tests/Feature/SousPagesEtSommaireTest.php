@@ -72,6 +72,30 @@ class SousPagesEtSommaireTest extends TestCase
         $this->get('/comprendre-le-covid-long/covid-long-pediatrique')->assertOk()->assertSee('Titre essai-enfant-pediatrique');
     }
 
+    public function test_une_page_avec_sous_pages_n_annonce_pas_une_liste_de_publications_vide(): void
+    {
+        // Sans sous-page : le message d'attente reste (la page n'aurait sinon rien sous son titre).
+        $this->get('/comprendre-le-covid-long/covid-long-pediatrique')->assertOk()->assertSee('Aucune publication pour le moment');
+
+        $this->pageEnfant(self::PEDIATRIQUE, 'essai-carte', true);
+        $this->get('/comprendre-le-covid-long/covid-long-pediatrique')->assertOk()
+            ->assertSee('Titre essai-carte')
+            ->assertDontSee('Aucune publication pour le moment')
+            ->assertDontSee('Publications : COVID long pédiatrique');
+
+        // Dès qu'un article est rattaché à la rubrique, la liste réapparaît sous les cartes.
+        $article = Entry::make()->collection('articles')->blueprint('article')->locale('default')->slug('essai-article-pediatrique')
+            ->date('2026-12-01')->published(true)->data(['title' => 'Article essai pédiatrique', 'type' => 'article',
+                'rubriques' => ['covid-long-pediatrique'], 'excerpt' => 'Résumé.']);
+        $article->save();
+        try {
+            $this->get('/comprendre-le-covid-long/covid-long-pediatrique')->assertOk()
+                ->assertSee('Publications : COVID long pédiatrique')->assertSee('Article essai pédiatrique');
+        } finally {
+            $article->delete();
+        }
+    }
+
     public function test_le_sommaire_est_replie_sur_mobile_et_collant_sur_ordinateur(): void
     {
         $texte = [
