@@ -51,6 +51,7 @@
     --color-fuchsia-500: #d82f67;
     --color-fuchsia-700: #bb2355;
 
+    --color-bleu-50: #f3f8fe;
     --color-bleu-100: #e6f0fb;
     --color-bleu-300: #62a3f5;
     --color-bleu-500: #408ff3;
@@ -312,6 +313,42 @@
 
         & > :first-child {
             margin-top: 0;
+        }
+
+        /* Listes des blocs : sans puces du texte courant */
+        & .liens-utiles ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        & .liens-utiles li + li {
+            margin-top: 0;
+        }
+
+        & .etablissements h4 {
+            margin: 0;
+        }
+    }
+
+    /* Encadrés de l'association (Parcours de soins, 21/12/2026) : trait de couleur à gauche, fond très légèrement
+       teinté, titre en capitales dans la variante foncée.
+       Contrastes : fuchsia-700 sur fuchsia-50 5,58 ; bleu-700 sur bleu-50 5,64 ; encre sur les deux fonds > 15 ;
+       traits fuchsia-500 4,30 et bleu-500 3,05 (décor : le type se lit dans le titre). */
+    .encadre-constat {
+        border-left-color: var(--color-fuchsia-500);
+        background: var(--color-fuchsia-50);
+
+        & .encadre-acl-titre {
+            color: var(--color-fuchsia-700);
+        }
+    }
+
+    .encadre-vigilance {
+        border-left-color: var(--color-bleu-500);
+        background: var(--color-bleu-50);
+
+        & .encadre-acl-titre {
+            color: var(--color-bleu-700);
         }
     }
 

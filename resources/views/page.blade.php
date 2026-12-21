@@ -22,6 +22,9 @@
     // Rendu du contenu d'abord : le sommaire se construit à partir de ses intertitres.
     $html = view('partials.contenu', ['blocs' => $content, 'sommaire' => $sommaire])->render();
     $sources = $entreePage ? trim(view('partials.sources', ['entree' => $entreePage])->render()) : '';
+    // Page parente : introduction, puis les cartes des sous-pages ; ses sources viennent après les cartes.
+    $sourcesApresCartes = $sousPages->isNotEmpty() ? $sources : '';
+    $sources = $sousPages->isNotEmpty() ? '' : $sources;
 @endphp
 
 @if (trim(strip_tags($html)) !== '' || $sommaire->estUtile() || $sources !== '')
@@ -52,6 +55,10 @@
             </ul>
         </div>
     </section>
+@endif
+
+@if ($sourcesApresCartes !== '')
+    <div class="conteneur pb-12 md:pb-16 [&>section]:mt-12">{!! $sourcesApresCartes !!}</div>
 @endif
 
 @if ($avecArticles)

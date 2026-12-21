@@ -142,6 +142,132 @@ fields:
                     instructions: 'Le message à mettre en avant : court et direct.'
                     validate:
                       - required
+            encadre_acl:
+              display: 'Encadré de l’association (constat, vigilance)'
+              instructions: "Un encadré à trait de couleur pour un « Constat de terrain – ACL » (rose) ou un « Point de vigilance – ACL » (bleu). Le titre par défaut s'affiche tout seul ; vous pouvez le remplacer. Il n'apparaît pas dans le sommaire."
+              icon: alert-warning-exclamation-mark
+              fields:
+                -
+                  handle: genre
+                  field:
+                    type: button_group
+                    display: 'Type d’encadré'
+                    instructions: 'Le titre affiché dépend de ce choix (sauf si vous écrivez un titre ci-dessous).'
+                    options:
+                      constat: 'Constat de terrain – ACL'
+                      vigilance: 'Point de vigilance – ACL'
+                    default: constat
+                    validate:
+                      - required
+                -
+                  handle: titre
+                  field:
+                    type: text
+                    display: 'Titre (facultatif)'
+                    instructions: 'Laissez vide pour garder le titre par défaut. Écrivez-en un pour le remplacer, par exemple « Point de vigilance – Réentraînement à l’effort ». Il s’affiche en capitales.'
+                -
+                  handle: texte
+                  field:
+                    type: textarea
+                    display: Texte
+                    instructions: 'Laissez une ligne vide entre deux paragraphes.'
+                    validate:
+                      - required
+            liens_utiles:
+              display: 'Liens utiles'
+              instructions: "Des liens pratiques (sites officiels, cartographies…) qui restent visibles à cet endroit du texte, sous un intitulé comme « Lien utile : ». Pour les références qui appuient le texte, utilisez plutôt « Sources et références » en bas de la page."
+              icon: link
+              fields:
+                -
+                  handle: intitule
+                  field:
+                    type: text
+                    display: 'Intitulé (facultatif)'
+                    instructions: 'Par exemple « Lien utile : » ou « Sources et liens utiles : ».'
+                -
+                  handle: liens
+                  field:
+                    type: grid
+                    display: Liens
+                    instructions: 'Une ligne par lien : le texte affiché, puis l’adresse complète (commençant par https://).'
+                    mode: table
+                    add_row: 'Ajouter un lien'
+                    min_rows: 1
+                    reorderable: true
+                    fields:
+                      -
+                        handle: titre
+                        field:
+                          type: text
+                          display: 'Texte du lien'
+                          validate:
+                            - required
+                      -
+                        handle: lien
+                        field:
+                          type: text
+                          input_type: url
+                          display: Adresse
+                          validate:
+                            - nullable
+                            - url
+            etablissements:
+              display: 'Établissements de soins'
+              instructions: "Une fiche par établissement (hôpital, centre de santé, consultation…), affichées côte à côte. Pour un nouveau département, ajoutez d'abord un « Titre 2 » (par exemple « Essonne (91) »), puis ce bloc en dessous."
+              icon: location-pin
+              fields:
+                -
+                  handle: etablissements
+                  field:
+                    type: grid
+                    display: Établissements
+                    mode: stacked
+                    add_row: 'Ajouter un établissement'
+                    min_rows: 1
+                    reorderable: true
+                    fields:
+                      -
+                        handle: nom
+                        field:
+                          type: text
+                          display: 'Nom de l’établissement'
+                          validate:
+                            - required
+                      -
+                        handle: service
+                        field:
+                          type: text
+                          display: 'Service ou dispositif (facultatif)'
+                          instructions: 'Par exemple « Dispositif COVID long ».'
+                      -
+                        handle: adresse
+                        field:
+                          type: textarea
+                          display: Adresse
+                          instructions: 'Une information par ligne (rue, puis code postal et ville).'
+                      -
+                        handle: telephone
+                        field:
+                          type: text
+                          display: 'Téléphone (facultatif)'
+                          width: 50
+                      -
+                        handle: site
+                        field:
+                          type: text
+                          input_type: url
+                          display: 'Site internet (facultatif)'
+                          instructions: 'Adresse complète, commençant par https://.'
+                          width: 50
+                          validate:
+                            - nullable
+                            - url
+                      -
+                        handle: precisions
+                        field:
+                          type: textarea
+                          display: 'Précisions (facultatif)'
+                          instructions: 'Modalités d’accès, public accueilli, courrier du médecin nécessaire…'
             cartes:
               display: Cartes
               instructions: "Plusieurs paragraphes côte à côte, chacun avec un court titre (par exemple les actions de l'association). Deux ou trois cartes par ligne selon la largeur de l'écran."
