@@ -12,7 +12,16 @@
                     @if ($lien['enfants'])
                         <ul>
                             @foreach ($lien['enfants'] as $enfant)
-                                <li><a href="{{ $enfant['url'] }}">{{ $enfant['titre'] }}</a></li>
+                                <li>
+                                    <a href="{{ $enfant['url'] }}">{{ $enfant['titre'] }}</a>
+                                    @if ($enfant['enfants'])
+                                        <ul>
+                                            @foreach ($enfant['enfants'] as $page)
+                                                <li><a href="{{ $page['url'] }}">{{ $page['titre'] }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </li>
                             @endforeach
                         </ul>
                     @endif

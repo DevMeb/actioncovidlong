@@ -166,6 +166,12 @@ fields:
                     display: 'Titre (facultatif)'
                     instructions: 'Laissez vide pour garder le titre par défaut. Écrivez-en un pour le remplacer, par exemple « Point de vigilance – Réentraînement à l’effort ». Il s’affiche en capitales.'
                 -
+                  handle: sous_titre
+                  field:
+                    type: text
+                    display: 'Sous-titre (facultatif)'
+                    instructions: 'Une ligne en gras sous le titre, qui annonce le sujet de l’encadré, par exemple « Le réentraînement à l’effort ».'
+                -
                   handle: texte
                   field:
                     type: textarea
