@@ -99,6 +99,8 @@ Sur une page ou un article long, un **sommaire cliquable** se construit tout seu
 
 **Pages enfants.** Les rubriques « Le COVID long (adultes) » et « COVID long pédiatrique » peuvent avoir leurs propres pages (par exemple « Les symptômes et manifestations cliniques »). Dans Collections › Pages, ces pages apparaissent en retrait sous leur parent. Pour en créer une : survolez la page parente, cliquez sur les trois points › « Créer une entrée enfant » (ou créez la page puis glissez-la sous son parent). Une page en **brouillon** (interrupteur « Publiée » désactivé) n'est visible que dans l'administration ; une fois publiée, elle apparaît en carte sur la page parente.
 
+**Parcours de soins** est organisé de la même façon, en deux parties : « Parcours de soins adulte » et « Parcours de soins pédiatrique ». Une nouvelle page se crée sous l'une des deux, pas directement sous « Parcours de soins ». Pour qu'elle figure aussi dans le menu, ajoutez-la dans Navigations › « Menu principal », sous la même partie. Évitez de déplacer une page d'une partie à l'autre : son adresse changerait, et l'ancienne ne serait pas redirigée automatiquement.
+
 ## 7. Citer ses sources et dater l'actualisation
 
 Chaque page de rubrique et chaque article a, sous le contenu, une partie **Sources et références** (facultative).
@@ -132,7 +134,8 @@ Dans le texte d'une page ou d'un article, le bouton **+** › **Encadré de l'as
 
 1. **Type d'encadré** : « Constat de terrain – ACL » (trait rose) ou « Point de vigilance – ACL » (trait bleu). Le titre correspondant s'affiche tout seul, en capitales.
 2. **Titre** (facultatif) : écrivez-en un pour **remplacer** le titre par défaut, par exemple « Point de vigilance – Réentraînement à l'effort ». Laissez vide sinon.
-3. **Texte** : laissez une ligne vide entre deux paragraphes.
+3. **Sous-titre** (facultatif) : une ligne en gras sous le titre, qui annonce le sujet, par exemple « Le réentraînement à l'effort ».
+4. **Texte** : laissez une ligne vide entre deux paragraphes.
 
 Le titre de l'encadré n'entre pas dans le sommaire de la page (seuls les « Titre 2 » y figurent). Pour déplacer un encadré, glissez-le par sa poignée, à gauche.
 

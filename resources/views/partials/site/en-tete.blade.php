@@ -6,6 +6,7 @@
     - Sous-menu long (plus de 6 pages, « Parcours de soins », 21/12/2026) : deux colonnes sur grand écran, lues de haut
       en bas (ordre du clavier = ordre visuel) ; repliable sur téléphone, ouvert d'office dans la rubrique en cours
       (sans JavaScript, tout reste visible).
+    - Sous-menu à deux niveaux (« Parcours de soins » adulte et pédiatrique, 22/12/2026) : sous-menu-groupes.
     - Barre collante qui se retire quand on descend et réapparaît quand on remonte : sur grand écran, seule la ligne
       du menu revient ; sur téléphone, le logo, le nom et le bouton Menu. Sans animation si l'utilisateur la refuse.
 --}}
@@ -70,10 +71,11 @@
         <ul class="conteneur m-0 flex list-none flex-col pt-1 pb-5 font-display text-lg leading-snug font-semibold nav:flex-row nav:gap-1 nav:py-0 nav:text-sm xl:text-[0.9375rem]">
             @foreach ($site['menu'] as $lien)
                 @php
-                    $long = count($lien['enfants']) > 6;
+                    $groupes = collect($lien['enfants'])->contains(fn ($e) => $e['enfants'] !== []);
+                    $long = $groupes || count($lien['enfants']) > 6;
                     $rangees = (int) ceil(count($lien['enfants']) / 2);
                 @endphp
-                <li class="relative max-nav:border-t max-nav:border-gris-800 max-nav:first:border-t-0 nav:flex nav:flex-auto nav:items-stretch nav:justify-center"
+                <li @class(['max-nav:border-t max-nav:border-gris-800 max-nav:first:border-t-0 nav:flex nav:flex-auto nav:items-stretch nav:justify-center', 'relative' => ! $groupes])
                     @if ($lien['enfants']) x-data="{ sousMenu: false }" @if ($long && $lien['actif']) x-init="sousMenu = ! window.matchMedia('(min-width: 75rem)').matches" @endif @click.outside="if (window.matchMedia('(min-width: 75rem)').matches) sousMenu = false" @focusout="if (window.matchMedia('(min-width: 75rem)').matches && ! $el.contains($event.relatedTarget)) sousMenu = false" @endif>
                     <div @class(['flex w-full items-stretch', 'nav:justify-center' => $lien['enfants']])>
                         <a href="{{ $lien['url'] }}" @if ($lien['courant']) aria-current="page" @endif
@@ -95,7 +97,9 @@
                             </button>
                         @endif
                     </div>
-                    @if ($lien['enfants'])
+                    @if ($groupes)
+                        @include('partials.site.sous-menu-groupes', ['lien' => $lien, 'idMenu' => 'sous-menu-'.$loop->index])
+                    @elseif ($lien['enfants'])
                         <ul id="sous-menu-{{ $loop->index }}"
                             @if ($long) :class="sousMenu ? 'nav:grid!' : 'max-nav:hidden'" style="grid-template-rows: repeat({{ $rangees }}, auto)"
                             @else :class="sousMenu && 'nav:block!'" @endif

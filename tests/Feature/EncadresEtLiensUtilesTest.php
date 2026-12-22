@@ -83,6 +83,16 @@ class EncadresEtLiensUtilesTest extends TestCase
         $this->assertSame(['premiere-partie', 'seconde-partie'], array_values(array_diff(array_unique($ancres[1]), ['contenu'])));
     }
 
+    public function test_l_encadre_peut_avoir_un_sous_titre_sous_le_titre_par_defaut(): void
+    {
+        $html = $this->page([
+            $this->set('d', ['type' => 'encadre_acl', 'genre' => 'vigilance', 'titre' => null,
+                'sous_titre' => 'Le réentraînement à l’effort', 'texte' => 'Un texte.']),
+        ]);
+
+        $this->assertMatchesRegularExpression('#>Point de vigilance – ACL</p>.*<p class="[^"]*font-bold[^"]*">Le réentraînement à l’effort</p>\s*<p class="m-0">Un texte\.</p>#su', $html);
+    }
+
     public function test_les_liens_utiles_restent_visibles_avec_leur_intitule(): void
     {
         $html = $this->page([

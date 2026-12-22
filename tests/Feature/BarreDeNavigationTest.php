@@ -113,4 +113,51 @@ class BarreDeNavigationTest extends TestCase
             }
         }
     }
+
+    public function test_un_sous_menu_a_deux_niveaux_affiche_les_parties_et_leurs_pages(): void
+    {
+        $navigation = Nav::find('main')->in('default');
+        $avant = $navigation->tree();
+        $parent = 'ff88c3f2-57a2-41a3-82d1-888836fef17e'; // « Parcours de soins »
+        $creer = function (string $slug, string $titre): string {
+            $page = Entry::make()->collection('pages')->blueprint('page')->locale('default')->slug($slug)
+                ->published(true)->data(['title' => $titre]);
+            $page->save();
+
+            return $page->id();
+        };
+        $adulte = $creer('essai-adulte', 'Partie adulte');
+        $pediatrique = $creer('essai-pediatrique', 'Partie pédiatrique');
+        $pages = array_map(fn ($i) => $creer('essai-page-'.$i, 'Page de partie numéro '.$i), range(1, 10));
+        $visitee = Entry::query()->where('collection', 'pages')->where('slug', 'droits-et-enjeux-sociaux')->first()->id();
+        $entrees = fn (array $ids) => array_map(fn ($id) => ['entry' => $id], $ids);
+        $navigation->tree(array_map(fn ($b) => ($b['entry'] ?? null) === $parent ? $b + ['children' => [
+            ['entry' => $adulte, 'children' => $entrees(array_slice($pages, 0, 7))],
+            ['entry' => $pediatrique, 'children' => $entrees([...array_slice($pages, 7), $visitee])],
+        ]] : $b, $avant))->save();
+
+        try {
+            $enTete = $this->enTete();
+            $panneau = substr($enTete, strpos($enTete, 'grid-template-columns: minmax'));
+            // La partie longue occupe deux colonnes sur trois ; ordre de lecture = ordre du code.
+            $this->assertStringContainsString('grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)', $enTete);
+            $this->assertStringContainsString('grid-template-rows: repeat(4, auto)', $enTete);
+            $this->assertSame(range(1, 10), array_map('intval', preg_match_all('#numéro (\d+)#u', $enTete, $m) ? $m[1] : []));
+            // Téléphone : un bouton de repli nommé par partie ; la page en cours est signalée.
+            $this->assertStringContainsString('Pages de « Partie adulte »', $enTete);
+            $this->assertStringContainsString('Pages de « Partie pédiatrique »', $enTete);
+            $this->assertMatchesRegularExpression('#href="/droits-et-enjeux-sociaux"\s+aria-current="page"[^>]*text-fuchsia-300#', $panneau);
+
+            // Plan du site : les trois niveaux.
+            $plan = $this->get('/plan-du-site')->assertOk()->getContent();
+            $plan = substr($plan, strpos($plan, 'id="plan-rubriques"'));
+            $this->assertStringContainsString('Partie adulte', $plan);
+            $this->assertStringContainsString('Page de partie numéro 10', $plan);
+        } finally {
+            $navigation->tree($avant)->save();
+            foreach ([$adulte, $pediatrique, ...$pages] as $id) {
+                Entry::find($id)?->delete();
+            }
+        }
+    }
 }

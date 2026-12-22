@@ -105,6 +105,21 @@ Textes de Nora (`parcours-de-soins.md`, non commité), intégrés en production 
 - Page parente avec sous-pages : sources sous les cartes.
 - Lien « Cartographie nationale des DAC » remplacé par https://sante.gouv.fr/la-cartographie-des-dac (accord de Mehdi : l'ancienne adresse menait à l'accueil du ministère). Cartographie des CPTS : remplacée, avec l'accord de Nora, par l'annuaire de Santé.fr (https://www.sante.fr/categories/communaute-professionnelle-territoriale-de-sante-cpts), intitulés et phrase de la page 5 compris (`scripts/production/liens-cpts-parcours-de-soins.php`).
 
+## « Parcours de soins » adulte et pédiatrique (22/12/2026, à lancer en production)
+
+Script `scripts/production/parcours-de-soins-adulte-et-pediatrique.php` (retour : `…-retour.php`), à lancer **après** le déploiement du code :
+
+- « Parcours de soins » garde son introduction (elle vaut pour les adultes et les enfants) et mène à deux parties : `/parcours-de-soins/adulte` (les 13 sous-rubriques, inchangées) et `/parcours-de-soins/pediatrique` (page d'entrée et 3 pages, textes de Nora). Déplacer une page n'étant pas couvert par `NoterAnciennesAdresses`, le script note lui-même les 26 anciennes adresses (`/parcours-de-soins/…` et `/parcours-de-soins-et-accompagnement/…`) : une seule 301.
+- Menu à trois niveaux pour cette rubrique (`partials/site/sous-menu-groupes.blade.php`, navigation `max_depth: 3`) : panneau pleine largeur, partie adulte sur deux colonnes ; sur téléphone, chaque partie se replie. Plan du site sur trois niveaux.
+- Encadré de l'association : champ `sous_titre` (ligne en gras sous le titre par défaut).
+- « Qu'est-ce que le COVID long pédiatrique ? » : phrase de la définition remplacée à la demande de Nora (« Le bilan médical peut révéler d’autres diagnostics… »). La définition adulte de l'OMS est différente : ne pas l'aligner.
+- CPTS : « annuaire » partout depuis le 21/12, rien à refaire.
+
+À la publication de « Recherche et avancées scientifiques » (brouillon, textes de Nora attendus) :
+- [ ] ajouter le lien interne vers cette page (emplacements proposés, à valider : adulte, « Une prise en charge personnalisée et pluridisciplinaire », après « Des essais cliniques médicamenteux sont également menés… » ; pédiatrique, « La prise en charge du COVID long pédiatrique », après la liste des cinq axes de la HAS).
+
+À venir : « Les pathologies pouvant apparaître à la suite d'une infection par le SARS-CoV-2 », deux textes à placer à la fin des pages « Symptômes et manifestations cliniques » (adulte et pédiatrique), sans nouvelle sous-rubrique.
+
 ## Reste à faire (au 14/12/2026)
 
 **Nora, dans l'admin** (contenu : ne pas le faire à sa place sans demande explicite) :
