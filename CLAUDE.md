@@ -115,9 +115,9 @@ Script `scripts/production/parcours-de-soins-adulte-et-pediatrique.php` (retour 
 - « Qu'est-ce que le COVID long pédiatrique ? » : phrase de la définition remplacée à la demande de Nora (« Le bilan médical peut révéler d’autres diagnostics… »). La définition adulte de l'OMS est différente : ne pas l'aligner.
 - CPTS : « annuaire » partout depuis le 21/12, rien à refaire.
 
-## Page 5 du « COVID long pédiatrique » (23/12/2026, à lancer en production)
+## Page 5 du « COVID long pédiatrique » (en production depuis le 24/12/2026)
 
-Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.php`), à lancer **après** le déploiement :
+Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.php`), lancé par Mehdi, vérifié en ligne :
 
 - page renommée « Les répercussions sur la vie quotidienne et le développement de l'enfant et de l'adolescent » (adresse assortie, l'ancienne notée dans les redirections), texte de Nora mot pour mot, sommaire, encadré de l'association, sources, publication. Remplace la page 5 vide du 21/12.
 - Encadré 2 de la HAS (« Formes prolongées et graves ») : **page 4** du PDF, vérifié dans le document (`#page=4`, comme indiqué par Nora).
