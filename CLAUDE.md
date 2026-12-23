@@ -105,15 +105,23 @@ Textes de Nora (`parcours-de-soins.md`, non commité), intégrés en production 
 - Page parente avec sous-pages : sources sous les cartes.
 - Lien « Cartographie nationale des DAC » remplacé par https://sante.gouv.fr/la-cartographie-des-dac (accord de Mehdi : l'ancienne adresse menait à l'accueil du ministère). Cartographie des CPTS : remplacée, avec l'accord de Nora, par l'annuaire de Santé.fr (https://www.sante.fr/categories/communaute-professionnelle-territoriale-de-sante-cpts), intitulés et phrase de la page 5 compris (`scripts/production/liens-cpts-parcours-de-soins.php`).
 
-## « Parcours de soins » adulte et pédiatrique (22/12/2026, à lancer en production)
+## « Parcours de soins » adulte et pédiatrique (en production depuis le 22/12/2026)
 
-Script `scripts/production/parcours-de-soins-adulte-et-pediatrique.php` (retour : `…-retour.php`), à lancer **après** le déploiement du code :
+Script `scripts/production/parcours-de-soins-adulte-et-pediatrique.php` (retour : `…-retour.php`), lancé par Mehdi le 22/12/2026, vérifié en ligne :
 
 - « Parcours de soins » garde son introduction (elle vaut pour les adultes et les enfants) et mène à deux parties : `/parcours-de-soins/adulte` (les 13 sous-rubriques, inchangées) et `/parcours-de-soins/pediatrique` (page d'entrée et 3 pages, textes de Nora). Déplacer une page n'étant pas couvert par `NoterAnciennesAdresses`, le script note lui-même les 26 anciennes adresses (`/parcours-de-soins/…` et `/parcours-de-soins-et-accompagnement/…`) : une seule 301.
 - Menu à trois niveaux pour cette rubrique (`partials/site/sous-menu-groupes.blade.php`, navigation `max_depth: 3`) : panneau pleine largeur, partie adulte sur deux colonnes ; sur téléphone, chaque partie se replie. Plan du site sur trois niveaux.
 - Encadré de l'association : champ `sous_titre` (ligne en gras sous le titre par défaut).
 - « Qu'est-ce que le COVID long pédiatrique ? » : phrase de la définition remplacée à la demande de Nora (« Le bilan médical peut révéler d’autres diagnostics… »). La définition adulte de l'OMS est différente : ne pas l'aligner.
 - CPTS : « annuaire » partout depuis le 21/12, rien à refaire.
+
+## Page 5 du « COVID long pédiatrique » (23/12/2026, à lancer en production)
+
+Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.php`), à lancer **après** le déploiement :
+
+- page renommée « Les répercussions sur la vie quotidienne et le développement de l'enfant et de l'adolescent » (adresse assortie, l'ancienne notée dans les redirections), texte de Nora mot pour mot, sommaire, encadré de l'association, sources, publication. Remplace la page 5 vide du 21/12.
+- Encadré 2 de la HAS (« Formes prolongées et graves ») : **page 4** du PDF, vérifié dans le document (`#page=4`, comme indiqué par Nora).
+- Étude sur la TEP cérébrale (« chez sept enfants présentant », parcours de soins pédiatrique) : déjà en ligne depuis le 22/12.
 
 À la publication de « Recherche et avancées scientifiques » (brouillon, textes de Nora attendus) :
 - [ ] ajouter le lien interne vers cette page (emplacements proposés, à valider : adulte, « Une prise en charge personnalisée et pluridisciplinaire », après « Des essais cliniques médicamenteux sont également menés… » ; pédiatrique, « La prise en charge du COVID long pédiatrique », après la liste des cinq axes de la HAS).
