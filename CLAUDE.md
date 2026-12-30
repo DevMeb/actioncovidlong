@@ -126,7 +126,12 @@ Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.
 À la publication de « Recherche et avancées scientifiques » (brouillon, textes de Nora attendus) :
 - [ ] ajouter le lien interne vers cette page (emplacements proposés, à valider : adulte, « Une prise en charge personnalisée et pluridisciplinaire », après « Des essais cliniques médicamenteux sont également menés… » ; pédiatrique, « La prise en charge du COVID long pédiatrique », après la liste des cinq axes de la HAS).
 
-À venir : « Les pathologies pouvant apparaître à la suite d'une infection par le SARS-CoV-2 », deux textes à placer à la fin des pages « Symptômes et manifestations cliniques » (adulte et pédiatrique), sans nouvelle sous-rubrique.
+## Pathologies et syndromes associés (script prêt, à lancer en production)
+
+Script `scripts/production/pathologies-associees.php` (retour : `…-retour.php`), textes de Nora du 30/12/2026 :
+
+- page « Pathologies et syndromes associés au COVID long », placée par Nora **directement sous « Comprendre le COVID long »**, après « COVID long pédiatrique », car elle concerne les adultes et les enfants (ne pas la reprendre dans la rubrique pédiatrique). Remplace les deux textes prévus le 22/12 à la fin des pages « Symptômes et manifestations cliniques ».
+- encadré de l'association avec le titre de Nora (champ `titre`) ; gras sur le nom des pathologies expliquées (mise en forme de notre part).
 
 ## Reste à faire (au 14/12/2026)
 
