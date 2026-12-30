@@ -115,9 +115,9 @@ Script `scripts/production/parcours-de-soins-adulte-et-pediatrique.php` (retour 
 - « Qu'est-ce que le COVID long pédiatrique ? » : phrase de la définition remplacée à la demande de Nora (« Le bilan médical peut révéler d’autres diagnostics… »). La définition adulte de l'OMS est différente : ne pas l'aligner.
 - CPTS : « annuaire » partout depuis le 21/12, rien à refaire.
 
-## Page 5 du « COVID long pédiatrique » (23/12/2026, à lancer en production)
+## Page 5 du « COVID long pédiatrique » (en production depuis le 24/12/2026)
 
-Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.php`), à lancer **après** le déploiement :
+Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.php`), lancé par Mehdi, vérifié en ligne :
 
 - page renommée « Les répercussions sur la vie quotidienne et le développement de l'enfant et de l'adolescent » (adresse assortie, l'ancienne notée dans les redirections), texte de Nora mot pour mot, sommaire, encadré de l'association, sources, publication. Remplace la page 5 vide du 21/12.
 - Encadré 2 de la HAS (« Formes prolongées et graves ») : **page 4** du PDF, vérifié dans le document (`#page=4`, comme indiqué par Nora).
@@ -126,7 +126,12 @@ Script `scripts/production/repercussions-pediatrique.php` (retour : `…-retour.
 À la publication de « Recherche et avancées scientifiques » (brouillon, textes de Nora attendus) :
 - [ ] ajouter le lien interne vers cette page (emplacements proposés, à valider : adulte, « Une prise en charge personnalisée et pluridisciplinaire », après « Des essais cliniques médicamenteux sont également menés… » ; pédiatrique, « La prise en charge du COVID long pédiatrique », après la liste des cinq axes de la HAS).
 
-À venir : « Les pathologies pouvant apparaître à la suite d'une infection par le SARS-CoV-2 », deux textes à placer à la fin des pages « Symptômes et manifestations cliniques » (adulte et pédiatrique), sans nouvelle sous-rubrique.
+## Pathologies et syndromes associés (script prêt, à lancer en production)
+
+Script `scripts/production/pathologies-associees.php` (retour : `…-retour.php`), textes de Nora du 30/12/2026 :
+
+- page « Pathologies et syndromes associés au COVID long », placée par Nora **directement sous « Comprendre le COVID long »**, après « COVID long pédiatrique », car elle concerne les adultes et les enfants (ne pas la reprendre dans la rubrique pédiatrique). Remplace les deux textes prévus le 22/12 à la fin des pages « Symptômes et manifestations cliniques ».
+- encadré de l'association avec le titre de Nora (champ `titre`) ; gras sur le nom des pathologies expliquées (mise en forme de notre part).
 
 ## Reste à faire (au 14/12/2026)
 
